@@ -427,7 +427,9 @@
         if (event.key !== "Enter" && event.key !== " ") return;
         event.preventDefault();
         if (event.repeat) return;
-        returnControl.click();
+        // On keyboard activation keep the viewport and focus in the same step.
+        // WebKit can cancel native smooth scrolling while the footer docks.
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
         const topTarget = document.querySelector("main.content h1") || document.querySelector("main.content");
         if (topTarget) {
           if (!topTarget.hasAttribute("tabindex")) topTarget.setAttribute("tabindex", "-1");

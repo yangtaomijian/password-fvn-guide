@@ -130,7 +130,16 @@ async function run(name, type, options) {
       assert.equal(await page.locator(sel('composer-host')).evaluate(node => node.closest('article').dataset.commentId), id(1));
       // Refresh preserves the focused input and caret when triggered without a focus change.
       await page.locator(`#${prefix}-discussion-new-body`).focus();
-      await page.evaluate(prefix => { const input = document.querySelector(`#${prefix}-discussion-new-body`); input.setSelectionRange(2,5); window.scrollTo(0, input.getBoundingClientRect().top + scrollY - 200); window.inputTopBefore = input.getBoundingClientRect().top; document.querySelector(`.${prefix}-discussion-refresh`).click(); }, prefix);
+      // Finish the setup scroll before measuring the effect of refresh.
+      const prepared = await page.evaluate(prefix => {
+        const input = document.querySelector(`#${prefix}-discussion-new-body`);
+        input.setSelectionRange(2,5);
+        window.scrollTo({top: input.getBoundingClientRect().top + scrollY - 200, behavior:'instant'});
+        window.inputTopBefore = input.getBoundingClientRect().top;
+        document.querySelector(`.${prefix}-discussion-refresh`).click();
+        return window.inputTopBefore;
+      }, prefix);
+      assert(Math.abs(prepared - 200) <= 1, 'input positioned before refresh');
       await settled(page);
       assert.equal(await page.evaluate(() => document.activeElement.tagName), 'TEXTAREA');
       assert.deepEqual(await page.locator(`#${prefix}-discussion-new-body`).evaluate(node => [node.selectionStart,node.selectionEnd]), [2,5]);

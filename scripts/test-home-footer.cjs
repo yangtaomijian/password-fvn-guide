@@ -95,8 +95,15 @@ async function run(name, type, options) {
           await page.locator('.aa-DetachedContainer').waitFor({ state: 'hidden' }); search++;
         }
         if (!route && width === 1440) {
-          await page.locator('#quarto-back-to-top').focus(); await page.keyboard.press('Enter');
-          await page.waitForFunction(() => scrollY === 0 && document.activeElement === document.querySelector('main.content h1'));
+          // Keep the immediate Enter path. Exercise Space on a fresh docking, too.
+          for (const key of ['Enter','Space']) {
+            if (key === 'Space') await openFooter(page, locale, route);
+            await page.locator('#quarto-back-to-top').focus(); await page.keyboard.press(key);
+            await page.waitForFunction(() => scrollY === 0 && document.activeElement === document.querySelector('main.content h1'));
+            await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+            assert(await page.evaluate(() => scrollY === 0 && document.activeElement === document.querySelector('main.content h1')),
+              label + ': ' + key + ' holds position and focus after undocking');
+          }
         }
         report.push({ engine: name, locale: locale || 'zh', colorScheme, width, route: route || 'home', actual });
         if (before) await before.close(); await page.close();

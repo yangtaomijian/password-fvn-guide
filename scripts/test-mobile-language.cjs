@@ -4,14 +4,19 @@ const {chromium,webkit}=require('playwright');
 const prefix='pw',route='collectibles/gallery.html',hash='memories',ready='pw-custom-layout-ready';
 const base=process.env.GUIDE_BASE_URL;assert(base,'Set GUIDE_BASE_URL to local bilingual preview');
 async function fragmentLanding(p,hash) {
- // A preserved fragment has a two-stage landing around header settlement.
- // Verify its real destination before issuing a competing scroll-to-top action.
- await p.waitForFunction(hash=>{
-  const target=document.getElementById(hash),h=document.querySelector('#quarto-header');
-  return target && scrollY>0 && h.classList.contains('headroom--not-top') &&
-   !h.getAnimations().some(a=>a.playState==='running') &&
-   Math.abs(target.getBoundingClientRect().top-Math.max(0,h.getBoundingClientRect().bottom)-10)<=1;
- },hash);
+ // The first pass may align the heading for just one frame. Require the
+ // exact landing throughout the two layout frames and the following paint.
+ const sample=await p.evaluateHandle(()=>({frames:0}));
+ try{
+  await p.waitForFunction(({hash,sample})=>{
+   const target=document.getElementById(hash),h=document.querySelector('#quarto-header');
+   const landed=target && location.hash==='#'+hash && scrollY>0 && h.classList.contains('headroom--not-top') &&
+    !h.getAnimations().some(a=>a.playState==='running') &&
+    Math.abs(target.getBoundingClientRect().top-Math.max(0,h.getBoundingClientRect().bottom)-10)<=1;
+   sample.frames=landed?sample.frames+1:0;
+   return sample.frames>=4;
+  },{hash,sample},{polling:'raf'});
+ }finally{await sample.dispose();}
 }
 async function revealHeader(p) {
  await p.evaluate(() => scrollTo({top:0,behavior:'instant'}));
@@ -36,6 +41,48 @@ async function close(p){
  const glass=await p.locator('#quarto-sidebar-glass').boundingBox(),nav=await p.locator('#quarto-sidebar').boundingBox();
  await p.mouse.click((nav.x+nav.width+glass.x+glass.width)/2,glass.y+glass.height/2);
  await p.waitForFunction(()=>!document.querySelector('#quarto-sidebar').classList.contains('show')&&!document.querySelector('#quarto-sidebar').classList.contains('collapsing'));
+}
+// Hold only the header's animation barrier. Exercise input between the two
+// real positioning passes, even on fast machines and with reduced motion.
+async function interruptLanding(b,locale,input) {
+ const p=await b.newPage({viewport:{width:390,height:874},reducedMotion:input==='touchmove'?'reduce':'no-preference'});
+ try{
+  await p.addInitScript(()=>addEventListener('pageshow',()=>{
+   const header=document.querySelector('#quarto-header');
+   window.hold=header.animate({opacity:[1,1]},{duration:1000,iterations:Infinity});
+   window.firstPlacement=new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>
+    requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))));
+  },{once:true}));
+  await p.goto(`${base}/${locale}${route}#${hash}`);
+  await p.evaluate(()=>window.firstPlacement);
+  const start=await p.evaluate(()=>scrollY);
+  assert(start>900,'The link reached the middle of the guide');
+  if(input==='wheel'){
+   await p.mouse.move(200,420);
+   await p.mouse.wheel(0,-500);
+  }else if(input==='touchmove'){
+   // Synthetic touch intent plus the viewport movement a swipe produces.
+   await p.evaluate(()=>{
+    document.body.dispatchEvent(new Event('touchmove',{bubbles:true}));
+    scrollTo({top:0,behavior:'instant'});
+   });
+  }else await p.keyboard.press(input);
+  await p.waitForFunction(({start,input})=>input==='wheel'?scrollY<start-250:scrollY<=1,{start,input});
+  const y=await p.evaluate(async()=>{
+   const header=document.querySelector('#quarto-header');
+   window.hold.cancel();
+   for(let i=0;i<6;i++){
+    await new Promise(requestAnimationFrame);
+    await Promise.allSettled(header.getAnimations().map(a=>a.finished));
+   }
+   return scrollY;
+  });
+  assert(input==='wheel'?y<start-250:y<=1,`${locale}${input}: landing took back the reader's scroll (${start} -> ${y})`);
+  assert.equal(new URL(p.url()).hash,'#'+hash);
+  // A later hash change still owns a fresh two-pass landing.
+  await p.evaluate(()=>{location.hash='trauma';});
+  await fragmentLanding(p,'trauma');
+ }finally{await p.close();}
 }
 async function run(name,type,options){
  const b=await type.launch({headless:true,...options});let checks=0;
@@ -90,6 +137,9 @@ async function run(name,type,options){
   await p.waitForFunction(before=>document.body.classList.contains('quarto-dark')!==before,darkBefore);
   assert.equal(await p.locator(`.${prefix}-nav-language .${prefix}-language-switch`).count(),1);checks++;
   await p.close();
+ }
+ for(const locale of ['', 'en/'])for(const input of ['Home','wheel','touchmove']){
+  await interruptLanding(b,locale,input);checks++;
  }
  console.log(`${prefix} ${name}: PASS ${checks} language/header checks`);
  }finally{await b.close();}

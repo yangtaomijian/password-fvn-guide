@@ -83,7 +83,7 @@ main.content .pw-adaptive-table .pw-ledger-day-label {
 
 main.content .pw-adaptive-table.pw-record-mode[data-pw-variant="ledger"] tbody > tr {
   display: grid;
-  grid-template-columns: 2.05rem minmax(0, 1fr) 1.9rem;
+  grid-template-columns: 2.05rem minmax(0, 1fr) minmax(1.9rem, max-content);
   column-gap: 0.38rem;
   align-items: start;
   padding: 0.46rem 0 0.52rem;

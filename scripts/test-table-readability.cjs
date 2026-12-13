@@ -12,7 +12,8 @@ const cases = [
   ['path-record','guide/path-system.html',0],
   ['path-comparison','guide/path-system.html',3],
   ['condition-result','mechanics/affection-differences.html',1],
-  ['compact-threshold','mechanics/affection.html',0],
+  ['compact-route','guide/route-overview.html',0],
+  ['affection-checkpoints','mechanics/affection.html',0],
   ['point-ledger','mechanics/affection.html',3],
   ['gallery-matrix','collectibles/gallery.html',0],
   ['vault-record','extras/easter-eggs.html',0],
@@ -49,7 +50,30 @@ async function run(name,type,options) {
     return {mode:wrapper.dataset.pwMode,representation:wrapper.dataset.pwRepresentation,variant:wrapper.dataset.pwVariant,width:r.width,articleWidth:document.querySelector('main.content').getBoundingClientRect().width,overflow:wrapper.scrollWidth-wrapper.clientWidth,headers:[...t.tHead.rows[0].cells].map(c=>c.textContent.trim())};
    });
    if(['path-record','path-comparison','condition-result','vault-record','archive-record'].includes(kind)) assert.equal(state.mode,'record',`${name}/${locale}/${width}/${kind}: prose needs full-width records`);
-   if(kind==='compact-threshold') {
+   if(kind==='affection-checkpoints') {
+    assert.equal(state.representation,'definition'); assert.equal(state.mode,'record');
+    assert.deepEqual(state.headers,locale?['Character','Observable checkpoints']:['角色','可观察的关键检查点']);
+    assert.equal(await table.locator('tbody tr').count(),6);
+    assert(state.overflow<=1,'no overflow in the six character checkpoints');
+   }
+   if(kind==='point-ledger') {
+    assert.equal(state.variant,'ledger');assert.equal(state.mode,'record');
+    const fields=await table.evaluate(t=>{
+     const right=t.getBoundingClientRect().right,values=[];
+     for(const row of t.tBodies[0].rows){
+      const c=row.cells[3],box=c.getBoundingClientRect();
+      for(const n of c.childNodes) if(n.nodeType===3 && n.data.trim()){
+       const range=document.createRange();range.selectNodeContents(n);
+       const r=range.getBoundingClientRect();
+       values.push({text:n.data.trim(),cut:r.right-Math.min(box.right,right),left:box.left-r.left});
+      }
+     }
+     return values;
+    });
+    assert(fields.length>0 && fields.every(x=>x.cut<=1&&x.left<=1),name+'/'+locale+width+': clipped Use value '+JSON.stringify(fields.filter(x=>x.cut>1||x.left>1)));
+    if(locale)assert(fields.some(x=>x.text==='Auto'),'D6 automatic choice is present');
+   }
+   if(kind==='compact-route') {
     assert.equal(state.representation,'compact');
     if(width===430) assert(state.width < state.articleWidth-16,`${name}/${locale}: short lookup should not be stretched`);
    }

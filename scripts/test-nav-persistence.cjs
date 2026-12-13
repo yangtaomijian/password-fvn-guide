@@ -133,7 +133,10 @@ async function run(name, type, options) {
       }
       await p.locator('#navbarCollapse .dropdown-toggle').first().click();
       assert.equal(await p.locator('#navbarCollapse .dropdown-toggle').first().getAttribute('aria-expanded'),'true');
-      await p.locator('main h1').click();
+      // The home h1 is a visually hidden document title. Dismiss the
+      // desktop dropdown by clicking the visible scene, outside the menu.
+      await p.locator('#pw-home-scene .travel-stage').click({position:{x:1000,y:260}});
+      assert.equal(await p.locator('#navbarCollapse .dropdown-toggle').first().getAttribute('aria-expanded'),'false');
       assert.equal(await p.evaluate(key=>localStorage.getItem(key),key),remembered,'Desktop dropdown must not overwrite mobile choices'); checks++;
       const eggsTarget=await desktopEggs.evaluate(a=>a.href);
       await Promise.all([p.waitForURL(eggsTarget),desktopEggs.click()]);await settled(p);

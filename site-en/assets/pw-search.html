@@ -222,12 +222,33 @@
       const desiredY = targetY - visibleHeaderBottom() - 10;
       window.scrollTo({top:Math.min(maxY, Math.max(0, desiredY)), behavior:'instant'});
     };
-    await nextFrame();
-    await nextFrame();
-    if (!isCurrent() || !target.getClientRects().length) return;
-    place();
-    await afterHeaderSettles();
-    if (isCurrent()) place();
+    // A reader can take over before either pass. A scroll event alone is
+    // ambiguous here: native fragment navigation and place() both emit it.
+    const input = new AbortController();
+    const listen = { capture:true, passive:true, signal:input.signal };
+    const cancel = () => input.abort();
+    window.addEventListener('wheel', event => {
+      if (event.deltaY && !event.ctrlKey) cancel();
+    }, listen);
+    window.addEventListener('touchmove', cancel, listen);
+    window.addEventListener('pointerdown', event => {
+      if (event.button === 1 || event.clientX >= document.documentElement.clientWidth) cancel();
+    }, listen);
+    window.addEventListener('keydown', event => {
+      if (event.isComposing || event.target.isContentEditable ||
+          event.target.matches?.('input, textarea, select')) return;
+      if (['Home','End','PageUp','PageDown','ArrowUp','ArrowDown',' '].includes(event.key)) cancel();
+    }, listen);
+    try {
+      await nextFrame();
+      await nextFrame();
+      if (input.signal.aborted || !isCurrent() || !target.getClientRects().length) return;
+      place();
+      await afterHeaderSettles();
+      if (!input.signal.aborted && isCurrent()) place();
+    } finally {
+      input.abort();
+    }
   };
 
   // Tab fragments are safe deep links; keep password details folded.
@@ -239,6 +260,16 @@
     if (pane?.matches('details[id^="medal-"]') && /\/collectibles\/medals\.html$/.test(location.pathname)) {
       pane.open = true;
       void placeFragment(pane, location.hash, cycle);
+      return;
+    }
+    // Path P can be entered below the introductory spoiler warning.
+    // Position its visible heading or the linked summary without opening it.
+    if (pane?.matches('details#final-path-p-tier-2-hint, details#final-path-p-tier-3-hint')) {
+      void placeFragment(pane, location.hash, cycle);
+      return;
+    }
+    if (pane?.matches('section') && pane.querySelector(':scope > #final-path-p-tier-3-hint')) {
+      void placeFragment(pane.querySelector(':scope > h2') || pane, location.hash, cycle);
       return;
     }
     if (!pane?.matches('.tab-pane')) {
@@ -279,6 +310,12 @@
     window.addEventListener("pageshow", () => requestAnimationFrame(syncRestoredTabs));
     window.addEventListener("hashchange", activateLinkedTab);
     window.addEventListener("pagehide", () => { fragmentCycle += 1; });
+    // WebKit can scroll to the bottom when a newly focused search field
+    // is detached on Escape. Blur it before Quarto removes the dialog.
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !event.isComposing &&
+          event.target.matches?.(".aa-DetachedContainer .aa-Input")) event.target.blur();
+    }, true);
     let wasOpen = false;
     const update = () => {
       const open = document.body.classList.contains("aa-Detached");

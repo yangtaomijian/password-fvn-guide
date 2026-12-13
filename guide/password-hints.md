@@ -192,7 +192,7 @@ Path P 的最终流程中包含一个独立密码。它不属于普通的按日�
 </details>
 
 <details id="final-path-p-tier-3-hint">
-<summary><strong>三级提示</strong></summary>
+<summary><strong>三级提示（会显示完整密码）</strong></summary>
 
 完整密码：`APOTHEOSIS`。
 </details>
