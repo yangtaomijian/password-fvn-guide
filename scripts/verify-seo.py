@@ -30,6 +30,7 @@ EN_HOME_DESCRIPTION = "An unofficial guide and walkthrough reference for Passwor
 PAIRED = {
     "index.html",
     "discussions.html",
+    "updates.html",
     "guide/route-overview.html",
     "guide/path-system.html",
     "guide/password-hints.html",
@@ -301,8 +302,8 @@ def verify_search_indexes() -> None:
     import json
 
     for path, expected in (
-        (SITE / "search.json", EXPECTED_ZH_PAGES - {"discussions.html"}),
-        (SITE / "en/search.json", EXPECTED_EN_PAGES - {"discussions.html"}),
+        (SITE / "search.json", EXPECTED_ZH_PAGES - {"discussions.html", "updates.html"}),
+        (SITE / "en/search.json", EXPECTED_EN_PAGES - {"discussions.html", "updates.html"}),
     ):
         records = json.loads(path.read_text(encoding="utf-8"))
         pages = {record["href"].split("#", 1)[0] for record in records}
@@ -316,14 +317,14 @@ def main() -> None:
     verify_sitemaps()
     verify_images()
     verify_search_indexes()
-    print("HTML pages: 36/36")
-    print("Descriptions, canonicals, lang, OG, Twitter: 36/36")
-    print("Chinese hreflang pages: 18/18")
-    print("English hreflang pages: 18/18")
-    print("Reciprocal language pairs: 18/18")
+    print("HTML pages: 38/38")
+    print("Descriptions, canonicals, lang, OG, Twitter: 38/38")
+    print("Chinese hreflang pages: 19/19")
+    print("English hreflang pages: 19/19")
+    print("Reciprocal language pairs: 19/19")
     print("Bilingual Versions pairs: 4/4")
-    print("Chinese sitemap URLs: 18")
-    print("English sitemap URLs: 18")
+    print("Chinese sitemap URLs: 19")
+    print("English sitemap URLs: 19")
     print("Normalized sitemap home URLs: 2/2")
     print("Search index page sets: 17/17 + 17/17")
     print("Social images present and 1200x630: 4/4 source/output")

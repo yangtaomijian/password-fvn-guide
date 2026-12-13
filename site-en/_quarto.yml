@@ -14,6 +14,7 @@ project:
   render:
     - index.md
     - discussions.md
+    - updates.md
     - guide/route-overview.md
     - guide/path-system.md
     - guide/password-hints.md
@@ -106,6 +107,9 @@ website:
           - href: versions/legacy-mechanics.md
             text: Legacy Mechanics Archive
 
+      - href: updates.md
+        text: Updates
+
   sidebar:
     style: docked
     collapse-level: 1
@@ -159,6 +163,9 @@ website:
           - href: versions/legacy-mechanics.md
             text: Legacy Mechanics Archive
 
+      - href: updates.md
+        text: Updates
+
   page-footer:
     left: |
       <div class="pw-publication-footer">
@@ -188,7 +195,9 @@ format:
       - assets/pw-search.css
       - assets/pw-discussion.css
       - assets/pw-feedback.css
+      - assets/pw-reading.css
     include-after-body:
+      - assets/pw-reading.html
       - assets/pw-layout-controls.html
       - assets/pw-publication-v2a.html
       - assets/pw-reference-v2b.html

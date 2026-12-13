@@ -4991,3 +4991,11 @@ main.content .pw-mobile-table-scroll:focus-visible {
   main.content > :is(p, ul, ol, dl),
   main.content section > :is(p, ul, ol, dl) { max-width: none; }
 }
+
+/* Keep the existing wrap fallback at the desktop breakpoint. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #quarto-header #navbarCollapse .navbar-nav { column-gap: 0; }
+  #quarto-header #navbarCollapse .navbar-nav > .nav-item > .nav-link {
+    padding-inline: .31rem;
+  }
+}

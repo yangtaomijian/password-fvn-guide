@@ -31,7 +31,7 @@ page_keys = {
     "extras/easter-eggs.html": "extras.easter-eggs",
 }
 assert len(page_keys) == 16
-expected_pages = {"index.html", "discussions.html", *page_keys}
+expected_pages = {"index.html", "discussions.html", "updates.html", *page_keys}
 expected = {f"{prefix}{page}" for prefix in ("", "en/") for page in expected_pages}
 actual = {
     path.relative_to(site).as_posix() for path in site.rglob("*.html")
@@ -39,7 +39,7 @@ actual = {
     and path.name != "googlef0776754787f4a8e.html"
 }
 assert actual == expected, f"bilingual page set differs: missing={sorted(expected-actual)}, extra={sorted(actual-expected)}"
-assert len(actual) == 36
+assert len(actual) == 38
 
 # Both language projects own the same runtime and page map.
 asset_names = (
@@ -96,8 +96,8 @@ for relative in sorted(expected):
     if relative.endswith("discussions.html"):
         assert 'id="pw-discussion-hub"' in text
         assert 'id=\"language\"' not in text and 'language-label' not in text, relative
-    elif relative.endswith("index.html"):
-        assert relative in {"index.html", "en/index.html"}
+    elif relative.endswith(("index.html", "updates.html")):
+        assert relative in {"index.html", "en/index.html", "updates.html", "en/updates.html"}
     else:
         assert relative.removeprefix("en/") in page_keys
 
@@ -108,4 +108,4 @@ if staging:
     assert (site / ".assetsignore").is_file()
 else:
     assert not headers.exists(), "production build unexpectedly contains staging X-Robots-Tag"
-print(f"Password Discussion {'staging' if staging else 'production'} output: 18 ZH + 18 EN pages, 32 mounts, 36 feedback slots, no active Giscus")
+print(f"Password Discussion {'staging' if staging else 'production'} output: 19 ZH + 19 EN pages, 32 mounts, 38 feedback slots, no active Giscus")

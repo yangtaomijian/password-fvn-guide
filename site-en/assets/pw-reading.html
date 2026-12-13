@@ -1,0 +1,54 @@
+<script>
+(() => {
+  "use strict";
+  const main = document.getElementById("quarto-document-content");
+  if (!main) return;
+  // Keep native disclosures, their existing IDs and the reader's chosen open state.
+  main.querySelectorAll("section.level2").forEach(section => {
+    const levels = section.querySelectorAll(":scope > details > summary");
+    if (levels.length !== 3 || !section.querySelector("summary strong")) return;
+    levels.forEach((summary, index) => {
+      const tier = document.createElement("span");
+      tier.className = "reading-label clue-tier";
+      tier.setAttribute("aria-hidden", "true");
+      tier.textContent = ["I", "II", "III"][index];
+      summary.parentElement.dataset.tier = String(index + 1);
+      summary.prepend(tier);
+    });
+  });
+
+  // The layout controller owns activation, focus and the footer. Only position
+  // its existing floating control if a full 42px target and both gutters fit.
+  const header = document.getElementById("quarto-header");
+  const title = header?.querySelector(".navbar-brand");
+  const tools = header?.querySelector(".quarto-navbar-tools");
+  if (!title || !tools || !main.querySelector("#quarto-back-to-top")) return;
+  const root = document.documentElement;
+  const row = header.querySelector(".quarto-secondary-nav > .container-fluid");
+  function placeReturn() {
+    const left = title.getBoundingClientRect();
+    const right = tools.getBoundingClientRect();
+    const gap = right.left - left.right;
+    const mobile = innerWidth < 992 && left.width > 0 && right.width > 0;
+    const primary = mobile && gap >= 52;
+    const secondary = row?.getBoundingClientRect();
+    // On very narrow split screens reserve the end of the breadcrumb row.
+    // Never place a floating control over an existing link or the article.
+    const compact = mobile && !primary && !!secondary && secondary.height >= 42 && secondary.width >= 220;
+    root.classList.toggle("pw-return-in-header", primary || compact);
+    root.classList.toggle("pw-return-in-row", compact);
+    if (primary || compact) {
+      const track = compact ? secondary : right;
+      const x = compact ? secondary.right - 47 : (left.right + right.left) / 2 - 21;
+      const y = track.top - header.getBoundingClientRect().top + (track.height - 42) / 2;
+      root.style.setProperty("--pw-return-x", Math.round(x) + "px");
+      root.style.setProperty("--pw-return-y", Math.round(y) + "px");
+    }
+  }
+  const resize = new ResizeObserver(placeReturn);
+  [header, title, tools].forEach(node => resize.observe(node));
+  if (row) resize.observe(row);
+  window.addEventListener("resize", placeReturn);
+  document.fonts.ready.then(placeReturn);
+})();
+</script>

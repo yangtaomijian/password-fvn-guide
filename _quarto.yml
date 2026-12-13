@@ -15,6 +15,7 @@ project:
   render:
     - index.md
     - discussions.md
+    - updates.md
     - guide/route-overview.md
     - guide/path-system.md
     - guide/password-hints.md
@@ -139,6 +140,9 @@ website:
           - href: versions/legacy-mechanics.md
             text: 旧版本机制档案
 
+      - href: updates.md
+        text: 更新记录
+
   sidebar:
     style: docked
     collapse-level: 1
@@ -192,6 +196,9 @@ website:
           - href: versions/legacy-mechanics.md
             text: 旧版本机制档案
 
+      - href: updates.md
+        text: 更新记录
+
   page-footer:
     left: |
       <div class="pw-publication-footer">
@@ -223,7 +230,9 @@ format:
       - assets/pw-search.css
       - assets/pw-discussion.css
       - assets/pw-feedback.css
+      - assets/pw-reading.css
     include-after-body:
+      - assets/pw-reading.html
       - assets/pw-layout-controls.html
       - assets/pw-publication-v2a.html
       - assets/pw-reference-v2b.html

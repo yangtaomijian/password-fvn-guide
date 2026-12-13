@@ -177,9 +177,11 @@
     "extras/easter-eggs.html",
     "guide/faq.html",
     "discussions.html",
+    "updates.html",
     "index.html"
   ];
   const SHARED_FRAGMENTS = {
+    "updates.html": ["guide-layout", "notebook-and-hints", "choices-and-discussions", "search-and-gallery", "first-edition"],
     "collectibles/compendium.html": ["florencia", "hoss", "orlando", "sal"],
     "collectibles/gallery.html": [
       "cg-unlock-index", "dave", "dean", "hoss", "memories", "orlando",
@@ -347,9 +349,10 @@
     const pathSegments = window.location.pathname
       .split("/")
       .filter(Boolean);
-    const section = ["guide", "collectibles", "mechanics", "versions", "extras"]
+    const section = ["guide", "collectibles", "mechanics", "versions", "extras", "updates.html"]
       .find((candidate) => pathSegments.includes(candidate)) || "home";
     const sectionLabels = {
+      "updates.html": "更新记录",
       home: "首页",
       guide: "攻略",
       collectibles: "收集",
@@ -387,9 +390,9 @@
 
     rootElement.dataset.pwLayoutControlsInitialized = "true";
 
-    // Easter Eggs remains a primary category even with a direct destination.
-    document.querySelector('#quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-container > a[href$="extras/easter-eggs.html"]')
-      ?.closest('li').classList.add('pw-nav-direct-section');
+    // Direct destinations have the same hierarchy as the other categories.
+    document.querySelectorAll('#quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-container > a:is([href$="extras/easter-eggs.html"], [href$="updates.html"])')
+      .forEach(link => link.closest('li').classList.add('pw-nav-direct-section'));
 
     // Keep native/adaptive table ownership; every remaining source table gets
     // one local scroller, including Quarto's generated Bootstrap wrappers.
