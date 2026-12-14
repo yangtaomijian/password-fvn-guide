@@ -3,36 +3,52 @@ title: "Updates"
 description: "This page tracks changes to the Password b0.85 guide."
 toc: false
 search: false
+include-after-body:
+  - ../assets/update-log.html
 ---
 
 For differences between b0.7 and b0.85, see the [Version Archives](versions/b085-changes.md).
 
-## Guide layout {#guide-layout}
+## Layout and navigation {#layout-updates .update-group}
 
-**Guide updated on 14 December 2026.**
+### <time datetime="2026-12-15">15 December 2026</time> {#gallery-and-directory}
+
+- On wider screens, the [CG Gallery](collectibles/gallery.md#gallery-locator-root) shows the grid lookup and search side by side. You can keep one scene open while you search for another. Clearing one result leaves the other in place.
+- Links in [All guides](index.md#home-directory-heading) on the home page now use the same blue as the walkthrough.
+
+### <time datetime="2026-12-14">14 December 2026</time> {#guide-layout}
 
 - Thin lines and the numerals I, II and III distinguish the three tiers of [password hints](guide/password-hints.md). As before, you can open each hint separately.
 - When you scroll up on a phone, the Back to top button now appears in the header, clear of the clues.
 
-## The final Path P password and the notebook {#notebook-and-hints}
+## Page redesigns {#page-redesigns .update-group .major-update}
 
-- **13 December 2026**. The [Tier 3 hint for Path P](guide/password-hints.md#final-path-p-password) now warns you that opening it will reveal the full password.
+### Home page notebook {#notebook-and-hints}
+
 - **15 November 2026**. The [home page](index.md) now has a notebook with tabs for Routes, Hints and Collectibles. Under Hints, pick D4 / D6, D7, D10 or D17 to go straight to the hints for that check.
-- **17 October 2026**. The final Path P password now has three tiers of hints. You can try solving it before revealing the answer.
 
-## Character choices and discussions {#choices-and-discussions}
+## Guide releases {#guide-versions .update-group .major-update}
 
-- **12 October 2026**. The [Affection and Character Choice Guide](mechanics/affection.md) now lists choices by day for each character. You can also compare [friendship and romance scenes](mechanics/affection-differences.md). Matching pages in English and Chinese now share a discussion.
-- **6 October 2026**. You can follow recent comments back to their original pages from [All guide discussions](discussions.md). On desktop, you can hide the table of contents to make room for wide tables.
-
-## Search and the CG Gallery {#search-and-gallery}
-
-- **28 September 2026**. On phones, you can open the full-size [Route and Path chart](guide/route-overview.md) and pinch to zoom in on a branch.
-- **19 September 2026**. Select a slot in the [CG Gallery](collectibles/gallery.md) and choose **View details** to see how to unlock it. You can collapse the full index.
-- **5 September 2026**. You can search by character, day or common alias. Search results leave out hidden password hints.
-
-## b0.85 · First guide edition {#first-edition}
+### b0.85 · First guide edition {#first-edition}
 
 - **29 July 2026**. The Chinese guide went live with character Routes, lettered Paths, password hints, Medals, the Gallery and the Compendium.
 - **2 August 2026**. The English guide went live. The English Version Archives followed on **3 August**, covering changes to Routes, passwords and mechanics between b0.7 and b0.85.
 - **4 August 2026**. The [FAQ](guide/faq.md) explains why the character icons on a save slot sometimes disagree with the story.
+
+## Hints, search and discussions {#guide-extras .update-group}
+
+### Path P password hints {#path-p-hints}
+
+- **13 December 2026**. The [Tier 3 hint for Path P](guide/password-hints.md#final-path-p-password) now warns you that opening it will reveal the full password.
+- **17 October 2026**. The final Path P password now has three tiers of hints. You can try solving it before revealing the answer.
+
+### Character choices and discussions {#choices-and-discussions}
+
+- **12 October 2026**. The [Affection and Character Choice Guide](mechanics/affection.md) now lists choices by day for each character. You can also compare [friendship and romance scenes](mechanics/affection-differences.md). Matching pages in English and Chinese now share a discussion.
+- **6 October 2026**. You can follow recent comments back to their original pages from [All guide discussions](discussions.md). On desktop, you can hide the table of contents to make room for wide tables.
+
+### Search and the CG Gallery {#search-and-gallery}
+
+- **28 September 2026**. On phones, you can open the full-size [Route and Path chart](guide/route-overview.md) and pinch to zoom in on a branch.
+- **19 September 2026**. Select a slot in the [CG Gallery](collectibles/gallery.md) and choose **View details** to see how to unlock it. You can collapse the full index.
+- **5 September 2026**. You can search by character, day or common alias. Search results leave out hidden password hints.

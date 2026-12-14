@@ -625,7 +625,10 @@
             <option value="4">4</option>
           </select>
 
-          <button type="button" id="gallery-locator-go">View details</button>
+          <div class="gallery-location-actions">
+            <button type="button" id="gallery-locator-go">View details</button>
+            <button type="button" id="gallery-location-clear" aria-label="Clear position" hidden>Clear</button>
+          </div>
         </div>
         <div class="gallery-location-output">
           <div class="gallery-location-status" aria-live="polite"></div>
@@ -643,7 +646,7 @@
             placeholder="For example: Hoss, D8, or Memories row 6 column 4"
             autocomplete="off"
           >
-          <button type="button" id="gallery-locator-clear">Clear</button>
+          <button type="button" id="gallery-locator-clear" aria-label="Clear search">Clear</button>
         </div>
         <div class="gallery-search-status" aria-live="polite"></div>
         <div class="gallery-search-results"></div>
@@ -657,6 +660,7 @@
   const columnSelect = root.querySelector("#gallery-locator-column");
   const locateButton = root.querySelector("#gallery-locator-go");
   const searchInput = root.querySelector("#gallery-locator-query");
+  const clearLocationButton = root.querySelector("#gallery-location-clear");
   const clearButton = root.querySelector("#gallery-locator-clear");
   const resultsElement = root.querySelector(
     ".gallery-search-results"
@@ -674,9 +678,9 @@
     ".gallery-search-detail"
   );
   let debounceTimer;
-  let currentTarget = null;
-  let currentMode = null;
-  let currentResults = [];
+  let locationRecord = null;
+  let searchRecord = null;
+  let activeQuery = "";
 
   const rowsForTab = (tab) =>
     Array.from(
@@ -704,6 +708,8 @@
   };
 
   const clearLocationOutput = () => {
+    locationRecord = null;
+    clearLocationButton.hidden = true;
     locationStatusElement.replaceChildren();
     locationDetailElement.replaceChildren();
   };
@@ -768,115 +774,73 @@
     });
   };
 
-  const clearTargetHighlight = () => {
-    if (!currentTarget) {
-      return;
-    }
-
-    currentTarget.cellElement.classList.remove("gallery-cell-target");
-
-    currentTarget = null;
-    currentMode = null;
+  // A cell can be selected by either lookup, or by both at once.
+  const updateTargets = () => {
+    records.forEach((record) => {
+      record.cellElement.classList.toggle(
+        "gallery-cell-target",
+        record === locationRecord || record === searchRecord
+      );
+    });
   };
 
-  const replaceUrl = ({
-    includeLocation = true,
-    includeQuery = true
-  } = {}) => {
+  const resultKey = (record) => record.key || record.guideId;
+
+  const replaceUrl = () => {
     const url = new URL(window.location.href);
-    const query = searchInput.value.trim();
-
-    if (includeLocation) {
-      url.searchParams.set("tab", tabSelect.value.toLowerCase());
-      url.searchParams.set("row", rowSelect.value);
-      url.searchParams.set("col", columnSelect.value);
+    const params = url.searchParams;
+    if (locationRecord) {
+      params.set("tab", locationRecord.tab.toLowerCase());
+      params.set("row", locationRecord.row);
+      params.set("col", locationRecord.column);
     } else {
-      ["tab", "row", "col"].forEach((parameter) => {
-        url.searchParams.delete(parameter);
-      });
+      ["tab", "row", "col"].forEach((key) => params.delete(key));
     }
 
-    if (includeQuery && query) {
-      url.searchParams.set("q", query);
-    } else {
-      url.searchParams.delete("q");
-    }
+    // Quarto consumes "q" for site search before the locator runs.
+    params.delete("q");
+    if (activeQuery) params.set("cg", activeQuery);
+    else params.delete("cg");
+    if (searchRecord) params.set("pick", resultKey(searchRecord));
+    else params.delete("pick");
 
-    window.history.replaceState(null, "", url);
+    window.history.replaceState(window.history.state, "", url);
   };
 
-  const locateRecord = (record, {
-    updateUrl = true,
-    mode = "location"
-  } = {}) => {
-    if (mode === "search") {
-      clearLocationOutput();
-    } else {
-      clearSearchOutput();
-      clearMatchHighlights();
-      currentResults = [];
-    }
+  const positionLabel = (record) =>
+    `${record.tab} · row ${record.row}, column ${record.column} · ` +
+    record.sceneLabel;
 
-    clearTargetHighlight();
-    currentTarget = record;
-    currentMode = mode;
-    record.cellElement.classList.add("gallery-cell-target");
-
-    const statusMessage =
-      `${record.tab} · row ${record.row}, column ${record.column} · ` +
-      record.sceneLabel;
-
-    if (mode === "search") {
-      searchStatusElement.textContent = statusMessage;
-      renderDetail(record, searchDetailElement);
-    } else {
-      locationStatusElement.textContent = statusMessage;
-      renderDetail(record, locationDetailElement);
-    }
-
-    if (updateUrl) {
-      replaceUrl({
-        includeLocation: true,
-        includeQuery: mode === "search"
-      });
-    }
-  };
-
-  const selectSearchRecord = (record) => {
-    if (record.inGallery) {
-      tabSelect.value = record.tab;
-      populateRows(record.tab, record.row);
-      columnSelect.value = String(record.column);
-      locateRecord(record, { mode: "search" });
-      return;
-    }
-
-    clearLocationOutput();
-    clearMatchHighlights();
-    clearTargetHighlight();
-    currentMode = "search";
-    searchStatusElement.textContent =
-      `Not in Gallery · ${record.sceneLabel}`;
-    renderDetail(record, searchDetailElement);
-    replaceUrl({ includeLocation: false, includeQuery: true });
+  const locateRecord = (record) => {
+    locationRecord = record;
+    clearLocationButton.hidden = false;
+    locationStatusElement.textContent = positionLabel(record);
+    renderDetail(record, locationDetailElement);
+    updateTargets();
   };
 
   const locateSelected = () => {
     const record = recordsByPosition.get(
-      positionKey(
-        tabSelect.value,
-        Number.parseInt(rowSelect.value, 10),
-        Number.parseInt(columnSelect.value, 10)
-      )
+      positionKey(tabSelect.value, rowSelect.value, columnSelect.value)
     );
-
-    if (!record) {
+    if (record) {
+      locateRecord(record);
+    } else {
       clearLocationOutput();
       locationStatusElement.textContent = "No Gallery scene was found at that position.";
-      return;
+      updateTargets();
     }
+    replaceUrl();
+  };
 
-    locateRecord(record, { mode: "location" });
+  const selectSearchRecord = (record, { updateUrl = true } = {}) => {
+    searchRecord = record;
+    searchStatusElement.textContent = record.inGallery
+      ? positionLabel(record)
+      : `Not in Gallery · ${record.sceneLabel}`;
+    renderDetail(record, searchDetailElement);
+    updateTargets();
+    if (updateUrl) replaceUrl();
   };
 
   const matchReasonFor = (record, rawQuery, positionRecord) => {
@@ -999,26 +963,19 @@
   const applySearch = ({ updateUrl = true } = {}) => {
     const rawQuery = searchInput.value.trim();
     const query = rawQuery.toLowerCase();
+    activeQuery = rawQuery;
+    searchRecord = null;
     clearMatchHighlights();
+    updateTargets();
 
     if (!query) {
-      currentResults = [];
       clearSearchOutput();
-
-      if (updateUrl) {
-        replaceUrl({
-          includeLocation: currentMode === "location",
-          includeQuery: false
-        });
-      }
-
-      return currentResults;
+      if (updateUrl) replaceUrl();
+      return [];
     }
 
-    clearLocationOutput();
-    clearTargetHighlight();
     const positionRecord = parsePositionQuery(rawQuery);
-    currentResults = positionRecord
+    const currentResults = positionRecord
       ? [positionRecord]
       : searchRecords.filter((record) =>
           record.searchText.includes(query)
@@ -1050,62 +1007,30 @@
       }
     }
 
-    if (updateUrl) {
-      replaceUrl({ includeLocation: false, includeQuery: true });
-    }
-
+    if (updateUrl) replaceUrl();
     return currentResults;
   };
 
   const clearSearchOnly = () => {
     window.clearTimeout(debounceTimer);
     searchInput.value = "";
-    clearMatchHighlights();
-    currentResults = [];
-    clearSearchOutput();
-
-    if (currentMode === "search") {
-      clearTargetHighlight();
-    }
-
-    replaceUrl({
-      includeLocation: currentMode === "location",
-      includeQuery: false
-    });
+    applySearch();
   };
 
-  const clearAll = () => {
-    window.clearTimeout(debounceTimer);
-    searchInput.value = "";
-    clearMatchHighlights();
-    clearTargetHighlight();
-    currentResults = [];
-    clearSearchOutput();
+  clearLocationButton.addEventListener("click", () => {
     clearLocationOutput();
-    tabSelect.value = "Memories";
-    populateRows("Memories", 1);
-    columnSelect.value = "1";
-
-    const url = new URL(window.location.href);
-    ["tab", "row", "col", "q"].forEach((parameter) => {
-      url.searchParams.delete(parameter);
-    });
-    window.history.replaceState(null, "", url);
-  };
-
+    updateTargets();
+    replaceUrl();
+    locateButton.focus({ preventScroll: true });
+  });
   tabSelect.addEventListener("change", () => {
     populateRows(tabSelect.value, 1);
   });
   locateButton.addEventListener("click", locateSelected);
-  clearButton.addEventListener("click", clearAll);
+  clearButton.addEventListener("click", clearSearchOnly);
 
   searchInput.addEventListener("input", () => {
     window.clearTimeout(debounceTimer);
-
-    if (searchInput.value.trim()) {
-      clearLocationOutput();
-      clearTargetHighlight();
-    }
 
     debounceTimer = window.setTimeout(() => {
       applySearch();
@@ -1145,7 +1070,7 @@
   const column = [1, 2, 3, 4].includes(requestedColumn)
     ? requestedColumn
     : 1;
-  const initialQuery = parameters.get("q") || "";
+  const initialQuery = parameters.get("cg") || parameters.get("q") || "";
   const hasLocationParameters = ["tab", "row", "col"].every(
     (parameter) => parameters.has(parameter)
   );
@@ -1158,7 +1083,6 @@
   tabSelect.value = tab;
   populateRows(tab, row);
   columnSelect.value = String(column);
-  searchInput.value = initialQuery;
 
   const initialRecord = hasValidLocationParameters
     ? recordsByPosition.get(
@@ -1166,24 +1090,20 @@
       )
     : null;
 
-  if (initialQuery.trim()) {
-    const initialResults = applySearch({ updateUrl: false });
+  const restoreSearch = (query) => {
+    searchInput.value = query;
+    const matches = applySearch({ updateUrl: false });
+    const pick = parameters.get("pick");
+    // Old search links stored the selected hit in tab/row/col.
+    const legacyHit = !parameters.has("cg") && matches.includes(initialRecord);
+    const hit = legacyHit
+      ? initialRecord
+      : matches.find((record) => resultKey(record) === pick);
+    if (hit) selectSearchRecord(hit, { updateUrl: false });
+  };
 
-    if (initialRecord && initialResults.includes(initialRecord)) {
-      tabSelect.value = initialRecord.tab;
-      populateRows(initialRecord.tab, initialRecord.row);
-      columnSelect.value = String(initialRecord.column);
-      locateRecord(initialRecord, {
-        updateUrl: false,
-        mode: "search"
-      });
-    }
-  } else if (initialRecord) {
-    locateRecord(initialRecord, {
-      updateUrl: false,
-      mode: "location"
-    });
-  }
+  if (initialRecord) locateRecord(initialRecord);
+  if (initialQuery.trim()) restoreSearch(initialQuery);
 
   window.addEventListener("pageshow", () => {
     if (searchInput.value.trim()) {
@@ -1196,8 +1116,8 @@
     );
 
     if (recoveredQuery) {
-      searchInput.value = recoveredQuery;
-      applySearch();
+      restoreSearch(recoveredQuery);
+      replaceUrl();
     }
   }, { once: true });
   };
