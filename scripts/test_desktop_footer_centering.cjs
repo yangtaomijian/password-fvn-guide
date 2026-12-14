@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium, webkit } = require('playwright');
+const { checkFooter } = require('./footer-layout.cjs');
 const base = process.env.GUIDE_BASE_URL;
 assert(base && ['localhost', '127.0.0.1', '[::1]'].includes(new URL(base).hostname), 'Use a local bilingual preview');
 const out = process.env.PW_FOOTER_REPORT;
@@ -13,11 +14,18 @@ const quick = process.env.PW_FOOTER_QUICK === '1';
 const records = [];
 const frames = p => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 async function bottom(page) {
-  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
-  // WebKit may commit the rendered discussion's scroll range after the first scroll.
-  await page.waitForFunction(() => { scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); return document.querySelector('footer #quarto-back-to-top'); });
-  await page.waitForFunction(() => { scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); return scrollY + innerHeight >= document.documentElement.scrollHeight - 1; });
-  await frames(page);
+  // Collapsing the TOC can switch the compendium between records and tables.
+  await page.evaluate(() => window.pwAdaptiveTables.whenSettled());
+  // Require a stable scroll range and the docked control in the same frame.
+  await page.waitForFunction(async () => {
+    const height = document.documentElement.scrollHeight;
+    scrollTo({ top: height, behavior: 'instant' });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const footer = document.querySelector('footer.footer');
+    return height === document.documentElement.scrollHeight && scrollY + innerHeight >= height - 1 &&
+      footer.getBoundingClientRect().bottom <= innerHeight + 1 &&
+      !!footer.querySelector('.pw-publication-footer-links > #quarto-back-to-top');
+  });
 }
 async function geometry(page) {
   return page.evaluate(() => {
@@ -26,7 +34,7 @@ async function geometry(page) {
     const footer = document.querySelector('footer.footer');
     return { main: rect(main), discussion: discussion?.hidden === false ? rect(discussion) : null,
       theme: document.body.classList.contains('quarto-dark') ? 'dark' : 'light', width: innerWidth, documentWidth: document.documentElement.scrollWidth,
-      footer: rect(footer), nodes: ['.nav-footer', '.pw-publication-footer', '#quarto-back-to-top'].map(selector => {
+      footer: rect(footer), nodes: ['.nav-footer', '.pw-publication-footer', '.pw-publication-footer-links'].map(selector => {
         const e = footer.querySelector(selector), r = e.getBoundingClientRect(), s = getComputedStyle(e);
         return { selector, box: rect(e), center: r.x + r.width / 2,
           styles: Object.fromEntries(['fontSize', 'lineHeight', 'color', 'textAlign', 'backgroundColor', 'borderRadius'].map(k => [k, s[k]])),
@@ -37,6 +45,7 @@ async function geometry(page) {
 async function check(page, meta, baseline) {
   await bottom(page);
   const g = await geometry(page);
+  g.layout = await checkFooter(page, JSON.stringify(meta));
   for (const n of g.nodes) assert(Math.abs(n.center - g.width / 2) <= 1, `${JSON.stringify(meta)}: ${n.selector} center ${n.center} must equal page center ${g.width / 2}`);
   assert.equal(g.theme, meta.theme);
   assert(g.documentWidth <= g.width, 'No horizontal overflow');
@@ -53,9 +62,7 @@ async function check(page, meta, baseline) {
     assert.deepEqual(g.discussion, old.discussion, 'Footer CSS must not change discussion geometry');
     for (let i = 0; i < g.nodes.length; i++) {
       const a = g.nodes[i], b = old.nodes[i];
-      assert.deepEqual(a.styles, b.styles, 'Footer appearance is preserved');
       assert.equal(a.text, b.text); assert.deepEqual(a.links, b.links);
-      if (g.width >= 1440) { assert.equal(a.box.width, b.box.width); assert.equal(a.box.height, b.box.height); }
     }
     await oldStyle.evaluate(e => e.remove()); await bottom(page);
   }

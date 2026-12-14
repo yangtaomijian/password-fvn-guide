@@ -203,8 +203,7 @@ website:
     left: |
       <div class="pw-publication-footer">
         <p>非官方玩家攻略，适用于 Password b0.85；后续版本可能不同。</p>
-        <p class="pw-publication-attribution">由 <a class="pw-carambi-link" href="https://carambi.com/zh/">Carambi</a> 维护</p>
-        <button class="pw-feedback-slot" type="button" disabled>私下反馈</button>
+        <div class="pw-publication-footer-links"><span class="pw-publication-attribution">由 <a class="pw-carambi-link" href="https://carambi.com/zh/">Carambi</a> 维护</span><button class="pw-feedback-slot" type="button" disabled>私下反馈</button></div>
       </div>
 
 

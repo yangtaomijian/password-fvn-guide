@@ -89,6 +89,13 @@ for relative in sorted(expected):
     assert text.count("main.after(mount);") == 1, relative
     assert text.count("const runtime = window.__pwDiscussionRuntime;") == 3, relative
     assert text.count('class="pw-feedback-slot" type="button" disabled') == 1, relative
+    assert text.count('id="quarto-back-to-top"') == 1, relative
+    assert text.count('class="pw-publication-footer-links"') == 1, relative
+    assert re.search(
+        r'<div class="pw-publication-footer-links">\s*<span class="pw-publication-attribution">[^<]*'
+        r'<a class="pw-carambi-link"[^>]+>Carambi</a>[^<]*</span>\s*<button class="pw-feedback-slot"',
+        text,
+    ), relative
     assert text.count("trigger.disabled = false;") == 1, relative
     assert "https://giscus.app/client.js" not in text, f"active Giscus client in {relative}"
     assert 'id="giscus-base-theme"' not in text, f"active Giscus config in {relative}"

@@ -425,7 +425,7 @@
     footer?.querySelectorAll(".nav-footer > div").forEach((slot) => {
       if (!slot.textContent.trim() && !slot.children.length) slot.textContent = "";
     });
-    const footerCenter = footer?.querySelector(".nav-footer-center");
+    const footerLinks = footer?.querySelector(".pw-publication-footer-links");
     const returnControl = document.getElementById("quarto-back-to-top");
     if (returnControl) {
       returnControl.setAttribute("aria-label", returnControl.textContent.trim());
@@ -444,16 +444,13 @@
         }
       });
     }
-    if (footerCenter && !footerCenter.textContent.trim() && !footerCenter.children.length) {
-      footerCenter.textContent = "";
-      if (returnControl && "IntersectionObserver" in window) {
-        const origin = document.createComment("return-control-origin");
-        returnControl.before(origin);
-        new IntersectionObserver(([entry]) => {
-          if (entry.isIntersecting) footerCenter.append(returnControl);
-          else origin.after(returnControl);
-        }).observe(footer);
-      }
+    if (footerLinks && returnControl && "IntersectionObserver" in window) {
+      const origin = document.createComment("return-control-origin");
+      returnControl.before(origin);
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) footerLinks.append(returnControl);
+        else if (footerLinks.contains(returnControl)) origin.after(returnControl);
+      }).observe(footer);
     }
 
     syncNavbarActive();

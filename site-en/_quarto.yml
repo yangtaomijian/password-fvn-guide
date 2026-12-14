@@ -170,8 +170,7 @@ website:
     left: |
       <div class="pw-publication-footer">
         <p>Unofficial fan-made guide for Password b0.85; later releases may differ.</p>
-        <p class="pw-publication-attribution">Maintained by <a class="pw-carambi-link" href="https://carambi.com/">Carambi</a></p>
-        <button class="pw-feedback-slot" type="button" disabled>Private feedback</button>
+        <div class="pw-publication-footer-links"><span class="pw-publication-attribution">Maintained by <a class="pw-carambi-link" href="https://carambi.com/">Carambi</a></span><button class="pw-feedback-slot" type="button" disabled>Private feedback</button></div>
       </div>
 
 

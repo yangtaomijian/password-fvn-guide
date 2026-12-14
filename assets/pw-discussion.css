@@ -241,7 +241,7 @@
 
 /* Keep mobile comment actions reachable while the fixed guide control is visible. */
 @media (max-width: 767.98px) {
-  body:has(#pw-public-discussion .pw-discussion-composer-host:not([hidden])) #quarto-back-to-top {
+  body:has(#pw-public-discussion .pw-discussion-composer-host:not([hidden])) main #quarto-back-to-top {
     visibility: hidden !important;
     pointer-events: none;
   }
