@@ -15,6 +15,7 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 - On wider screens, the [CG Gallery](collectibles/gallery.md#gallery-locator-root) shows the grid lookup and search side by side. You can keep one scene open while you search for another. Clearing one result leaves the other in place.
 - Links in [All guides](index.md#home-directory-heading) on the home page now use the same blue as the walkthrough.
+- The black-and-white arrow turns into a hand over links and drop-downs. The blue blocks on the back of the hand light up when you press. To use your system cursor, turn off “Themed cursor” in the footer. Your browser remembers the setting for both languages.
 
 ### <time datetime="2026-12-14">14 December 2026</time> {#guide-layout}
 

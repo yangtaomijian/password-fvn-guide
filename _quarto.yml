@@ -2,6 +2,7 @@ project:
   type: website
   output-dir: _site
   resources:
+    - assets/cursors/
     - assets/favicon-32x32.png
     - assets/apple-touch-icon.png
     - assets/portrait-blink/
@@ -203,7 +204,7 @@ website:
     left: |
       <div class="pw-publication-footer">
         <p>非官方玩家攻略，适用于 Password b0.85；后续版本可能不同。</p>
-        <div class="pw-publication-footer-links"><span class="pw-publication-attribution">由 <a class="pw-carambi-link" href="https://carambi.com/zh/">Carambi</a> 维护</span><button class="pw-feedback-slot" type="button" disabled>私下反馈</button></div>
+        <div class="pw-publication-footer-links"><span class="pw-publication-attribution">由 <a class="pw-carambi-link" href="https://carambi.com/zh/">Carambi</a> 维护</span><button class="pw-feedback-slot" type="button" disabled>私下反馈</button><button id="cursor-style" type="button" role="switch" aria-checked="true" hidden>作品风格指针<span aria-hidden="true"></span></button></div>
       </div>
 
 
@@ -211,6 +212,7 @@ format:
   html:
     canonical-url: true
     include-in-header:
+      - assets/pw-cursor.html
       - assets/pw-discussion-config.html
     template-partials:
       - templates/metadata.html
@@ -230,6 +232,7 @@ format:
       - assets/pw-discussion.css
       - assets/pw-feedback.css
       - assets/pw-reading.css
+      - assets/pw-cursor.css
     include-after-body:
       - assets/pw-reading.html
       - assets/pw-layout-controls.html
