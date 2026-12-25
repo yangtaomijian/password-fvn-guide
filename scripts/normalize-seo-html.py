@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import re
+import hashlib
 import sys
 from html import escape, unescape
 from pathlib import Path
@@ -71,8 +72,18 @@ def main() -> None:
     pages = content_pages(site)
     if len(pages) != EXPECTED_PAGES:
         raise ValueError(f"expected {EXPECTED_PAGES} HTML pages, found {len(pages)}")
+    data = (site / "assets/pw-discussion.css").read_bytes()
+    if (site / "en/assets/pw-discussion.css").read_bytes() != data:
+        raise ValueError("Discussion stylesheet language mirror mismatch")
+    version = hashlib.sha256(data).hexdigest()[:12]
+    pattern = re.compile(r'(href="[^"\n]*assets/pw-discussion\.css)(?:\?v=[0-9a-f]+)?(")')
     for path in pages:
         replace_title(path)
+        text, count = pattern.subn(lambda m: m[1] + "?v=" + version + m[2], path.read_text(encoding="utf-8"))
+        if count != 1:
+            raise ValueError(f"{path}: expected exactly one Discussion stylesheet link")
+        path.write_text(text, encoding="utf-8")
+    print("Discussion CSS cache version:", version)
 
 
 if __name__ == "__main__":
