@@ -1,0 +1,302 @@
+<script>
+(() => {
+  'use strict';
+  const transport = window.__pwDiscussionRuntime?.transport;
+  if (!transport?.community) return;
+  const en = document.documentElement.lang === 'en';
+  const categories = en ? {help:'Help', tip:'Tip', story:'Story', other:'Other'} :
+    {help:'求助', tip:'技巧', story:'剧情讨论', other:'其他'};
+  const spoilers = en ? {story:'Story spoilers', ending:'Ending spoilers'} :
+    {story:'剧情剧透', ending:'结局剧透'};
+  function author(row) {
+    if (row.displayName) return row.displayName;
+    const name = en ? 'Guest' : '访客';
+    if (Number.isSafeInteger(row.guestNumber) && row.guestNumber > 0)
+      return name + ' ' + String(row.guestNumber).padStart(2, '0');
+    if (Number.isSafeInteger(row.legacyFloor) && row.legacyFloor > 1)
+      return name + (en ? ' · post #' + row.legacyFloor : ' · ' + row.legacyFloor + ' 楼');
+    return name;
+  }
+  // The server projects inherited warnings across unloaded ancestors. Also
+  // preserve the strongest warning visible on this page and its references.
+  function protect(root) {
+    const levels = new Map([[root.id,root.spoiler]]);
+    for (const reply of root.replies || []) {
+      const flags = [root.spoiler, reply.spoiler, levels.get(reply.replyToCommentId)];
+      if (reply.replyTo?.id === reply.replyToCommentId) flags.push(reply.replyTo?.spoiler);
+      if (flags.some(Boolean)) reply.spoiler = flags.some(level => level && level !== 'story') ? 'ending' : 'story';
+      levels.set(reply.id,reply.spoiler);
+    }
+  }
+  function labels(row) {
+    const list = [];
+    if (Object.hasOwn(categories, row.category)) list.push(categories[row.category]);
+    if (row.category === 'help') list.push(row.resolved ? (en ? 'Solved' : '已解决') : (en ? 'Open' : '待解答'));
+    return list;
+  }
+  // A participant belongs to one root across languages. A receipt belongs to
+  // one comment only. Neither is a draft, subscription proof or reaction ID.
+  const memory = new Map();
+  const valid = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
+  const key = (kind, id) => 'pw-community-v1:' + kind + ':' + id;
+  function save(k, value) {
+    memory.set(k, value);
+    try {
+      if (value === null) localStorage.removeItem(k);
+      else localStorage.setItem(k, JSON.stringify(value));
+    } catch { /* Keep controls usable in this tab. */ }
+  }
+  function read(k) {
+    if (memory.has(k)) return memory.get(k);
+    try { return JSON.parse(localStorage.getItem(k)); } catch { return null; }
+  }
+  function participant(root) {
+    const existing = root && read(key('thread', root));
+    if (valid(existing)) return existing;
+    const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2,'0')).join('');
+    if (root) save(key('thread', root), token);
+    return token;
+  }
+  function remember(posted, input) {
+    if (!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(posted.commentId)) return;
+    if (!input.parentCommentId) save(key('thread', posted.commentId), input.community.participant);
+    if (valid(posted.receipt) && Number.isSafeInteger(posted.until))
+      save(key('own', posted.commentId), {receipt:posted.receipt, until:Math.min(posted.until, Date.now()+900000)});
+  }
+
+  function create({make, state, bodyLabel, bodyDisclosure, busy, renderPage, postNotice}) {
+    const fields = make('div','pw-topic-fields');
+    function select(name, label, options) {
+      const wrapper = make('label','',label);
+      const control = make('select','pw-discussion-input');
+      control.id = 'pw-discussion-' + name;
+      for (const [value, text] of Object.entries(options)) control.add(new Option(text, value));
+      wrapper.append(control);
+      fields.append(wrapper);
+      return control;
+    }
+    const category = select('category', en ? 'Topic' : '主评分类', categories);
+    category.value = 'other';
+    const spoiler = select('spoiler', en ? 'Spoiler warning' : '剧透提示',
+      {'':en ? 'No spoilers' : '无剧透', ...spoilers});
+    bodyLabel.before(fields);
+    const choices = new Map();
+    function store() { choices.set(state.draftKey, {category:category.value, spoiler:spoiler.value}); }
+    category.onchange = spoiler.onchange = store;
+    function restore(selected) {
+      const saved = choices.get(state.draftKey);
+      category.parentElement.hidden = !!selected;
+      category.value = saved?.category || 'other';
+      spoiler.value = saved?.spoiler || '';
+      constrain(selected);
+    }
+    function constrain(selected) {
+      const level = selected?.comment.spoiler || selected?.root.spoiler;
+      spoiler.options[0].disabled = !!level;
+      spoiler.options[1].disabled = level === 'ending';
+      if (spoiler.selectedOptions[0]?.disabled) spoiler.value = level;
+    }
+    function input(selected) {
+      constrain(selected);
+      return {participant:participant(selected?.root.id),
+        ...(!selected ? {category:category.value} : {}), ...(spoiler.value ? {spoiler:spoiler.value} : {})};
+    }
+    function lock(value) { category.disabled = spoiler.disabled = value; }
+
+    // A deep link focuses the warning. Spoiler text is not mounted until the
+    // reader opts in to that specific comment, never to the whole thread.
+    const shown = new Map();
+    function body(article, comment) {
+      if (shown.get(comment.id) !== comment.spoiler) shown.delete(comment.id);
+      if (!comment.spoiler) return bodyDisclosure.render(article, comment);
+      const box = make('div','pw-spoiler');
+      const toggle = make('button','pw-discussion-action');
+      toggle.type = 'button';
+      const content = make('div');
+      content.id = 'pw-warning-' + comment.id;
+      toggle.setAttribute('aria-controls', content.id);
+      const warning = comment.spoiler === 'story' ? spoilers.story : spoilers.ending;
+      function paint() {
+        const open = shown.has(comment.id);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = warning + ' · ' + (open ? (en ? 'Hide' : '收起') : (en ? 'Reveal' : '展开'));
+        content.hidden = !open;
+        if (!open) content.replaceChildren();
+        else content.append(make('p','pw-discussion-body',comment.body));
+      }
+      toggle.onclick = () => {
+        if (shown.has(comment.id)) shown.delete(comment.id);
+        else shown.set(comment.id, comment.spoiler);
+        paint();
+      };
+      paint();
+      box.append(toggle, content);
+      article.append(box);
+    }
+    const expiryTimers = [];
+    function reset() {
+      for (const timer of expiryTimers) clearTimeout(timer);
+      expiryTimers.length = 0;
+    }
+    function actions(host, comment, root) {
+      const k = key('own',comment.id);
+      const owner = read(k);
+      if (!valid(owner?.receipt) || !Number.isSafeInteger(owner.until) || !transport.control ||
+          comment.authorKind !== 'guest') return;
+      const deadline = owner.until;
+      if (deadline <= Date.now() && comment !== root) { save(k,null); return; }
+      function add(action, label) {
+        const remove = action === 'withdraw';
+        const button = make('button','pw-discussion-action pw-owner',label);
+        button.type = 'button';
+        button.dataset.action = action;
+        button.disabled = !!root.loadingReplies || state.posting || state.pending;
+        host.append(button);
+        if (remove) {
+          button.title = en ? 'Available for 15 minutes after posting' : '发布后 15 分钟内可撤回';
+          expiryTimers.push(setTimeout(() => {
+            button.remove();
+            if (comment !== root) save(k,null);
+          }, Math.max(0,deadline-Date.now())));
+        }
+        button.onclick = async () => {
+          if (state.pending || state.posting || root.loadingReplies) return;
+          if (remove && !confirm(en ? 'Withdraw this comment? Replies will remain. This cannot be undone.' :
+              '确定撤回这条留言吗？其他人的回复会保留，撤回后无法恢复。')) return;
+          if (remove && Date.now() >= deadline) { button.remove(); return; }
+          const resolved = !comment.resolved;
+          busy(true);
+          try {
+            await transport.control({commentId:comment.id, receipt:owner.receipt, action, ...(!remove ? {resolved} : {})});
+          } catch {
+            let error = host.querySelector('.pw-control-error');
+            if (!error) {
+              error = make('span','pw-control-error',en ? 'Could not confirm the change. Refresh to check.' : '无法确认操作结果，请刷新查看。');
+              error.setAttribute('role','alert');
+              host.append(error);
+            }
+            return;
+          } finally { busy(false); }
+          if (remove) {
+            save(k,null);
+            Object.assign(comment,{status:'withdrawn',displayName:null,body:null,canReply:false,pageHash:null});
+            if (root !== comment) root.publishedReplies = Math.max(0,root.publishedReplies-1);
+            for (const reply of root.replies) if (reply.replyToCommentId === comment.id)
+              reply.replyTo = {id:comment.id,status:'withdrawn'};
+          } else comment.resolved = resolved;
+          renderPage();
+          postNotice.textContent = remove ? (en ? 'Comment withdrawn.' : '已撤回留言。') :
+            resolved ? (en ? 'Marked as solved.' : '已标为解决。') : (en ? 'Question reopened.' : '已取消解决。');
+          const target = document.getElementById('pw-comment-'+comment.id) || postNotice;
+          target.focus({preventScroll:true});
+        };
+      }
+      if (root === comment && comment.category === 'help')
+        add('resolve',comment.resolved ? (en ? 'Reopen' : '取消解决') : (en ? 'Mark solved' : '标为已解决'));
+      if (deadline > Date.now()) add('withdraw',en ? 'Withdraw' : '撤回');
+    }
+    return {body, actions, reset, restore, constrain, input, lock, remember, forget:() => choices.delete(state.draftKey)};
+  }
+  function threads({read, make, words, state, context, findComment, renderPage}) {
+    // A targeted response includes the first two replies plus the requested
+    // reply. It must never advance the independent sequential page cursor.
+    async function slice(id, persistent, afterReply = null) {
+      const data = await read(persistent ? context.guideVersion : state.activeVersion, null,
+        persistent ? 'persistent' : 'current', {target:id, afterReply});
+      const rows = (persistent ? data.persistent : data.currentVersion)?.comments;
+      if (!Array.isArray(rows) || rows.length > 1) throw Error('INVALID_THREAD');
+      const row = rows[0];
+      if (row && (!Array.isArray(row.replies) || row.replies.some(r => r.parentCommentId !== row.id) ||
+          (row.discussionScope === 'persistent') !== persistent)) throw Error('INVALID_THREAD');
+      return row;
+    }
+    function merge(root, page, sequential) {
+      const items = new Map(root.replies.map(r => [r.id, r]));
+      for (const reply of page.replies) items.set(reply.id, reply);
+      root.replies = [...items.values()].sort((a,b) => a.createdAt < b.createdAt ? -1 :
+        a.createdAt > b.createdAt ? 1 : a.id.localeCompare(b.id));
+      root.replyCount = page.replyCount;
+      root.publishedReplies = page.publishedReplies;
+      if (sequential) {
+        root.nextReply = page.nextReply;
+        root.pagesRead = (root.pagesRead || 0) + 1;
+        for (const reply of page.replies) root.jumps?.delete(reply.id);
+      }
+    }
+    async function target(page, id, persistent, valid = () => true) {
+      if (page.comments.some(c => c.id === id || c.replies.some(r => r.id === id))) return true;
+      const row = await slice(id,persistent);
+      if (!valid() || !row || (row.id !== id && !row.replies.some(r => r.id === id))) return false;
+      let root = page.comments.find(r => r.id === row.id);
+      if (!root) {
+        root = row;
+        root.linked = true;
+        page.comments.unshift(root);
+        page.seen.add(root.id);
+      } else merge(root,row,false);
+      if (row.replies.findIndex(r => r.id === id) >= 2) (root.jumps ??= new Set()).add(id);
+      return true;
+    }
+    async function next(root) {
+      const cursor = root.nextReply;
+      const page = await slice(root.id,root.discussionScope === 'persistent',cursor);
+      if (page?.id !== root.id || !page.replies.length || page.nextReply === cursor ||
+          (page.nextReply && page.nextReply !== page.replies.at(-1).id)) throw Error('INVALID_REPLY_PAGE');
+      merge(root,page,true);
+    }
+    // Re-fetch rather than reusing moderated bodies during an atomic refresh.
+    async function restore(page, previous, persistent) {
+      for (const old of previous?.comments || []) {
+        if (old.linked && !page.seen.has(old.id)) await target(page,old.id,persistent);
+        const root = page.comments.find(r => r.id === old.id);
+        if (!root) continue;
+        for (let i=0; i<old.pagesRead && root.nextReply; i++) await next(root);
+        for (const id of old.jumps || []) await target(page,id,persistent);
+      }
+    }
+    function pager(article, root) {
+      if (!root.nextReply && root.replyCount <= 2) return;
+      const box = make('div','pw-reply-pager');
+      const progress = make('span','', (en ? 'Replies ' : '回复 ') + root.replies.length + ' / ' + root.replyCount);
+      progress.setAttribute('role','status');
+      box.append(progress);
+      article.append(box);
+      if (!root.nextReply || root.replies.length >= root.replyCount) return;
+      const button = make('button','pw-discussion-action pw-more-replies',
+        root.loadingReplies ? words.loading : root.replyError ? words.retry : en ? 'More replies' : '更多回复');
+      button.disabled = !!root.loadingReplies || state.pending || state.posting;
+      button.type = 'button';
+      if (root.replyError) progress.textContent = root.replyError;
+      box.append(button);
+      button.onclick = async () => {
+        if (root.loadingReplies || state.pending || state.posting) return;
+        root.loadingReplies = button.disabled = true;
+        article.querySelectorAll('.pw-owner').forEach(b => { b.disabled = true; });
+        button.textContent = words.loading;
+        const before = new Set(root.replies.map(r => r.id));
+        try {
+          await next(root);
+          root.replyError = '';
+        } catch (error) {
+          root.replyError = error?.name === 'TimeoutError' ? words.timeout : words.error;
+        } finally { root.loadingReplies = false; }
+        if (findComment(root.id)?.root !== root) return;
+        const current = document.getElementById('pw-comment-'+root.id)?.querySelector('.pw-more-replies');
+        const top = current?.getBoundingClientRect().top;
+        const editor = document.activeElement?.closest('.pw-discussion-composer') && document.activeElement;
+        const focused = document.activeElement === current;
+        renderPage();
+        const first = root.replies.find(r => !before.has(r.id));
+        const node = first ? document.getElementById('pw-comment-'+first.id) :
+          document.getElementById('pw-comment-'+root.id)?.querySelector('.pw-more-replies');
+        if (editor?.isConnected) editor.focus({preventScroll:true});
+        if (node && focused) node.focus({preventScroll:true});
+        if (node && !editor && top >= 0 && top < innerHeight)
+          window.scrollBy({top:node.getBoundingClientRect().top-top,behavior:'instant'});
+      };
+    }
+    return {target, restore, pager};
+  }
+  window.__pwCommunity = Object.freeze({categories, author, labels, protect, create, threads});
+})();
+</script>

@@ -13,8 +13,10 @@
   if (origin !== `https://${expectedApiHost}` || !/^0x[A-Za-z0-9]+$/.test(turnstileSitekey)) return;
   const config = Object.freeze({ origin, turnstileSitekey });
   const endpoint = config.origin + '/v1/discussion';
+  const community = meta('pw-discussion-community') === 'on';
   const legacyReactionTypes = ['like', 'heart', 'smile', 'celebrate', 'thinking'];
   function reactionTypesFor(input) {
+    if (community && input.reactionVersion === 3) return [...legacyReactionTypes, 'sad', 'surprised', 'thanks'];
     if (input.reactionVersion !== undefined && input.reactionVersion !== 1 && input.reactionVersion !== 2) throw Error('INVALID_REACTION_VERSION');
     return input.reactionVersion === 2 ? [...legacyReactionTypes, 'sad'] : legacyReactionTypes;
   }
@@ -108,7 +110,22 @@
     } finally { clearTimeout(timer); }
   }
   window.__pwDiscussionRemoteTransport = Object.freeze({
-    reactionVersion: 2,
+    community, reactionVersion: community ? 3 : 2,
+    async control({commentId, receipt, action, resolved}) {
+      if (!community || !uuid(commentId) || !/^[0-9a-f]{64}$/.test(receipt) ||
+          (action === 'resolve' ? typeof resolved !== 'boolean' : action !== 'withdraw')) throw Error('INVALID_CONTROL');
+      const payload = {commentId, receipt, action};
+      if (action === 'resolve') payload.resolved = resolved;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      try {
+        const response = await fetch(endpoint + '/control', {
+          method:'POST', mode:'cors', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer',
+          headers:{'content-type':'application/json'}, signal:controller.signal, body:JSON.stringify(payload),
+        });
+        if (response.status !== 200 || (await response.json())?.ok !== true) throw Error('CONTROL_FAILED');
+      } finally { clearTimeout(timer); }
+    },
     turnstileSitekey: config.turnstileSitekey,
     enrollSubscription(input) { return subscriptionRequest('', input, true); },
     readSubscriptionStatus(input) { return subscriptionRequest('/status', input, false); },
@@ -129,6 +146,18 @@
     },
     async readDiscussion(request, signal) {
       const url = new URL(endpoint);
+      if (community) {
+        url.searchParams.set('paged', '1');
+        url.searchParams.set('spoilerAware', '1');
+        if (request.target != null) {
+          if (!uuid(request.target) || request.cursor != null) throw Error('INVALID_TARGET');
+          url.searchParams.set('target', request.target);
+        }
+        if (request.afterReply != null) {
+          if (!request.target || !uuid(request.afterReply) || !['persistent','current'].includes(request.section)) throw Error('INVALID_CURSOR');
+          url.searchParams.set('afterReply', request.afterReply);
+        }
+      }
       for (const key of ['pageKey', 'locale', 'guideVersion'])
         url.searchParams.set(key, request[key]);
       for (const key of ['cursor', 'limit', 'section'])
@@ -140,7 +169,7 @@
     },
     async readSummary(request, signal) {
       const url = new URL(endpoint + '/summary');
-      for (const key of ['guideVersion', 'scope', 'locale', 'cursor', 'limit'])
+      for (const key of ['guideVersion', 'scope', 'locale', 'cursor', 'limit', ...(community ? ['category','unresolved'] : [])])
         if (request[key] !== null && request[key] !== undefined && request[key] !== '') url.searchParams.set(key, request[key]);
       const response = await fetch(url, { method: 'GET', signal, mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' });
       if (!response.ok) throw Error('DISCUSSION_READ_FAILED');
@@ -154,12 +183,18 @@
         replyToCommentId: input.replyToCommentId ?? null,
         turnstileToken: input.turnstileToken, honeypot: input.honeypot,
       };
+      if (community) {
+        const {participant, category, spoiler} = input.community;
+        payload.community = {participant};
+        if (!input.parentCommentId && category) payload.community.category = category;
+        if (spoiler) payload.community.spoiler = spoiler;
+      }
       if (input.subscriptionProof !== undefined) payload.subscriptionProof = input.subscriptionProof;
       let response;
       try {
         response = await fetch(endpoint + '/comments', {
           method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
-          ...(/^[0-9a-f]{64}$/.test(input.subscriptionProof ?? '') ? { redirect: 'error' } : {}),
+          ...(community || /^[0-9a-f]{64}$/.test(input.subscriptionProof ?? '') ? { redirect: 'error' } : {}),
           headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload),
         });
       } catch {
@@ -170,6 +205,7 @@
       let data = null;
       try { data = await response.json(); } catch { /* HTTP status remains authoritative. */ }
       if (response.status === 201) return {
+        ...(community ? {receipt:data?.receipt, until:data?.until} : {}),
         ok: true, httpStatus: 201, commentId: typeof data?.commentId === 'string' ? data.commentId : null,
       };
       const error = Error('DISCUSSION_POST_FAILED');

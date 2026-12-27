@@ -245,6 +245,7 @@ format:
       - assets/pw-discussion-runtime.html
       - assets/pw-share.html
       - assets/pw-composer.html
+      - assets/pw-community.html
       - assets/pw-discussion-ui.html
       - assets/pw-discussion-hub.html
       - assets/pw-feedback-ui.html

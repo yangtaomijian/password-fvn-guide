@@ -82,6 +82,8 @@ for relative in sorted(expected):
     assert text.count("if (window.__pwDiscussionRuntime) return;") == 1, relative
     assert text.count("const pageKeys = Object.freeze({") == 1, relative
     assert text.count("window.__pwShare = Object.freeze(") == 1, relative
+    assert text.count('window.__pwCommunity = Object.freeze(') == 1, relative
+    assert text.count('<meta name="pw-discussion-community" content="on">') == 1, relative
     assert text.count("window.__pwComposer = Object.freeze(") == 1, relative
     # Compare Discussion identity and output completeness, never translated guide prose.
     built_versions = re.findall(r"const guideVersion = '([^']+)'", text)

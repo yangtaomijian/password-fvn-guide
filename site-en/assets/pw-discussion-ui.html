@@ -7,6 +7,9 @@
   const mount = document.getElementById('pw-public-discussion');
   if (!mount || !context?.pageKey || !['fixture', 'staging', 'production'].includes(runtime.mode) || !runtime.transport) return;
 
+  const community = window.__pwCommunity;
+  const en = context.locale === 'en';
+  const author = row => community ? community.author(row) : row.displayName || words.guest;
   const words = context.locale === 'en' ? {
     title: 'Discussion', explainer: 'Public comments and replies about this guide page.',
     current: 'Current guide version', empty: 'No comments for this guide version yet.',
@@ -77,13 +80,13 @@
     writeFailed: 'Reaction couldn’t be saved. Try again.', rate: 'Too many reactions. Wait a moment and try again.',
     unknown: 'Reaction result is uncertain. Check its current state before trying again.',
     storage: 'Reactions are read-only because browser storage is unavailable.', retry: 'Refresh reactions',
-    names: { like: 'Helpful', heart: 'Thanks', smile: 'Happy', celebrate: 'Celebrate', thinking: 'Thinking', sad: 'Sad / Sympathy' },
+    names: { like: 'Helpful', heart: community ? 'Love' : 'Thanks', smile: 'Happy', celebrate: 'Celebrate', thinking: 'Thinking', sad: 'Sad / Sympathy', surprised:'Surprised', thanks:'Thank you' },
   } : {
     label: '表情反应', add: '添加表情反应', choices: '选择表情', selected: '已选',
     loading: '正在读取表情…', failed: '表情读取失败，请重试。', writeFailed: '表情未能保存，请重试。',
     rate: '表情操作过于频繁，请稍后再试。', unknown: '表情操作结果不确定，请先核对当前状态再操作。',
     storage: '浏览器存储不可用，表情仅供查看。', retry: '刷新表情',
-    names: { like: '赞同、有帮助', heart: '喜欢、感谢', smile: '开心、友善', celebrate: '庆祝', thinking: '思考、保留意见', sad: '难过、共情' },
+    names: { like: '赞同、有帮助', heart: community ? '喜欢' : '喜欢、感谢', smile: '开心、友善', celebrate: '庆祝', thinking: '思考、保留意见', sad: '难过、共情', surprised:'惊讶', thanks:'感谢' },
   };
   const subscriptionWords = context.locale === 'en' ? {
     optIn: 'Email me when someone replies directly to this comment', email: 'Email (private)',
@@ -194,8 +197,10 @@
   const requestFor = (guideVersion, cursor = null, section = 'current') => ({
     site: context.site, locale: context.locale, pageKey: context.pageKey, guideVersion, cursor, section,
   });
-  const read = async (guideVersion, cursor, section = 'current') => {
-    const response = await runtime.readList('readDiscussion', requestFor(guideVersion, cursor, section));
+  const read = async (guideVersion, cursor, section = 'current', detail = {}) => {
+    const request = requestFor(guideVersion, cursor, section);
+    if (community) Object.assign(request, {paged:'1', spoilerAware:'1'}, detail);
+    const response = await runtime.readList('readDiscussion', request);
     if (response?.ok !== true || !response.thread || !Array.isArray(response.currentVersion?.comments) ||
         response.currentVersion.guideVersion !== guideVersion || !Array.isArray(response.earlierVersions)) {
       throw Error('INVALID_DISCUSSION_RESPONSE');
@@ -203,9 +208,11 @@
     return response;
   };
   // Reactions have their own cache, identity and errors. They never reject comment operations.
-  const reactionProtocol = runtime.transport.reactionVersion === 2 ? { reactionVersion: 2 } : {};
-  const reactionTypes = ['like', 'heart', 'smile', 'celebrate', 'thinking', ...(reactionProtocol.reactionVersion === 2 ? ['sad'] : [])];
-  const reactionEmoji = { like: '👍', heart: '❤️', smile: '😄', celebrate: '🎉', thinking: '🤔', sad: '😢' };
+  const threads = community?.threads({read, make, words, state, context, findComment, renderPage});
+  const reactionProtocol = community && runtime.transport.reactionVersion === 3 ? {reactionVersion:3} : runtime.transport.reactionVersion === 2 ? { reactionVersion: 2 } : {};
+  const reactionTypes = ['like', 'heart', 'smile', 'celebrate', 'thinking', ...(reactionProtocol.reactionVersion >= 2 ? ['sad'] : []),
+    ...(reactionProtocol.reactionVersion === 3 ? ['surprised','thanks'] : [])];
+  const reactionEmoji = { like: '👍', heart: '❤️', smile: '😄', celebrate: '🎉', thinking: '🤔', sad: '😢', surprised:'😮', thanks:'🙏' };
   const reactionReadEnabled = typeof runtime.transport.readReactions === 'function';
   const reactionWriteEnabled = reactionReadEnabled && typeof runtime.transport.setReaction === 'function';
   const visitorStorageKey = 'carambi.password.reactionVisitorId';
@@ -468,6 +475,8 @@
   // Keep raw pages/seen IDs/cursors intact; project only the public display tree.
   function projectRoots(roots) {
     return roots.flatMap(root => {
+      if (community && Number.isInteger(root.replyCount))
+        return root.status === 'published' || root.publishedReplies > 0 ? [root] : [];
       // Root pagination returns the complete flat reply list for each tree.
       // Keep anonymous context only when this tree still has published content.
       if (root.status !== 'published' && !(root.replies ?? []).some(reply => reply.status === 'published')) return [];
@@ -478,7 +487,7 @@
     });
   }
   function visibleCount(page) {
-    return projectRoots(page.comments).reduce((count, root) => count + 1 + root.replies.length, 0);
+    return projectRoots(page.comments).reduce((count, root) => count + 1 + (root.replyCount ?? root.replies.length), 0);
   }
   function findComment(id) {
     for (const page of [state.persistent, state.pages.get(state.activeVersion)]) {
@@ -499,13 +508,22 @@
   function renderReplyReference(comment, root) {
     if (!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(comment.replyToCommentId ?? '')) return null;
     const target = comment.replyTo?.id === comment.replyToCommentId ? comment.replyTo : null;
-    const label = target?.status === 'published' ? words.replyTo(target.displayName || words.guest) :
-      target?.status === 'hidden' ? words.replyHidden : target?.status === 'deleted' ? words.replyDeleted : words.replyMissing;
-    const known = target && ['published', 'hidden', 'deleted'].includes(target.status);
+    const original = community && (target?.id === root.id ? root : root.replies.find(r => r.id === target?.id));
+    const current = original && original.status !== 'published' ? original : target;
+    const label = current?.status === 'withdrawn' ? (en ? 'Reply to a withdrawn comment' : '回复已撤回的留言') :
+      current?.status === 'published' ? words.replyTo(author(original || target)) :
+      current?.status === 'hidden' ? words.replyHidden : current?.status === 'deleted' ? words.replyDeleted : words.replyMissing;
+    const known = target && ['published', 'hidden', 'deleted', 'withdrawn'].includes(target.status);
     const link = make(known ? 'a' : 'span', 'pw-discussion-reply-reference', `↳ ${label}`);
+    if (target?.status === 'published' && original?.status === 'published') {
+      const sensitive = root.spoiler || comment.spoiler || target.spoiler || original.spoiler;
+      const chars = sensitive ? [] : Array.from((original.body || '').replace(/\s+/g,' ').trim());
+      link.append(make('span','pw-quote',sensitive ? (en ? 'Spoiler hidden' : '剧透引用已隐藏') :
+        chars.slice(0,64).join('') + (chars.length > 64 ? '…' : '')));
+    }
     link.dataset.replyToCommentId = comment.replyToCommentId;
     if (!known) return link;
-    const url = new URL(location.href);
+    const url = new URL(community ? location.origin + location.pathname : location.href);
     url.hash = `pw-comment-${comment.replyToCommentId}`;
     if (root.discussionScope === 'persistent') {
       url.searchParams.set('discussionScope', 'persistent'); url.searchParams.delete('discussionVersion');
@@ -594,6 +612,7 @@
   // END SHARED COMMENT BODY DISCLOSURE
   const bodyDisclosure = createCommentBodyDisclosure({ make, prefix: 'pw', locale: context.locale });
   function renderComment(comment, isRoot, root = comment) {
+    if (isRoot) community?.protect(root);
     const article = make('article', isRoot ? 'pw-discussion-comment' : 'pw-discussion-reply');
     article.dataset.commentId = comment.id;
     article.id = `pw-comment-${comment.id}`;
@@ -601,16 +620,21 @@
     const published = comment.status === 'published';
     if (published) {
       const meta = make('div', 'pw-discussion-meta');
-      meta.append(make('strong', 'pw-discussion-author', comment.displayName || words.guest));
+      meta.append(make('strong', 'pw-discussion-author', author(comment)));
       if (comment.authorKind === 'maintainer') meta.append(make('span', 'pw-discussion-tag', words.maintainer));
       if (isRoot && comment.authorKind === 'maintainer' && comment.pinnedAt)
         meta.append(make('span', 'pw-discussion-tag', words.pinned));
+      if (community) {
+        if (comment.isStarter) meta.append(make('span','pw-discussion-tag',en ? 'Thread starter' : '楼主'));
+        if (isRoot) for (const text of community.labels(comment)) meta.append(make('span','pw-discussion-tag',text));
+      }
       meta.append(dateTime(comment.createdAt));
       if (isRoot && comment.discussionScope === 'persistent') meta.append(make('span', 'pw-discussion-tag', words.original + ' · ' + comment.guideVersion));
       article.append(meta);
       const reference = !isRoot && renderReplyReference(comment, root);
       if (reference) article.append(reference);
-      bodyDisclosure.render(article, comment);
+      if (tools) tools.body(article,comment);
+      else bodyDisclosure.render(article, comment);
       const actions = make('div', 'pw-discussion-actions');
       if (reactionReadEnabled && root.status === 'published') actions.append(reactionPanel(comment.id));
       if (isRoot && typeof comment.pageHash === 'string' && /^#[^?#]{1,255}$/.test(comment.pageHash)) {
@@ -631,6 +655,7 @@
       }
       const share = window.__pwShare?.comment(comment.id, root, !isRoot);
       if (share) actions.append(share);
+      if (writeEnabled) tools?.actions(actions,comment,root);
       if (reportEnabled) {
         const reportAction = make('button', 'pw-discussion-action pw-discussion-report-action', words.report);
         reportAction.type = 'button';
@@ -640,6 +665,7 @@
       if (actions.childElementCount) article.append(actions);
     } else {
       article.append(make('p', 'pw-discussion-tombstone',
+        comment.status === 'withdrawn' ? (en ? 'This comment was withdrawn.' : '这条留言已撤回。') :
         comment.status === 'hidden' ? words.hidden : words.deleted));
       article.append(dateTime(comment.createdAt));
     }
@@ -649,6 +675,7 @@
       comment.replies.forEach(reply => replies.append(renderComment(reply, false, root)));
       article.append(replies);
     }
+    if (isRoot) threads?.pager(article, root);
     return article;
   }
   function renderVersions() {
@@ -681,6 +708,7 @@
     rootAction.disabled = state.pending || state.posting;
     composer?.describe(rootAction, 'root');
     bodyDisclosure.reset();
+    tools?.reset();
     persistentComments.replaceChildren();
     const persistentPage = state.persistent;
     persistent.hidden = !persistentPage || (!projectRoots(persistentPage.comments).length && !persistentPage.nextCursor);
@@ -756,6 +784,7 @@
     make, context, state, bodyInput, bodyError, words, fieldError,
   }) : null;
 
+  const tools = community?.create({make, state, bodyLabel, bodyDisclosure, busy, renderPage, postNotice});
   let turnstileScript = null;
   let widgetId = null;
   let token = null;
@@ -776,6 +805,11 @@
   }
   function updateSubmit() {
     composer?.lock(state.posting);
+    tools?.lock(state.posting);
+    if (community) section.querySelectorAll('.pw-owner, .pw-more-replies').forEach(button => {
+      const root = button.closest('.pw-discussion-comment');
+      button.disabled = state.posting || state.pending || !!findComment(root.dataset.commentId)?.root.loadingReplies;
+    });
     subscriptionOptIn.disabled = subscriptionEmail.disabled = state.posting;
     const uncertain = state.uncertainTargets.has(state.activeTarget);
     confirmUnposted.hidden = !uncertain;
@@ -901,11 +935,12 @@
         formStatus.textContent = state.threadLocked ? words.postLocked : words.replyUnavailable;
         return;
       }
+      tools?.constrain(selected);
       const restored = state.replyUnavailable;
       state.replyUnavailable = false;
       state.activeReplyRootId = selected.root.id;
       composerTarget.dataset.parentCommentId = selected.root.id;
-      composerTarget.replaceChildren(make('span', '', words.replyingTo(selected.comment.displayName || words.guest)), dateTime(selected.comment.createdAt));
+      composerTarget.replaceChildren(make('span', '', words.replyingTo(author(selected.comment))), dateTime(selected.comment.createdAt));
       state.opener = action;
       action.parentElement.after(composerHost);
       if (restored) renderChallenge();
@@ -920,6 +955,7 @@
     if (state.activeTarget) closeComposer(false);
     state.activeTarget = target; state.activeReplyRootId = selected?.root.id ?? null; state.opener = opener;
     const draft = composer.restore(target, selected?.root);
+    tools?.restore(selected);
     nameInput.value = draft?.name ?? ''; bodyInput.value = draft?.body ?? '';
     subscriptionOptIn.checked = draft?.subscriptionOptIn === true; subscriptionEmail.value = draft?.subscriptionEmail ?? '';
     emailLabel.hidden = subscriptionEmail.hidden = !subscriptionOptIn.checked;
@@ -941,14 +977,16 @@
     if (!valid) (nameInput.hasAttribute('aria-invalid') ? nameInput : bodyInput).focus();
     return valid;
   }
-  async function refreshDiscussion() {
+  async function refreshDiscussion(postedId, postedPersistent = false) {
     // Stage every requested page before replacing caches: a later-page error
     // leaves the complete previous view and composer available for retry.
 
     saveDraft();
-    const loadedVersionRoots = state.pages.get(state.activeVersion)?.comments.length ?? 0;
-    const loadedPersistentRoots = state.persistent?.comments.length ?? 0;
-    const replyRootId = state.activeTarget?.startsWith('reply:') ? state.activeReplyRootId : null;
+    const loaded = page => page?.comments.filter(root => !root.linked).length ?? 0;
+    const loadedVersionRoots = loaded(state.pages.get(state.activeVersion));
+    const loadedPersistentRoots = loaded(state.persistent);
+    const replyId = state.activeTarget?.startsWith('reply:') ? state.activeTarget.slice(6) : null;
+    const replyRootId = replyId && state.activeReplyRootId;
     const replySection = replyRootId && state.persistent?.comments.some(root => root.id === replyRootId) ? 'persistent' :
       replyRootId && state.pages.get(state.activeVersion)?.comments.some(root => root.id === replyRootId) ? 'current' : null;
     const response = await read(state.activeVersion, null);
@@ -962,7 +1000,7 @@
       const cursors = new Set();
       // New roots can push the open reply target beyond the previous page count.
       while (selectedPage.nextCursor && (selectedPage.comments.length < expected ||
-          (replySection === selected && !selectedPage.seen.has(replyRootId)))) {
+          (!threads && replySection === selected && !selectedPage.seen.has(replyRootId)))) {
         if (cursors.has(selectedPage.nextCursor)) throw Error('REPEATED_DISCUSSION_CURSOR');
         cursors.add(selectedPage.nextCursor);
         const next = await read(selected === 'persistent' ? context.guideVersion : state.activeVersion, selectedPage.nextCursor, selected);
@@ -971,6 +1009,13 @@
         for (const root of data.comments) if (!selectedPage.seen.has(root.id)) { selectedPage.comments.push(root); selectedPage.seen.add(root.id); }
         selectedPage.nextCursor = data.nextCursor;
       }
+    }
+    if (threads) {
+      await threads.restore(page,state.pages.get(state.activeVersion),false);
+      await threads.restore(persistentPage,state.persistent,true);
+      if (replySection) await threads.target(replySection === 'persistent' ? persistentPage : page,
+        replyId,replySection === 'persistent');
+      if (postedId) await threads.target(postedPersistent ? persistentPage : page,postedId,postedPersistent);
     }
     state.pages.set(state.activeVersion, page);
     state.persistent = persistentPage;
@@ -1137,8 +1182,11 @@
     };
     if (subscriptionSnapshot?.proof) payload.subscriptionProof = subscriptionSnapshot.proof;
     try {
+      if (tools) payload.community = tools.input(selected);
       const posted = await runtime.transport.postComment(payload);
       if (posted?.httpStatus !== 201) throw Error('DISCUSSION_POST_FAILED');
+      tools?.remember(posted,payload);
+      tools?.forget();
       subscriptionPostedId = posted.commentId;
       // Subscription work is deliberately outside the comment request catch and refresh lifecycle.
       if (subscriptionSnapshot) queueMicrotask(() => { try { showSubscription(subscriptionSnapshot, subscriptionPostedId); } catch { /* Never change the confirmed public outcome. */ } });
@@ -1148,7 +1196,7 @@
       postNotice.textContent = target === 'root' ? words.rootSuccess : words.replySuccess;
       postNotice.dataset.state = 'success';
       try {
-        await refreshDiscussion();
+        await refreshDiscussion(posted.commentId, selected?.root.discussionScope === 'persistent');
         const rendered = posted.commentId && document.getElementById(`pw-comment-${posted.commentId}`);
         (rendered || postNotice).focus({ preventScroll: true });
       } catch {
@@ -1346,6 +1394,21 @@
       }
       const persistentTarget = new URLSearchParams(location.search).get('discussionScope') === 'persistent';
       const page = persistentTarget ? state.persistent : state.pages.get(state.activeVersion);
+      if (threads && page) {
+        if (visited.has(id)) break;
+        visited.add(id);
+        busy(true);
+        try {
+          const found = await threads.target(page,id.slice('pw-comment-'.length),persistentTarget,
+            () => run === locationGeneration);
+          if (!found) break;
+          renderPage();
+          continue;
+        } catch (error) {
+          readError(error, followLocation);
+          return;
+        } finally { busy(false); }
+      }
       if (!page?.nextCursor || visited.has(page.nextCursor)) break;
       visited.add(page.nextCursor);
       const loaded = persistentTarget ? await loadPersistent() : await loadMore();
