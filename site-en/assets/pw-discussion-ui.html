@@ -626,8 +626,11 @@
         const replyAction = make('button', 'pw-discussion-action pw-discussion-reply-action', words.reply);
         replyAction.type = 'button'; replyAction.disabled = state.pending || state.posting;
         replyAction.addEventListener('click', () => openComposer(`reply:${comment.id}`, replyAction));
+        composer.describe(replyAction, `reply:${comment.id}`, root);
         actions.append(replyAction);
       }
+      const share = window.__pwShare?.comment(comment.id, root, !isRoot);
+      if (share) actions.append(share);
       if (reportEnabled) {
         const reportAction = make('button', 'pw-discussion-action pw-discussion-report-action', words.report);
         reportAction.type = 'button';
@@ -676,6 +679,7 @@
     lockedNotice.hidden = page.status !== 'locked';
     rootAction.hidden = !writeEnabled || state.threadLocked || state.activeVersion !== context.guideVersion;
     rootAction.disabled = state.pending || state.posting;
+    composer?.describe(rootAction, 'root');
     bodyDisclosure.reset();
     persistentComments.replaceChildren();
     const persistentPage = state.persistent;
@@ -748,6 +752,9 @@
   form.append(composerTarget, identity, nameLabel, nameInput, nameError, bodyLabel, bodyInput, bodyError,
     subscriptionChoice, honeypot, verifySlot, formStatus, verifyRetry, confirmUnposted, actions);
   if (writeEnabled) composerHost.append(form);
+  const composer = writeEnabled ? window.__pwComposer.create({
+    make, context, state, bodyInput, bodyError, words, fieldError,
+  }) : null;
 
   let turnstileScript = null;
   let widgetId = null;
@@ -755,7 +762,7 @@
   let widgetGeneration = 0;
   const points = value => Array.from(value).length;
   function saveDraft() {
-    if (state.activeTarget) state.drafts.set(state.activeTarget,
+    if (state.activeTarget) state.drafts.set(state.draftKey,
       { name: nameInput.value, body: bodyInput.value, subscriptionOptIn: subscriptionOptIn.checked, subscriptionEmail: subscriptionEmail.value });
   }
   function fieldError(input, messageNode, messageText) {
@@ -768,6 +775,7 @@
     fieldError(bodyInput, bodyError, '');
   }
   function updateSubmit() {
+    composer?.lock(state.posting);
     subscriptionOptIn.disabled = subscriptionEmail.disabled = state.posting;
     const uncertain = state.uncertainTargets.has(state.activeTarget);
     confirmUnposted.hidden = !uncertain;
@@ -854,6 +862,7 @@
   function closeComposer(restoreFocus = true) {
     if (!state.activeTarget) return;
     saveDraft();
+    composer.close();
     const opener = state.opener;
     state.activeTarget = null; state.activeReplyRootId = null; state.replyUnavailable = false; state.opener = null;
     clearWidget();
@@ -910,7 +919,7 @@
     if (state.activeTarget === target) { nameInput.focus(); return; }
     if (state.activeTarget) closeComposer(false);
     state.activeTarget = target; state.activeReplyRootId = selected?.root.id ?? null; state.opener = opener;
-    const draft = state.drafts.get(target);
+    const draft = composer.restore(target, selected?.root);
     nameInput.value = draft?.name ?? ''; bodyInput.value = draft?.body ?? '';
     subscriptionOptIn.checked = draft?.subscriptionOptIn === true; subscriptionEmail.value = draft?.subscriptionEmail ?? '';
     emailLabel.hidden = subscriptionEmail.hidden = !subscriptionOptIn.checked;
@@ -1133,7 +1142,7 @@
       subscriptionPostedId = posted.commentId;
       // Subscription work is deliberately outside the comment request catch and refresh lifecycle.
       if (subscriptionSnapshot) queueMicrotask(() => { try { showSubscription(subscriptionSnapshot, subscriptionPostedId); } catch { /* Never change the confirmed public outcome. */ } });
-      state.drafts.delete(target); state.uncertainTargets.delete(target);
+      composer.forget(); state.uncertainTargets.delete(target);
       state.activeTarget = null; state.activeReplyRootId = null; state.replyUnavailable = false; state.opener = null;
       clearWidget(); composerHost.hidden = true; comments.before(composerHost);
       postNotice.textContent = target === 'root' ? words.rootSuccess : words.replySuccess;

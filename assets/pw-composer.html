@@ -1,0 +1,159 @@
+<script>
+(() => {
+  'use strict';
+  const en = document.documentElement.lang === 'en';
+  const prefix = 'pw-draft-v1:';
+  const week = 7 * 86400000;
+  function read(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      const saved = JSON.parse(raw);
+      if (typeof saved?.body === 'string' && Number.isFinite(saved.expires) &&
+          saved.expires > Date.now()) return {body:saved.body};
+      localStorage.removeItem(key);
+    } catch { /* Storage can be disabled or contain an unreadable record. */ }
+    return null;
+  }
+  function create({ make, context, state, bodyInput, bodyError, words, fieldError }) {
+    try {
+      for (const key of Object.keys(localStorage)) if (key.startsWith(prefix)) read(key);
+    } catch { /* Keep the in-memory composer usable. */ }
+    const button = (text, cls, click) => {
+      const b = make('button', cls, text);
+      b.type = 'button';
+      b.addEventListener('click', click);
+      return b;
+    };
+    const keyFor = (target, root) => prefix + JSON.stringify([
+      context.locale, context.pageKey, context.guideVersion,
+      root?.discussionScope === 'persistent' ? 'persistent' : 'versioned',
+      root?.guideVersion || context.guideVersion, target,
+    ]);
+    const toolbar = make('div', 'pw-compose-tools');
+    const info = make('span', 'pw-draft-info');
+    info.setAttribute('role', 'status');
+    const discard = button(en ? 'Clear draft' : '清除草稿', 'pw-draft-clear', () => {
+      if (state.posting || !state.activeTarget ||
+          !window.confirm(en ? 'Clear this draft on this device?' : '清除这份在本机保存的草稿？')) return;
+      bodyInput.value = '';
+      bodyInput.dispatchEvent(new Event('input', {bubbles:true}));
+      bodyInput.focus({preventScroll:true});
+    });
+    discard.hidden = true;
+    function label(opener, target, saved) {
+      if (!opener) return;
+      opener.textContent = target === 'root'
+        ? (saved ? (en ? 'Continue draft' : '继续草稿') : words.add)
+        : (saved ? (en ? 'Continue reply' : '继续回复') : words.reply);
+    }
+    function describe(opener, target, root) {
+      label(opener, target, read(keyFor(target, root)));
+    }
+    function restore(target, root) {
+      state.draftKey = keyFor(target, root);
+      const draft = state.drafts.get(state.draftKey) ?? read(state.draftKey);
+      bodyInput.placeholder = target === 'root'
+        ? (en ? 'Ask a question or share your thoughts. Please flag spoilers.' : '有哪里卡住了，或想聊聊剧情？涉及剧透请先提醒大家。')
+        : (en ? 'Write a reply. Please flag any spoilers.' : '写下你的回复吧。涉及剧透请先提醒大家。');
+      discard.hidden = !draft?.body;
+      info.textContent = draft?.body ? (en ? 'Draft restored' : '已恢复草稿') : '';
+      return draft;
+    }
+    function forget() {
+      state.drafts.delete(state.draftKey);
+      try { localStorage.removeItem(state.draftKey); } catch { /* Memory only. */ }
+      discard.hidden = true;
+      info.textContent = '';
+      label(state.opener, state.activeTarget, false);
+    }
+    // Only edits to the body extend its lifetime. Keep identity and email in memory.
+    bodyInput.addEventListener('input', () => {
+      if (!state.activeTarget || state.posting) return;
+      fieldError(bodyInput, bodyError, '');
+      const body = bodyInput.value;
+      discard.hidden = !body.trim();
+      try {
+        if (discard.hidden) {
+          localStorage.removeItem(state.draftKey);
+          info.textContent = '';
+        } else {
+          localStorage.setItem(state.draftKey, JSON.stringify({body, expires:Date.now() + week}));
+          info.textContent = en ? 'Text saved on this device for 7 days' : '仅正文保存在本机，保留 7 天';
+        }
+        label(state.opener, state.activeTarget, !discard.hidden);
+      } catch {
+        info.textContent = en ? 'Storage unavailable. Copy your text before leaving.' : '无法在本机保存，离开前请复制正文。';
+      }
+    });
+
+    const groups = [
+      ['Emoji', ['🙂','😂','🥹','😭','🥰','🤔','😳','🙏','❤️','👀','🐾','🐺','🤝','😅','🤗','😎','🎉','✨','👍','💡','🔑','🔒','🐱','🐶']],
+      [en ? 'Text faces' : '颜文字', [':)',';)',':D',':P',':(',':O','XD','<3',':3','>:3','UwU','OwO',';w;','T_T','^-^','TwT',
+        '(=・ω・=)','(｡･ω･｡)','(≧▽≦)','(つд⊂)','( •̀ ω •́ )✧','(ง •̀_•́)ง',':-)',';-)','^_^',":')",":'(",':/',':|','D:']]
+    ];
+    const panel = make('div', 'pw-expressions');
+    panel.id = 'pw-expressions';
+    panel.hidden = true;
+    panel.setAttribute('role','group');
+    panel.setAttribute('aria-label', en ? 'Insert an expression' : '插入表情');
+    const tabs = make('div','pw-expression-tabs');
+    const grid = make('div','pw-expression-grid');
+    const toggle = button(en ? '☺ Faces' : '☺ 表情', 'pw-expression-toggle', () => {
+      if (!panel.hidden) return close();
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      tabs.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      panel.scrollIntoView({block:'nearest',behavior:'instant'});
+    });
+    toggle.setAttribute('aria-controls',panel.id);
+    toggle.setAttribute('aria-expanded','false');
+    function close() {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+    }
+    function dismiss() { close(); toggle.focus({preventScroll:true}); }
+    function insert(value) {
+      if (state.posting || panel.hidden) return;
+      const start = bodyInput.selectionStart, end = bodyInput.selectionEnd;
+      const next = bodyInput.value.slice(0,start) + value + bodyInput.value.slice(end);
+      if (Array.from(next.trim()).length > 2000) {
+        fieldError(bodyInput, bodyError, words.bodyLong);
+        return;
+      }
+      bodyInput.setRangeText(value, start, end, 'end');
+      bodyInput.dispatchEvent(new Event('input', {bubbles:true}));
+      if (bodyInput.selectionEnd === bodyInput.value.length) bodyInput.scrollTop = bodyInput.scrollHeight;
+    }
+    function select(index) {
+      groups.forEach((_, i) => tabs.children[i].setAttribute('aria-pressed',String(i === index)));
+      grid.replaceChildren(...groups[index][1].map(value =>
+        button(value, value.length > 4 ? 'pw-face-wide' : '', () => insert(value))));
+      grid.dataset.group = String(index);
+      grid.scrollTop = 0;
+    }
+    groups.forEach(([title], i) => tabs.append(button(title, '', () => select(i))));
+    const exit = button('×', 'pw-expression-close', dismiss);
+    exit.setAttribute('aria-label', en ? 'Close faces' : '收起表情');
+    tabs.append(exit);
+    panel.append(tabs, grid);
+    toolbar.append(toggle, info, discard);
+    bodyError.after(toolbar, panel);
+    select(0);
+    document.addEventListener('keydown', event => {
+      if (!panel.hidden && event.key === 'Escape') { event.preventDefault(); dismiss(); }
+    });
+    const outside = event => {
+      if (!panel.hidden && !panel.contains(event.target) && !toggle.contains(event.target)) close();
+    };
+    document.addEventListener('click', outside);
+    document.addEventListener('keyup', event => { if (event.key === 'Tab') outside(event); });
+    function lock(locked) {
+      discard.disabled = toggle.disabled = bodyInput.readOnly = locked;
+      if (locked) close();
+    }
+    return {describe, restore, forget, close, lock};
+  }
+  window.__pwComposer = Object.freeze({create});
+})();
+</script>

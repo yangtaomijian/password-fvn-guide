@@ -81,6 +81,8 @@ for relative in sorted(expected):
     assert all(value not in text for value in forbidden), f"mixed environment config in {relative}"
     assert text.count("if (window.__pwDiscussionRuntime) return;") == 1, relative
     assert text.count("const pageKeys = Object.freeze({") == 1, relative
+    assert text.count("window.__pwShare = Object.freeze(") == 1, relative
+    assert text.count("window.__pwComposer = Object.freeze(") == 1, relative
     # Compare Discussion identity and output completeness, never translated guide prose.
     built_versions = re.findall(r"const guideVersion = '([^']+)'", text)
     assert built_versions == ['b0.85'], f"Discussion version differs in {relative}"

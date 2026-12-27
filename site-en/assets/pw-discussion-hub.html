@@ -34,6 +34,10 @@
     const meta=node('div','','meta');meta.append(node('span',d.guideVersion),node('span',d.discussionScope==='persistent'?words.persistent:words.reply(d.replyCount)));
     if(d.discussionScope==='persistent')meta.append(node('span',words.reply(d.replyCount)));
     const time=node('time',new Intl.DateTimeFormat(en?'en':'zh-CN',{dateStyle:'medium',timeStyle:'short'}).format(new Date(d.lastActivityAt)));time.dateTime=d.lastActivityAt;
+    if (runtime.isGuidePath(url.pathname)) {
+      const share = window.__pwShare?.comment(d.rootCommentId, d, false, url.pathname);
+      if (share) meta.append(share);
+    }
     article.append(meta,title,node('p',d.summary,'summary'),time);return article;
   }
   async function load(reset, scope = el('scope').value) {

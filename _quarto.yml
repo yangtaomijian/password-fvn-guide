@@ -243,6 +243,8 @@ format:
       - assets/pw-discussion-fixtures.html
       - assets/pw-discussion-remote.html
       - assets/pw-discussion-runtime.html
+      - assets/pw-share.html
+      - assets/pw-composer.html
       - assets/pw-discussion-ui.html
       - assets/pw-discussion-hub.html
       - assets/pw-feedback-ui.html

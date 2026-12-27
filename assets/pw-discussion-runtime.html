@@ -95,7 +95,7 @@
     }
   }
   window.__pwDiscussionRuntime = Object.freeze({
-    readList,
+    readList, isGuidePath: path => Object.hasOwn(pageKeys, path),
     getContext, getCommentPageHash, transport, mode: transport ?
       (localHost ? 'fixture' : stagingHost ? 'staging' : 'production') : 'inactive',
   });

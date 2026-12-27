@@ -101,7 +101,7 @@ function html(url) {
     ${asset('config.html')}<style>*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:20px;font:16px system-ui} main{max-width:900px} ${asset('css')}</style></head><body>
     <div id="quarto-content"><main id="quarto-document-content"><h1>${prefix.toUpperCase()} — local synthetic hidden-tree preview</h1>
     <p>No live data, mail, writes or browser accounts. Fixture: ${url.searchParams.get('fixture') || 'mixed'}</p><p id="fixture-section">Guide context.</p></main></div>
-    ${fixture}${asset('runtime.html')}${asset('ui.html')}</body></html>`;
+    ${fixture}${asset('runtime.html')}${prefix === 'pw' ? fs.readFileSync(path.join(root,'assets/pw-composer.html'),'utf8') : ''}${asset('ui.html')}</body></html>`;
 }
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');

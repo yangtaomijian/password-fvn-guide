@@ -307,3 +307,95 @@
 #pw-public-discussion .pw-discussion-subscription-controls button { min-height:44px; max-width:100%; white-space:normal; }
 #pw-public-discussion .pw-discussion-subscription-result input { max-width:100%; min-width:0; box-sizing:border-box; }
 #pw-public-discussion :is(.pw-discussion-subscription-choice,.pw-discussion-subscription-email-label,.pw-discussion-subscription-email,.pw-discussion-subscription-correction)[hidden] { display:none!important; }
+
+/* Sharing uses the guide's existing type, rule and ink colours. */
+button.pw-share, .pw-share-result button, #pw-public-discussion :is(.pw-compose-tools,.pw-expressions) button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+  padding:.35rem .6rem; min-height:2.25rem; border:1px solid var(--pw-border);
+  border-radius:var(--pw-radius-md); background:var(--pw-surface); color:var(--pw-primary);
+  font:500 .84rem/1.35 var(--pw-font-sans,sans-serif); cursor:pointer; white-space:nowrap;
+}
+button.pw-share i { font-style:normal; line-height:1; pointer-events:none; }
+#home-directory-heading + .pw-share-page { margin-inline-start:1rem; vertical-align:middle; }
+#title-block-header .quarto-title:has(.pw-share-page) {
+  display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.75rem;
+}
+#title-block-header .quarto-title h1.title { min-width:0; }
+#title-block-header .pw-share-page { margin-inline-start:auto; margin-bottom:.72rem; }
+#quarto-document-content .pw-share-unit { position:relative; }
+body.nav-fixed:not(.pw-home) #quarto-document-content :is(h2,h3,h4,h5,h6,p).pw-share-unit {
+  padding-inline-end:2.2rem !important;
+}
+body.nav-fixed:not(.pw-home) #quarto-document-content .level2 > details[data-tier] summary.pw-share-unit {
+  padding-inline-end:4.6rem !important;
+}
+#quarto-document-content .pw-share-unit > .anchorjs-link { display:none !important; }
+#quarto-document-content .pw-share-unit > .pw-share {
+  position:absolute; right:0; top:0; width:2rem; min-height:2rem; padding:0;
+  background:transparent; border:0; font-size:1.12rem; color:var(--pw-text-soft);
+}
+#quarto-document-content h2.pw-share-unit > .pw-share { top:.28em; }
+#quarto-document-content summary.pw-share-unit > .pw-share { top:50%; transform:translateY(-50%); right:2rem; }
+#quarto-document-content p.pw-share-unit:target {
+  background:var(--pw-primary-soft); outline:3px solid var(--pw-primary-soft); border-radius:3px;
+}
+@media (hover:hover) and (pointer:fine) {
+  #quarto-document-content p.pw-share-unit:not(:hover,:focus-within,:target) > .pw-share { opacity:0; }
+}
+#pw-discussion-hub .meta { align-items:center; }
+#pw-discussion-hub .meta .pw-share { margin-inline-start:auto; font-size:.84rem; color:var(--pw-primary); }
+.pw-share-result:not([hidden]) {
+  position:fixed; z-index:1110; bottom:calc(.8rem + env(safe-area-inset-bottom,0px));
+  left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 1.5rem);
+  box-sizing:border-box; display:flex; flex-wrap:wrap; gap:.45rem; align-items:center;
+  padding:.55rem .65rem .55rem .9rem; font-size:.87rem;
+  color:var(--pw-text); background:var(--pw-surface); border:1px solid var(--pw-border-strong);
+  box-shadow:var(--pw-shadow-float); border-radius:var(--pw-radius-md);
+}
+.pw-share-result .pw-share-close { font-size:1.25rem; margin-left:auto; border:0; }
+.pw-share-result textarea {
+  flex:1 1 100%; width:100%; min-width:0; min-height:5rem; font:inherit;
+  color:inherit; background:var(--pw-surface-soft); border:1px solid var(--pw-border-strong);
+}
+.pw-share-result [hidden], #pw-public-discussion :is(.pw-draft-clear,.pw-expressions)[hidden] { display:none !important; }
+#pw-public-discussion .pw-discussion-field-error:empty { display:none; }
+#pw-public-discussion .pw-compose-tools { display:flex; gap:.35rem .6rem; flex-wrap:wrap; align-items:center; }
+#pw-public-discussion .pw-draft-info { font-size:.8rem; color:var(--pw-text-soft); flex:1 1 8rem; }
+#pw-public-discussion .pw-compose-tools .pw-draft-clear { border:0; background:transparent; }
+#pw-public-discussion .pw-expressions {
+  border:1px solid var(--pw-border); border-radius:var(--pw-radius-md);
+  padding:.45rem; min-width:0; background:var(--pw-surface);
+}
+#pw-public-discussion .pw-expression-tabs { display:flex; align-items:center; gap:.2rem; margin-bottom:.4rem; }
+#pw-public-discussion .pw-expression-tabs button { padding-inline:.4rem; border-color:transparent; }
+#pw-public-discussion .pw-expression-tabs .pw-expression-close { margin-inline-start:auto; font-size:1.2rem; }
+#pw-public-discussion .pw-expression-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(2.6rem,1fr)); gap:.2rem;
+  max-height:min(13.5rem,38vh); overflow-y:auto; overscroll-behavior:contain; padding:.2rem;
+}
+#pw-public-discussion .pw-expression-grid button {
+  min-width:0; min-height:44px; padding:.2rem; font-size:1.2rem; color:var(--pw-text); border-color:transparent;
+}
+#pw-public-discussion .pw-expression-grid[data-group="1"] button { font-size:.88rem; }
+#pw-public-discussion .pw-expression-grid button.pw-face-wide { grid-column:span 3; }
+#pw-public-discussion .pw-expressions button[aria-pressed=true],
+#pw-public-discussion :is(.pw-compose-tools,.pw-expressions) button:hover,
+#quarto-document-content .pw-share-unit .pw-share:is(:hover,:focus-visible),
+.pw-share-result button:hover, button.pw-share:hover {
+  color:var(--pw-primary); border-color:var(--pw-border-strong); background:var(--pw-primary-soft);
+}
+button.pw-share:focus-visible, .pw-share-result button:focus-visible,
+#pw-public-discussion :is(.pw-compose-tools,.pw-expressions) button:focus-visible {
+  outline:2px solid var(--pw-primary); outline-offset:-2px;
+}
+@media (max-width:767.98px), (pointer:coarse) {
+  button.pw-share, .pw-share-result button, #pw-public-discussion :is(.pw-compose-tools,.pw-expressions) button {
+    min-width:44px; min-height:44px;
+  }
+  #title-block-header .quarto-title:has(.pw-share-page) { flex-wrap:nowrap; align-items:flex-start; }
+  #title-block-header .pw-share-page { flex:none; font-size:0; gap:0; padding:0; }
+  #title-block-header .pw-share-page i { font-size:1.05rem; }
+  #quarto-document-content .pw-share-unit > .pw-share { min-width:2rem; }
+  .pw-share-result span { flex:1 0 75%; }
+  .pw-share-result .pw-share-close { order:-1; }
+}

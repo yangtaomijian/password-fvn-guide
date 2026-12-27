@@ -49,11 +49,12 @@ function fixture() {
 function html(url) {
   const en = url.pathname.startsWith('/en/'), hub = url.pathname.endsWith('/discussions.html');
   const assetRoot = path.join(root, en ? 'site-en/assets' : 'assets');
+  const shared = name => fs.readFileSync(path.join(root, 'assets', `pw-${name}.html`), 'utf8');
   const asset = name => fs.readFileSync(path.join(assetRoot, `pw-discussion-${name}.html`), 'utf8');
   return `<!doctype html><html lang="${en ? 'en' : 'zh-CN'}"><head><meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';img-src data:">
     ${asset('config')}</head><body><div id="quarto-content"><main id="quarto-document-content"><p id="synthetic-section">Synthetic section</p>
-    ${hub ? '<div id="pw-discussion-hub"></div>' : ''}</main></div><script>(${fixture.toString()})();</script>${asset('runtime')}${asset(hub ? 'hub' : 'ui')}</body></html>`;
+    ${hub ? '<div id="pw-discussion-hub"></div>' : ''}</main></div><script>(${fixture.toString()})();</script>${asset('runtime')}${shared('share')}${shared('composer')}${asset(hub ? 'hub' : 'ui')}</body></html>`;
 }
 const server = http.createServer((req, res) => { res.writeHead(200, { 'Content-Type': 'text/html;charset=utf-8' }); res.end(html(new URL(req.url, 'http://127.0.0.1'))); });
 async function settled(page) { await page.waitForFunction(() => document.querySelector('.pw-discussion-comments')?.getAttribute('aria-busy') === 'false'); }
@@ -81,6 +82,9 @@ async function run() {
           for (const [n, expected] of [[1, '/en/guide/route-overview.html'], [3, '/guide/route-overview.html'], [5, locale === 'en' ? '/en/guide/route-overview.html' : '/guide/route-overview.html']])
             assert.equal(await page.locator(`#pw-comment-${id(n)} > .pw-discussion-actions > .pw-discussion-fragment`).getAttribute('href'), `${expected}#synthetic-section`);
           const target = locale === 'en' ? 2 : 4;
+          assert.equal(await page.locator('.pw-share-comment').count(), 3);
+          assert.equal(await page.locator('.pw-share-reply').count(), 2);
+          const started = await page.evaluate(() => Date.now());
           await page.locator(`#pw-comment-${id(target)} > .pw-discussion-actions > .pw-discussion-reply-action`).click();
           await page.locator('#pw-discussion-name').fill('Synthetic'); await page.locator('#pw-discussion-new-body').fill('跨语言 draft / unchanged');
           await page.waitForFunction(() => !document.querySelector('.pw-discussion-submit').disabled);
@@ -89,6 +93,13 @@ async function run() {
           const post = await page.evaluate(() => window.posts[0]);
           assert.equal(post.locale, locale); assert.equal(post.replyToCommentId, id(target)); assert.equal(post.parentCommentId, id(locale === 'en' ? 1 : 3));
           assert.equal(post.body, '跨语言 draft / unchanged');
+          const drafts = await page.evaluate(() => Object.keys(localStorage)
+            .filter(k => k.startsWith('pw-draft-v1:')).map(k => JSON.parse(localStorage.getItem(k))));
+          assert.equal(drafts.length, 1);
+          assert.deepEqual(Object.keys(drafts[0]).sort(), ['body', 'expires']);
+          assert.equal(drafts[0].body, post.body);
+          const savedAt = drafts[0].expires - 7 * 86400000;
+          assert(savedAt >= started && savedAt <= await page.evaluate(() => Date.now()));
           await page.evaluate(() => { window.failRead = true; }); await page.locator('.pw-discussion-refresh').click(); await settled(page);
           assert.equal(await page.locator('#pw-discussion-new-body').inputValue(), '跨语言 draft / unchanged');
           await page.clock.install();
