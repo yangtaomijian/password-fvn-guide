@@ -83,7 +83,8 @@ async function open(browser,locale,width,query='') {
     Object.defineProperty(window,'__pwDiscussionFixtureTransport',{get:()=>transport,set(){}});
   });
   await page.goto(`${base}/${locale==='en'?'en/':''}guide/route-overview.html${query}`);
-  await page.locator('.pw-discussion-refresh').waitFor(); await settled(page);
+  await page.locator('.pw-discussion-refresh').waitFor();
+  await page.locator('.pw-discussion-refresh').scrollIntoViewIfNeeded(); await settled(page);
   return page;
 }
 async function select(page,n,text) {

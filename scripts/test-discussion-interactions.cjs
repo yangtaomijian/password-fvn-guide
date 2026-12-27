@@ -87,7 +87,12 @@ async function open(browser, locale, width, query = '') {
   }, { prefix, ...config });
   await page.goto(`${base}/${locale === 'en' ? 'en/' : ''}${config.route}${query}`);
   await page.locator(sel('refresh')).waitFor();
+  if (!query && width === 390) {
+    assert.equal(await page.evaluate(() => window.reads.length), 0, 'Long guide should not read at the top');
+  }
+  await page.locator(sel('refresh')).scrollIntoViewIfNeeded();
   await settled(page);
+  if (!query) assert.equal(await page.evaluate(() => window.reads.length), 1, 'First approach reads once');
   return page;
 }
 async function settled(page) {
@@ -129,10 +134,10 @@ async function run(name, type, options) {
       assert.equal(await page.locator(sel('comment')).count(), 4);
       assert.equal(await page.locator(sel('composer-host')).evaluate(node => node.closest('article').dataset.commentId), id(1));
       // Refresh preserves the focused input and caret when triggered without a focus change.
-      await page.locator(`#${prefix}-discussion-new-body`).focus();
-      // Finish the setup scroll before measuring the effect of refresh.
+      // Avoid a smooth focus scroll competing with the explicit setup position.
       const prepared = await page.evaluate(prefix => {
         const input = document.querySelector(`#${prefix}-discussion-new-body`);
+        input.focus({ preventScroll: true });
         input.setSelectionRange(2,5);
         window.scrollTo({top: input.getBoundingClientRect().top + scrollY - 200, behavior:'instant'});
         window.inputTopBefore = input.getBoundingClientRect().top;

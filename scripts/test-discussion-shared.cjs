@@ -11,6 +11,11 @@ function fixture() {
   const id = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
   window.reads = []; window.posts = []; window.summaryReads = []; window.locked = false;
   window.failRead = false; window.failSummary = false;
+  const stall = signal => {
+    window.stall = false;
+    window.signal = signal;
+    return new Promise(() => {}); // Transport ignores abort, so the UI must still unlock.
+  };
   const row = (n, locale, parent = null) => ({ id: id(n), publicationLocale: locale, status: 'published',
     canReply: true, authorKind: 'guest', displayName: 'Synthetic reader', body: locale === 'en' ? 'Original English' : '原始中文',
     guideVersion: 'b0.85', discussionScope: 'versioned', createdAt: '2026-10-12T00:00:00Z',
@@ -19,8 +24,9 @@ function fixture() {
     pageHash: parent === null ? '#synthetic-section' : null, pinnedAt: null, replies: [] });
   window.turnstile = { render(slot, options) { queueMicrotask(() => options.callback('synthetic-token')); return 1; }, remove() {} };
   window.__pwDiscussionFixtureTransport = { fixtureCanWrite: true, turnstileSitekey: 'synthetic-only',
-    async readDiscussion(request) {
+    async readDiscussion(request, signal) {
       window.reads.push({ ...request });
+      if (window.stall) return stall(signal);
       if (window.failRead) { window.failRead = false; throw Error('Synthetic failure'); }
       const roots = [row(1, 'en'), row(3, 'zh-CN'), row(5, null)];
       roots[0].replies = [row(2, 'zh-CN', 1)]; roots[1].replies = [row(4, 'en', 3)];
@@ -29,8 +35,9 @@ function fixture() {
         persistent: { comments: [], nextCursor: null }, earlierVersions: [] };
     },
     async postComment(input) { window.posts.push({ ...input }); const e = Error('Synthetic rejection'); e.code = 'RATE_LIMITED'; e.outcomeUnknown = false; throw e; },
-    async readSummary(request) {
+    async readSummary(request, signal) {
       window.summaryReads.push({ ...request });
+      if (window.stall) return stall(signal);
       if (window.failSummary) { window.failSummary = false; throw Error('Synthetic failure'); }
       return { ok: true, discussions: [1, 3].map(n => ({ rootCommentId: id(n), locale: n === 1 ? 'en' : 'zh-CN',
         pageTitle: request.locale === 'en' ? 'Route overview' : '路线总览', guideVersion: 'b0.85', discussionScope: 'versioned', replyCount: 1,
@@ -84,6 +91,16 @@ async function run() {
           assert.equal(post.body, '跨语言 draft / unchanged');
           await page.evaluate(() => { window.failRead = true; }); await page.locator('.pw-discussion-refresh').click(); await settled(page);
           assert.equal(await page.locator('#pw-discussion-new-body').inputValue(), '跨语言 draft / unchanged');
+          await page.clock.install();
+          await page.evaluate(() => { window.stall = true; });
+          await page.locator('.pw-discussion-refresh').click();
+          await page.clock.fastForward(8100); await settled(page);
+          assert(await page.evaluate(() => window.signal.aborted));
+          assert.equal(await page.locator('#pw-discussion-new-body').inputValue(), '跨语言 draft / unchanged');
+          assert.equal(await page.locator('.pw-discussion-comment').count(), 3);
+          await page.locator('.pw-discussion-status button').click(); await settled(page);
+          assert.equal(await page.locator('#pw-discussion-new-body').inputValue(), '跨语言 draft / unchanged');
+          assert.equal(await page.evaluate(() => window.posts.length), 1, 'Read retry cannot resend a draft');
           await page.evaluate(() => { window.locked = true; }); await page.locator('.pw-discussion-refresh').click(); await settled(page);
           assert.equal(await page.locator('.pw-discussion-reply-action').count(), 0, 'Shared lock gates every publication language');
           assert.equal(await page.locator('#pw-discussion-new-body').inputValue(), '跨语言 draft / unchanged');
@@ -92,6 +109,15 @@ async function run() {
           assert.equal(await page.locator('#language').count(), 0); assert.equal(await page.locator('#discussions article').count(), 2);
           assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.summary')].map(n => n.textContent)), ['Original English', '原始中文']);
           assert.equal(await page.locator('#title').innerText(), locale === 'en' ? 'All guide discussions' : '全站讨论');
+          await page.evaluate(() => { window.stall = true; });
+          await page.locator('#more').click(); await page.clock.fastForward(8100);
+          await page.waitForFunction(() => document.querySelector('#discussions').getAttribute('aria-busy') === 'false');
+          assert(await page.evaluate(() => window.signal.aborted));
+          assert.equal(await page.locator('#discussions article').count(), 2);
+          assert.equal(await page.evaluate(() => window.summaryReads.length), 2);
+          await page.locator('#state button').click();
+          assert.deepEqual(await page.evaluate(() => window.summaryReads.slice(1).map(r => r.cursor)), ['synthetic-cursor', 'synthetic-cursor']);
+          await page.locator('#refresh').click();
           await page.locator('#more').click(); await page.waitForFunction(() => document.querySelector('#discussions')?.getAttribute('aria-busy') === 'false');
           assert.equal(await page.locator('#discussions article').count(), 2, 'Summary UUID dedupe');
           assert(await page.evaluate(locale => window.summaryReads.every(r => r.locale === locale), locale));
@@ -100,6 +126,9 @@ async function run() {
           await page.evaluate(() => { window.failSummary = true; }); await page.locator('#refresh').click();
           await page.waitForFunction(() => document.querySelector('#discussions')?.getAttribute('aria-busy') === 'false');
           assert((await page.locator('#state').innerText()).includes(locale === 'en' ? 'Couldn’t load' : '无法加载'));
+          assert.equal(await page.locator('#discussions article').count(), 2, 'Failed refresh preserves existing summaries');
+          await page.locator('#state button').click();
+          assert.equal(await page.locator('#state').innerText(), '');
           assert.deepEqual(errors, []); assert.equal(external, 0); await page.close(); checks++;
         }
       } finally { await browser.close(); }

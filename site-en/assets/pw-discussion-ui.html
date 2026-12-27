@@ -13,6 +13,7 @@
     locked: 'This discussion is locked. Existing comments remain available.', guest: 'Guest',
     maintainer: 'Maintainer', pinned: 'Pinned', hidden: 'This comment was hidden by the maintainer.',
     deleted: 'This comment was deleted.', fragment: 'Referenced section', earlier: 'Earlier guide versions',
+    timeout: 'The discussion took too long to load. Please try again.',
     loadMore: 'Load more', loading: 'Loading discussion…', error: 'Couldn’t load the discussion.',
     retry: 'Try again', count: number => `${number} ${number === 1 ? 'comment' : 'comments'}`,
     replies: 'Replies', persistent: 'Persistent discussions', persistentNote: 'Kept across guide versions by the maintainer.', all: 'View all discussions', original: 'Original guide version', missing: 'This comment is unavailable.',
@@ -44,6 +45,7 @@
     locked: '此讨论已锁定；现有评论仍可查看。', guest: '访客',
     maintainer: '维护者', pinned: '置顶', hidden: '此评论已由维护者隐藏。',
     deleted: '此评论已删除。', fragment: '对应段落', earlier: '较早的攻略版本',
+    timeout: '讨论加载超时，请重试。',
     loadMore: '加载更多', loading: '正在加载讨论…', error: '无法加载讨论。',
     retry: '重试', count: number => `${number} 条评论`, replies: '回复', persistent: '长期讨论', persistentNote: '由维护者保留，跨攻略版本显示。', all: '查看全站讨论', original: '最初攻略版本', missing: '此评论当前不可用。',
     add: '发表评论', reply: '回复', report: '举报', name: '昵称（可选）', body: '评论',
@@ -193,7 +195,7 @@
     site: context.site, locale: context.locale, pageKey: context.pageKey, guideVersion, cursor, section,
   });
   const read = async (guideVersion, cursor, section = 'current') => {
-    const response = await runtime.transport.readDiscussion(requestFor(guideVersion, cursor, section));
+    const response = await runtime.readList('readDiscussion', requestFor(guideVersion, cursor, section));
     if (response?.ok !== true || !response.thread || !Array.isArray(response.currentVersion?.comments) ||
         response.currentVersion.guideVersion !== guideVersion || !Array.isArray(response.earlierVersions)) {
       throw Error('INVALID_DISCUSSION_RESPONSE');
@@ -441,6 +443,9 @@
       button.addEventListener('click', retry);
       status.append(button);
     }
+  }
+  function readError(error, retry, fallback = words.error) {
+    message('error', retry, error?.name === 'TimeoutError' ? words.timeout : fallback);
   }
   function busy(value) {
     state.pending = value;
@@ -978,12 +983,14 @@
     const position = visible ? { id: visible.id, top: visible.getBoundingClientRect().top } : null;
     busy(true); refresh.textContent = words.refreshing; message();
     try { await refreshDiscussion(); message(); }
-    catch { message('error', manualRefresh, words.reloadFailed); scheduleReactions(); }
+    catch (error) { readError(error, manualRefresh, words.reloadFailed); scheduleReactions(); }
     finally {
       busy(false); refresh.textContent = words.refresh;
       if (focused === refresh || !focused?.isConnected || !focused.getClientRects().length) refresh.focus({ preventScroll: true });
       const anchor = position && document.getElementById(position.id);
-      window.scrollTo(scrollX, anchor ? window.scrollY + anchor.getBoundingClientRect().top - position.top : scrollY);
+      // Restore the reading position without starting a second smooth scroll.
+      const top = anchor ? window.scrollY + anchor.getBoundingClientRect().top - position.top : scrollY;
+      window.scrollTo({ left: scrollX, top, behavior: 'instant' });
       positionReactionMenu();
     }
   }
@@ -1206,8 +1213,8 @@
         state.index = response.earlierVersions;
       state.activeVersion = guideVersion;
       message();
-    } catch {
-      message('error', () => loadVersion(guideVersion));
+    } catch (error) {
+      readError(error, followingLocation ? followLocation : () => loadVersion(guideVersion));
     } finally {
       busy(false); renderPage();
     }
@@ -1226,8 +1233,8 @@
       }
       page.nextCursor = response.currentVersion.nextCursor;
       message();
-    } catch {
-      message('error', loadMore);
+    } catch (error) {
+      readError(error, followingLocation ? followLocation : loadMore); return false;
     } finally {
       busy(false); renderPage();
     }
@@ -1247,71 +1254,151 @@
       if (!Array.isArray(response.persistent?.comments)) throw Error('INVALID_DISCUSSION_RESPONSE');
       for (const root of response.persistent.comments) if (!page.seen.has(root.id)) { page.comments.push(root); page.seen.add(root.id); }
       page.nextCursor = response.persistent.nextCursor; message();
-    } catch { message('error', loadPersistent); }
+    } catch (error) {
+      readError(error, followingLocation ? followLocation : loadPersistent);
+      return false;
+    }
     finally { busy(false); renderPage(); }
   }
-  refresh.addEventListener('click', manualRefresh);
   persistentMore.addEventListener('click', loadPersistent);
-  const anchorParams = new URLSearchParams(location.search);
-  const historicalVersion = anchorParams.get('discussionVersion')?.trim();
-  const initialVersion = anchorParams.get('discussionScope') !== 'persistent' && historicalVersion && Array.from(historicalVersion).length <= 80 ? historicalVersion : context.guideVersion;
+  const commentAnchor = /^pw-comment-[0-9a-f]{8}-[0-9a-f-]{27}$/i;
+  function linkedDiscussion() {
+    const params = new URLSearchParams(location.search);
+    const version = params.get('discussionVersion')?.trim();
+    const persistent = params.get('discussionScope') === 'persistent';
+    const validVersion = version && Array.from(version).length <= 80;
+    return {
+      version: !persistent && validVersion ? version : context.guideVersion,
+      direct: persistent || validVersion || commentAnchor.test(location.hash.slice(1)) ||
+        location.hash === '#pw-public-discussion' || location.hash === '#pw-discussion-title',
+    };
+  }
+  let followedURL;
   let locationGeneration = 0;
   let pendingLocation = false;
   let followingLocation = false;
   let locationReplayScheduled = false;
-  let initializingLocation = true;
   function replayLocation() {
     if (!pendingLocation || state.pending || state.posting || followingLocation ||
-        initializingLocation || locationReplayScheduled) return;
+        locationReplayScheduled) return;
     locationReplayScheduled = true;
     queueMicrotask(() => {
       locationReplayScheduled = false;
-      if (pendingLocation && !state.pending && !state.posting && !followingLocation && !initializingLocation)
+      if (pendingLocation && !state.pending && !state.posting && !followingLocation)
         followLocation();
     });
+  }
+  // A fast response can precede Quarto's layout, web fonts and scroll restoration.
+  // Only correct a direct link while the reader has not taken over navigation.
+  let linkPlacement;
+  function beginPlacement() {
+    linkPlacement?.abort();
+    linkPlacement = null;
+    if (!commentAnchor.test(location.hash.slice(1))) return;
+    const input = new AbortController();
+    linkPlacement = input;
+    const cancel = () => input.abort();
+    for (const type of ['wheel', 'touchmove', 'pointerdown', 'keydown'])
+      window.addEventListener(type, cancel, { passive: true, capture: true, signal: input.signal });
+  }
+  function revealLinked(node) {
+    const input = linkPlacement;
+    const url = location.href;
+    if (!input || input.signal.aborted) return;
+    const place = () => {
+      if (input.signal.aborted || location.href !== url || !node.isConnected || !node.getClientRects().length) return;
+      const rect = node.getBoundingClientRect();
+      const header = document.getElementById('quarto-header')?.getBoundingClientRect().bottom || 0;
+      if (rect.top < Math.max(0, header) || rect.bottom > innerHeight)
+        node.scrollIntoView({ block: 'center', behavior: 'instant' });
+    };
+    place();
+    const settled = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      place();
+      input.abort();
+    }));
+    const afterLoad = () => (document.fonts?.ready ?? Promise.resolve()).then(settled);
+    if (document.readyState === 'complete') afterLoad();
+    else window.addEventListener('load', afterLoad, { once: true, signal: input.signal });
   }
   async function locateComment() {
     const run = ++locationGeneration;
     const id = location.hash.slice(1);
-    if (!new RegExp('^pw-comment-[0-9a-f]{8}-[0-9a-f-]{27}$', 'i').test(id)) return;
+    if (!commentAnchor.test(id)) return;
+    if (postNotice.textContent === words.missing) postNotice.textContent = '';
     const visited = new Set();
     while (run === locationGeneration) {
       const target = document.getElementById(id);
       if (target) {
         bodyDisclosure.revealTarget(target);
-        target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'center', behavior: 'instant' }); return;
+        if (!linkPlacement?.signal.aborted) target.focus({ preventScroll: true });
+        revealLinked(target);
+        return;
       }
       const persistentTarget = new URLSearchParams(location.search).get('discussionScope') === 'persistent';
       const page = persistentTarget ? state.persistent : state.pages.get(state.activeVersion);
       if (!page?.nextCursor || visited.has(page.nextCursor)) break;
       visited.add(page.nextCursor);
-      if (persistentTarget) await loadPersistent(); else await loadMore();
-      if (state.pending || state.posting) return;
+      const loaded = persistentTarget ? await loadPersistent() : await loadMore();
+      if (loaded === false || state.pending || state.posting) return;
     }
-    if (run === locationGeneration) postNotice.textContent = words.missing;
+    if (run === locationGeneration) {
+      postNotice.textContent = words.missing;
+      revealLinked(postNotice);
+    }
   }
   async function followLocation() {
     // Browser history can move while controls are disabled. Keep the latest URL
     // pending and replay it after the active read/post finishes, without overlap.
+    beginPlacement();
+    followedURL = location.href;
     pendingLocation = true;
     locationGeneration++;
-    if (state.pending || state.posting || followingLocation || initializingLocation) return;
+    if (state.pending || state.posting || followingLocation) return;
     followingLocation = true;
     pendingLocation = false;
     try {
-      const params = new URLSearchParams(location.search); const version = params.get('discussionVersion')?.trim();
-      await loadVersion(params.get('discussionScope') !== 'persistent' && version && Array.from(version).length <= 80 ? version : context.guideVersion);
-      if (!pendingLocation && !state.pending && !state.posting) await locateComment();
+      const { version } = linkedDiscussion();
+      // The current response owns the version list, even on a historical link.
+      if (version !== context.guideVersion && !state.pages.has(context.guideVersion)) {
+        await loadVersion(context.guideVersion);
+        if (pendingLocation || !state.pages.has(context.guideVersion)) return;
+      }
+      await loadVersion(version);
+      if (!pendingLocation && state.pages.has(version)) await locateComment();
     } finally {
+      if (!pendingLocation && commentAnchor.test(location.hash.slice(1)) && status.querySelector('button'))
+        revealLinked(status);
       followingLocation = false;
       replayLocation();
     }
   }
-  window.addEventListener('hashchange', followLocation); window.addEventListener('popstate', followLocation);
+  // Mount the heading and controls immediately. Only defer the first list read.
+  let started = false;
+  let observer;
+  function startDiscussion() {
+    if (started) return;
+    started = true;
+    observer?.disconnect();
+    followLocation();
+  }
+  function onNavigation() {
+    // One history move can fire both popstate and hashchange.
+    if (started && location.href === followedURL) return;
+    if (started) followLocation();
+    else if (linkedDiscussion().direct) startDiscussion();
+  }
+  window.addEventListener('hashchange', onNavigation);
+  window.addEventListener('popstate', onNavigation);
+  refresh.addEventListener('click', () => started ? manualRefresh() : startDiscussion());
   more.addEventListener('click', loadMore);
-  loadVersion(context.guideVersion)
-    .then(() => initialVersion === context.guideVersion ? undefined : loadVersion(initialVersion))
-    .then(() => pendingLocation ? undefined : locateComment())
-    .finally(() => { initializingLocation = false; replayLocation(); });
+  if (linkedDiscussion().direct || !('IntersectionObserver' in window)) {
+    startDiscussion();
+  } else {
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) startDiscussion();
+    }, { rootMargin: '480px 0px' });
+    observer.observe(mount);
+  }
 })();
 </script>

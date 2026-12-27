@@ -77,7 +77,25 @@
   const productionHost = location.hostname === 'password.carambi.com';
   const transport = localHost ? window.__pwDiscussionFixtureTransport ?? null :
     (stagingHost || productionHost) ? window.__pwDiscussionRemoteTransport ?? null : null;
+  // Each list page gets its own deadline, including response.json(). Race the
+  // whole read so even a transport that ignores cancellation cannot block retry.
+  async function readList(method, request) {
+    const controller = new AbortController();
+    let timer;
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new DOMException('Discussion read timed out', 'TimeoutError'));
+        controller.abort();
+      }, 8000);
+    });
+    try {
+      return await Promise.race([transport[method](request, controller.signal), deadline]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
   window.__pwDiscussionRuntime = Object.freeze({
+    readList,
     getContext, getCommentPageHash, transport, mode: transport ?
       (localHost ? 'fixture' : stagingHost ? 'staging' : 'production') : 'inactive',
   });

@@ -9,6 +9,13 @@ include-after-body:
 
 b0.7 和 b0.85 的差异见[版本档案](versions/b085-changes.md)。
 
+## 讨论区 {#discussion-updates .update-group}
+
+### <time datetime="2026-12-27">2026 年 12 月 27 日</time> {#discussion-loading}
+
+- 读攻略时，滚到讨论区附近才会加载评论。打开评论或回复链接时，会直接查找对应的发言。若发言已不可用，页面会显示提示。
+- 如果评论列表加载超过 8 秒，可以点「重试」。刷新[全站讨论](discussions.md)或加载下一页时，即使超时，已经看到的内容也会保留。
+
 ## 界面与排版 {#layout-updates .update-group}
 
 ### <time datetime="2026-12-15">2026 年 12 月 15 日</time> {#gallery-and-directory}

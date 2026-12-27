@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Give the custom TOC independent ownership before browser initialization."""
+"""Normalize guide layout and scroll behavior before browser initialization."""
 from pathlib import Path
 import sys
 
@@ -7,6 +7,15 @@ PANEL_ID = "pw-page-toc-panel"
 
 
 def normalize(text):
+    # On guide pages Quarto's Safari scrollbar repaint scrolls to 1 then 0.
+    # The delayed reset can override a restored position or a discussion link.
+    # Keep the workaround only for theme changes at the top after loading.
+    if 'id="TOC"' in text and 'window.scrollTo(0, 1);' in text:
+        text = text.replace(
+            "if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {",
+            "if (document.readyState === 'complete' && window.scrollY === 0 && "
+            "navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {",
+        )
     # Quarto's right-margin manager collapses and clones its native panel when
     # an aside or wide column is visible. Our responsive TOC lives on the left
     # on desktop and in a custom drawer on mobile; retain #TOC for scrollspy,
