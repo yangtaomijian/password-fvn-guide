@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import struct
 import sys
 import xml.etree.ElementTree as ET
@@ -73,6 +74,8 @@ class PageParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = {key: value or "" for key, value in attrs}
+        if tag == "title" and self.title:
+            raise AssertionError("duplicate title")
         if tag == "html":
             self.html_attrs = data
         elif tag == "meta":
@@ -137,7 +140,7 @@ def html_pages(root: Path) -> list[Path]:
     return sorted(
         path
         for path in root.rglob("*.html")
-        if "site_libs" not in path.parts
+        if "site_libs" not in path.parts and path != SITE / "404.html"
         and not (
             path.parent == SITE
             and path.match("google*.html")
@@ -146,6 +149,9 @@ def html_pages(root: Path) -> list[Path]:
 
 
 def verify_pages() -> None:
+    recovery = (SITE / "404.html").read_text(encoding="utf8")
+    if "noindex,follow" not in recovery or 'rel="canonical"' in recovery:
+        raise AssertionError("Invalid recovery metadata")
     pages = html_pages(SITE)
     zh_pages = [path for path in pages if "en" not in path.relative_to(SITE).parts]
     en_pages = [path for path in pages if path.relative_to(SITE).parts[:1] == ("en",)]
@@ -160,6 +166,10 @@ def verify_pages() -> None:
     if actual_en != EXPECTED_EN_PAGES:
         raise AssertionError(f"English page set mismatch: {sorted(actual_en)}")
 
+    # Reviewed separately from the renderer. A missing override means the page text applies.
+    previews = json.loads(Path(__file__).with_name("share-previews.json").read_text(encoding="utf-8"))
+    if set(previews["pages"]) != {path.relative_to(SITE).as_posix() for path in pages}:
+        raise AssertionError("Share preview page set mismatch")
     for path in pages:
         relative = str(path.relative_to(SITE))
         is_en = relative.startswith("en/")
@@ -174,6 +184,19 @@ def verify_pages() -> None:
         if parser.html_attrs.get("lang") != ("en" if is_en else "zh-CN"):
             raise AssertionError(f"{path}: wrong html lang")
         description = one(values, "description", path)
+        approved = previews["pages"][relative]
+        if parser.title != approved["title"] or description != approved["description"]:
+            raise AssertionError(f"{path}: page title or description mismatch")
+        share_title = approved.get("share_title", parser.title)
+        share_description = approved.get("share_description", description)
+        alt = previews["image_alt"]["en" if is_en else "zh"]
+        for field, expected in (
+            ("og:locale", "en_US" if is_en else "zh_CN"),
+            ("og:image:type", "image/png"), ("og:image:width", "1200"),
+            ("og:image:height", "630"), ("og:image:alt", alt), ("twitter:image:alt", alt),
+        ):
+            if one(values, field, path) != expected:
+                raise AssertionError(f"{path}: {field} mismatch")
         canonical = one(
             {"canonical": [link.get("href", "") for link in parser.links if "canonical" in link.get("rel", "").split()]},
             "canonical",
@@ -194,9 +217,9 @@ def verify_pages() -> None:
             value = one(values, key, path)
             if key == "og:type" and value != "website":
                 raise AssertionError(f"{path}: og:type is not website")
-            if key == "og:title" and value != parser.title:
+            if key == "og:title" and value != share_title:
                 raise AssertionError(f"{path}: og:title mismatch")
-            if key == "og:description" and value != description:
+            if key == "og:description" and value != share_description:
                 raise AssertionError(f"{path}: og:description mismatch")
             if key == "og:url" and value != canonical:
                 raise AssertionError(f"{path}: og:url mismatch")
@@ -209,9 +232,9 @@ def verify_pages() -> None:
             value = one(values, key, path)
             if key == "twitter:card" and value != "summary_large_image":
                 raise AssertionError(f"{path}: twitter:card mismatch")
-            if key == "twitter:title" and value != parser.title:
+            if key == "twitter:title" and value != share_title:
                 raise AssertionError(f"{path}: twitter:title mismatch")
-            if key == "twitter:description" and value != description:
+            if key == "twitter:description" and value != share_description:
                 raise AssertionError(f"{path}: twitter:description mismatch")
             if key == "twitter:image" and value != expected_image:
                 raise AssertionError(f"{path}: twitter:image mismatch")

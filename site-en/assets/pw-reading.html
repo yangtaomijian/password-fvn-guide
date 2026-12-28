@@ -45,7 +45,16 @@
       root.style.setProperty("--pw-return-y", Math.round(y) + "px");
     }
   }
-  const resize = new ResizeObserver(placeReturn);
+  // The compact breadcrumb reserves padding on a row we also observe.
+  // Write that layout change after resize delivery and coalesce repeated calls.
+  let returnFrame = 0;
+  const resize = new ResizeObserver(() => {
+    if (returnFrame) return;
+    returnFrame = requestAnimationFrame(() => {
+      returnFrame = 0;
+      placeReturn();
+    });
+  });
   [header, title, tools].forEach(node => resize.observe(node));
   if (row) resize.observe(row);
   window.addEventListener("resize", placeReturn);

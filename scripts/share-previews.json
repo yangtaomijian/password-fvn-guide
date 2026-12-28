@@ -1,0 +1,212 @@
+{
+  "image_alt": {
+    "zh": "《Password》非官方中文攻略。角色在金库门前托腮思考。",
+    "en": "Unofficial Password guide. A character rests his chin on his hand in front of a vault door."
+  },
+  "pages": {
+    "collectibles/compendium.html": {
+      "title": "后记解锁索引 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.85 全部角色档案、追加场景与背景资料的解锁条件和排错方法",
+      "share_title": "后记解锁索引 – Password b0.85"
+    },
+    "collectibles/gallery.html": {
+      "title": "CG 画廊查漏索引 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.85 回忆与创伤画廊的网格顺序、最早出现日期和附近剧情线索",
+      "share_title": "CG 画廊查漏索引 – Password b0.85"
+    },
+    "collectibles/medals.html": {
+      "title": "十二枚奖牌收集指南 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.85 十二枚星座奖牌的收集规则、推荐流程与 Path P 解锁条件",
+      "share_title": "十二枚奖牌收集指南 – Password b0.85"
+    },
+    "discussions.html": {
+      "title": "全站讨论 – Password b0.85 中文攻略与机制资料库",
+      "description": "这里汇集了中英文攻略页的讨论。点开一条留言，就能回到对应的攻略页查看上下文或回复。",
+      "share_title": "全站讨论 – Password b0.85",
+      "share_description": "浏览玩家讨论，回到对应攻略页阅读和回复。留言可能涉及后续剧情。"
+    },
+    "en/collectibles/compendium.html": {
+      "title": "Compendium Unlock Index – Password b0.85 Guide & Mechanics Reference",
+      "description": "Unlock conditions and troubleshooting for all Cast Files, Additional Scenes, and Lore entries in Password b0.85",
+      "share_title": "Compendium Unlock Index – Password b0.85"
+    },
+    "en/collectibles/gallery.html": {
+      "title": "CG Gallery Completion Index – Password b0.85 Guide & Mechanics Reference",
+      "description": "The Memories and Trauma grid order, earliest appearance dates, and nearby story clues in Password b0.85",
+      "share_title": "CG Gallery Completion Index – Password b0.85"
+    },
+    "en/collectibles/medals.html": {
+      "title": "Twelve-Medal Collection Guide – Password b0.85 Guide & Mechanics Reference",
+      "description": "How to collect all twelve zodiac medals and unlock the Path P sequence in Password b0.85",
+      "share_title": "Twelve-Medal Collection Guide – Password b0.85"
+    },
+    "en/discussions.html": {
+      "title": "All guide discussions – Password b0.85 Guide & Mechanics Reference",
+      "description": "Browse discussions in English and Chinese. Select a post to read the full thread or reply on the original guide page.",
+      "share_title": "All guide discussions – Password b0.85",
+      "share_description": "Browse player discussions and reply on the original guide page. Comments may contain spoilers."
+    },
+    "en/extras/easter-eggs.html": {
+      "title": "Easter Eggs and Hidden Inputs – Password b0.85 Guide & Mechanics Reference",
+      "description": "Optional Vault inputs, D1 coffee-cup names, hidden drivers, and the Ophiuchus reference in Password b0.85",
+      "share_title": "Easter Eggs and Hidden Inputs – Password b0.85",
+      "share_description": "Find optional inputs and Easter eggs by scene in Password b0.85. This page covers hidden content."
+    },
+    "en/guide/faq.html": {
+      "title": "Frequently Asked Questions – Password b0.85 Guide & Mechanics Reference",
+      "description": "Quick answers about Routes, Paths, passwords, medals, Gallery entries, affection, and the Compendium in Password b0.85",
+      "share_title": "Frequently Asked Questions – Password b0.85"
+    },
+    "en/guide/password-hints.html": {
+      "title": "Tiered Password Hints – Password b0.85 Guide & Mechanics Reference",
+      "description": "Progressive hints for the four key password checks and the final Path P password in Password b0.85",
+      "share_title": "Tiered Password Hints – Password b0.85",
+      "share_description": "Find the password check you are on and reveal hints one step at a time. Stop as soon as you have enough to solve it."
+    },
+    "en/guide/path-system.html": {
+      "title": "Lettered Path System – Password b0.85 Guide & Mechanics Reference",
+      "description": "How Path A–G and Path P branch in Password b0.85",
+      "share_title": "Lettered Path System – Password b0.85"
+    },
+    "en/guide/route-overview.html": {
+      "title": "Route and Path Overview – Password b0.85 Guide & Mechanics Reference",
+      "description": "How character routes and lettered Paths work together in Password b0.85",
+      "share_title": "Route and Path Overview – Password b0.85"
+    },
+    "en/index.html": {
+      "title": "Password b0.85 Guide & Mechanics Reference",
+      "description": "An unofficial guide and walkthrough reference for Password, Grizz’s furry visual novel (FVN), covering b0.85 routes, endings, password hints, medals, Gallery completion, mechanics, and version differences.",
+      "share_description": "An unofficial guide to Password b0.85 with character routes, tiered password hints, medals, gallery entries and version differences."
+    },
+    "en/mechanics/affection-differences.html": {
+      "title": "Affection and Story Variations – Password b0.85 Guide & Mechanics Reference",
+      "description": "Concrete prerequisite choices, observable story variations, and D19 romance and friendship outcomes for six characters in Password b0.85",
+      "share_title": "Affection and Story Variations – Password b0.85",
+      "share_description": "Compare choices, story variations and relationship outcomes across the six character routes."
+    },
+    "en/mechanics/affection.html": {
+      "title": "Affection and Character Choice Guide – Password b0.85 Guide & Mechanics Reference",
+      "description": "Concrete choices for six character routes, romance and friendship outcomes, intimate story variations, and CG unlocks in Password b0.85",
+      "share_title": "Affection and Character Choice Guide – Password b0.85"
+    },
+    "en/mechanics/medal-persistence.html": {
+      "title": "Medal Persistence and Final Check – Password b0.85 Guide & Mechanics Reference",
+      "description": "How Password b0.85 stores medal progress, updates the Compendium, and checks all twelve medals for Path P",
+      "share_title": "Medal Persistence and Final Check – Password b0.85",
+      "share_description": "Check how medals are saved, how the Compendium updates and when the final medal check takes place."
+    },
+    "en/mechanics/password-checks.html": {
+      "title": "Vault Input and Password Checks – Password b0.85 Guide & Mechanics Reference",
+      "description": "Vault input rules, day restrictions, failure results, and Route exceptions in Password b0.85",
+      "share_title": "Vault Input and Password Checks – Password b0.85"
+    },
+    "en/updates.html": {
+      "title": "Updates – Password b0.85 Guide & Mechanics Reference",
+      "description": "This page tracks changes to the Password b0.85 guide.",
+      "share_title": "Updates – Password b0.85"
+    },
+    "en/versions/b085-changes.html": {
+      "title": "Major Changes in b0.85 – Password b0.85 Guide & Mechanics Reference",
+      "description": "Feature, story-interaction, password, Gallery, and CG changes between Password b0.7 and b0.85",
+      "share_title": "Major Changes in b0.85 – Password b0.85"
+    },
+    "en/versions/legacy-mechanics.html": {
+      "title": "Legacy Mechanics Archive – Password b0.85 Guide & Mechanics Reference",
+      "description": "The cross-save Path A first-run sequence, the retired D8 Oswin input system, and other mechanics changed between Password b0.7 and b0.85",
+      "share_title": "Legacy Mechanics Archive – Password b0.85",
+      "share_description": "Compare progression and input mechanics in b0.7 and b0.85."
+    },
+    "en/versions/legacy-passwords.html": {
+      "title": "Legacy Password Archive – Password b0.85 Guide & Mechanics Reference",
+      "description": "Accepted D7 alternatives and the retired D11 Vault sequence in Password b0.7",
+      "share_title": "Legacy Password Archive – Password b0.85",
+      "share_description": "Check Vault input rules in b0.7 and see which checks were removed in b0.85."
+    },
+    "en/versions/legacy-routes.html": {
+      "title": "Legacy Route Archive – Password b0.85 Guide & Mechanics Reference",
+      "description": "Removed route branches and route-related differences between Password b0.7 and b0.85",
+      "share_title": "Legacy Route Archive – Password b0.85"
+    },
+    "extras/easter-eggs.html": {
+      "title": "彩蛋与隐藏输入 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.85 的可选金库输入、D1 咖啡杯姓名、隐藏司机与蛇夫座说明",
+      "share_title": "彩蛋与隐藏输入 – Password b0.85",
+      "share_description": "按场景查找《Password》b0.85 的彩蛋与可选输入。页面涉及隐藏内容。"
+    },
+    "guide/faq.html": {
+      "title": "常见问题 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.85 路线、密码、奖牌、画廊、好感度与后记问题的快速排查",
+      "share_title": "常见问题 – Password b0.85"
+    },
+    "guide/password-hints.html": {
+      "title": "密码分级提示 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.85 四个关键密码、Path P 密码与特殊输入提示",
+      "share_title": "密码分级提示 – Password b0.85",
+      "share_description": "按进度查找密码提示，逐级展开线索，想自己解谜时可以随时停下。"
+    },
+    "guide/path-system.html": {
+      "title": "字母线系统 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.85 中 Path A—G 与 Path P 的基本分支关系",
+      "share_title": "字母线系统 – Password b0.85"
+    },
+    "guide/route-overview.html": {
+      "title": "剧情线路总览 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.85 中角色线与字母线如何共同构成剧情结构",
+      "share_title": "剧情线路总览 – Password b0.85"
+    },
+    "index.html": {
+      "title": "Password b0.85 中文攻略与机制资料库",
+      "description": "Grizz 的 FVN《Password》b0.85 中文攻略：角色路线与结局、密码提示、奖牌、CG/画廊、后记、好感度与解锁机制。",
+      "share_description": "《Password》b0.85 非官方中文攻略。查找角色路线、密码提示、奖牌、画廊和版本差异。"
+    },
+    "mechanics/affection-differences.html": {
+      "title": "好感度与剧情差分 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.85 六名角色的具体前置选择、可观察剧情差分与 D19 恋爱和友情结果",
+      "share_title": "好感度与剧情差分 – Password b0.85",
+      "share_description": "按角色查看好感度相关的前置选择、剧情差分和关系走向。"
+    },
+    "mechanics/affection.html": {
+      "title": "好感度与角色选择指南 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.85 六名角色的具体选择路线、恋爱与友情结果、亲密差分和 CG 取得方法",
+      "share_title": "好感度与角色选择指南 – Password b0.85"
+    },
+    "mechanics/medal-persistence.html": {
+      "title": "奖牌持久化与最终检定 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.85 如何保存奖牌进度、更新后记，并在 Path A 结尾检查十二枚奖牌",
+      "share_title": "奖牌持久化与最终检定 – Password b0.85",
+      "share_description": "查阅奖牌进度的保存方式、后记更新规则和最终检定条件。"
+    },
+    "mechanics/password-checks.html": {
+      "title": "密码输入与检定规则 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.85 金库密码的输入规则、日期限制、失败结果与角色线例外",
+      "share_title": "密码输入与检定规则 – Password b0.85"
+    },
+    "updates.html": {
+      "title": "更新记录 – Password b0.85 中文攻略与机制资料库",
+      "description": "这里记录《Password》b0.85 攻略站的主要更新。",
+      "share_title": "更新记录 – Password b0.85"
+    },
+    "versions/b085-changes.html": {
+      "title": "b0.85 版本主要变化 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.7 与 b0.85 之间的功能、剧情互动、密码、画廊与 CG 变化",
+      "share_title": "b0.85 版本主要变化 – Password b0.85"
+    },
+    "versions/legacy-mechanics.html": {
+      "title": "旧版本机制档案 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.7 中 Path A 的跨存档首次流程、D8 Oswin 自由问答，以及后来被移除或重组的机制",
+      "share_title": "旧版本机制档案 – Password b0.85",
+      "share_description": "对照 b0.7 与 b0.85，查看旧版流程和输入机制的变化。"
+    },
+    "versions/legacy-passwords.html": {
+      "title": "旧版本密码档案 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.7 中 D7 的三个可接受输入，以及已从 b0.85 正常流程移除的 D11 可选金库",
+      "share_title": "旧版本密码档案 – Password b0.85",
+      "share_description": "查看 b0.7 旧版金库的输入规则，以及 b0.85 中已移除的内容。"
+    },
+    "versions/legacy-routes.html": {
+      "title": "旧版本线路档案 – Password b0.85 中文攻略与机制资料库",
+      "description": "Password b0.7 与 b0.85 之间已移除的线路分支，以及与角色线和字母线有关的历史差异",
+      "share_title": "旧版本线路档案 – Password b0.85"
+    }
+  }
+}

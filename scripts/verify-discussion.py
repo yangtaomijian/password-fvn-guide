@@ -38,6 +38,8 @@ actual = {
     if "assets" not in path.relative_to(site).parts
     and path.name != "googlef0776754787f4a8e.html"
 }
+actual.remove("404.html")
+assert (site / "404.html").read_bytes() == (Path(__file__).parent / "reader/not-found.html").read_bytes()
 assert actual == expected, f"bilingual page set differs: missing={sorted(expected-actual)}, extra={sorted(actual-expected)}"
 assert len(actual) == 38
 
@@ -91,7 +93,13 @@ for relative in sorted(expected):
     built_map = dict(re.findall(r"\n    '(/(?:en/)?[^']+\.html)': '([^']+)',", text))
     assert built_map == wanted, f"Discussion page identity differs in {relative}"
     assert text.count("main.after(mount);") == 1, relative
-    assert text.count("const runtime = window.__pwDiscussionRuntime;") == 3, relative
+    # The discussion list and its search form belong to the two hub pages only.
+    hub_count = int(relative in {"discussions.html", "en/discussions.html"})
+    assert text.count("const runtime = window.__pwDiscussionRuntime;") == 2 + hub_count, relative
+    assert text.count("const mount = document.getElementById('pw-discussion-hub');") == hub_count, relative
+    assert text.count("const search = node('form','','discussion-search');") == hub_count, relative
+    if hub_count:
+        assert text.index('window.__pwCommunity = Object.freeze(') < text.index("const search = node('form','','discussion-search');"), relative
     assert text.count('class="pw-feedback-slot" type="button" disabled') == 1, relative
     assert text.count('id="quarto-back-to-top"') == 1, relative
     assert text.count('class="pw-publication-footer-links"') == 1, relative

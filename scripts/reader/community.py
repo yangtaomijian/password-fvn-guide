@@ -1,0 +1,89 @@
+"""Attach share labels and private discussion tools to reader pages."""
+import hashlib
+from html import escape
+import json
+from pathlib import Path
+import re
+if __package__:
+    from .share_cards import transform
+else:
+    from share_cards import transform
+
+HERE = Path(__file__).resolve().parent
+DATA = HERE / 'discussion'
+SITE = 'pw'
+LABELS = ['Password b0.85', 'Password b0.85']
+SECTIONS = {'final-path-p-tier-2-hint': ['Path P · 第 2 级提示', 'Path P · Tier 2 hint'],
+ 'final-path-p-tier-3-hint': ['Path P · 第 3 级提示', 'Path P · Tier 3 hint'],
+ 'sec-final-path-p-password': ['Path P', 'Path P'],
+ 'sec-first-key-password-group': ['一号关键密码组', 'First password group'],
+ 'sec-fourth-key-password': ['四号关键密码', 'Fourth password'],
+ 'sec-optional-and-legacy-inputs': ['可选输入与旧版内容', 'Legacy inputs'],
+ 'sec-path-p': ['Path P', 'Path P'],
+ 'sec-retry-behavior': ['重试机制', 'Retry rules'],
+ 'sec-second-key-password': ['二号关键密码', 'Second password'],
+ 'sec-third-key-password': ['三号关键密码', 'Third password']}
+
+
+def bundles():
+    for ext in ('css', 'js'):
+        data = (DATA / ('visits.' + ext)).read_bytes()
+        digest = hashlib.sha256(data).hexdigest()[:12]
+        yield f'visits.{digest}.{ext}', data
+
+
+def config(rel, index, text):
+    en = rel.startswith('en/')
+    page = rel.removeprefix('en/')
+    defaults = {'index.html': ['中文攻略', 'Guide'], 'discussions.html': ['全站讨论', 'Discussions'],
+                'updates.html': ['更新记录', 'Updates']}
+    title = defaults[page][en] if page in defaults else index['/' + rel]
+    if SITE == 'jd' and (match := re.fullmatch(r'guide/d([0-9]+)(-lunch)?\.html', page)):
+        title = 'D' + match[1] + (' 午休' if match[2] else ' 攻略')
+    if rel == 'en/guide/crystal-plains-shieldfall.html':
+        title = 'Crystal Plains and Shieldfall Vale'
+    sections = {anchor: labels[en] for anchor, labels in SECTIONS.items() if '"' + anchor + '"' in text}
+    return json.dumps(dict(site=SITE, game=LABELS[en], page=title, sections=sections, en=en),
+                      ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+
+
+def apply(root):
+    if not __debug__:
+        raise RuntimeError('Enable publication checks')
+    assets = root / 'assets/reader'
+    index = {page['path']: page['page'] for file in assets.glob('locations.*.json')
+             for page in json.loads(file.read_text())['pages']}
+    if set(index) != set(json.loads((DATA / 'pages.json').read_text())):
+        raise ValueError('Check discussion links against the current guide catalogue')
+    head = '<style>' + (DATA / 'share.css').read_text() + '</style>'
+    lazy = head
+    urls = {}
+    head += '<script>' + (DATA / 'bridge.js').read_text() + '</script>'
+    for name, data in bundles():
+        (assets / name).write_bytes(data)
+        url = '/assets/reader/' + name
+        urls[name.rsplit('.', 1)[1]] = url
+        head += (f'<link rel="stylesheet" href="{url}">' if name.endswith('.css') else
+                 f'<script defer data-site="{SITE}" src="{url}"></script>')
+    lazy += (f'<script data-site="{SITE}" data-source="{urls["js"]}" data-style="{urls["css"]}">'
+             + (DATA / 'loader.js').read_text() + '</script>')
+    count = 0
+    for file in root.rglob('*.html'):
+        rel = file.relative_to(root).as_posix()
+        if file.name.startswith('google') or file.name == '404.html' or 'save-check' in file.relative_to(root).parts:
+            continue
+        text = file.read_text()
+        if '/assets/reader/' not in text:
+            continue
+        text = transform(SITE, rel, text)
+        labels = config(rel, index, text)
+        n = text.count("__CONFIG18__")
+        text = text.replace("__CONFIG18__", labels)
+        if n != 1 or text.count('</head>') != 1:
+            raise ValueError('Missing or duplicate share integration on ' + rel)
+        # Hubs have immediately visible threads. Other pages use the on-demand entry.
+        entry = head if file.name == 'discussions.html' else lazy
+        file.write_text(text.replace('</head>', entry + '</head>'))
+        count += 1
+    if count != 38:
+        raise ValueError(f'Check discussion coverage ({count} pages)')

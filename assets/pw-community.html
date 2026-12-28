@@ -4,10 +4,10 @@
   const transport = window.__pwDiscussionRuntime?.transport;
   if (!transport?.community) return;
   const en = document.documentElement.lang === 'en';
-  const categories = en ? {help:'Help', tip:'Tip', story:'Story', other:'Other'} :
+  const categories = en ? {help:'Help', tip:'Tips', story:'Story discussion', other:'Other'} :
     {help:'求助', tip:'技巧', story:'剧情讨论', other:'其他'};
   const spoilers = en ? {story:'Story spoilers', ending:'Ending spoilers'} :
-    {story:'剧情剧透', ending:'结局剧透'};
+    {story:'后续剧情', ending:'结局剧透'};
   function author(row) {
     if (row.displayName) return row.displayName;
     const name = en ? 'Guest' : '访客';
@@ -31,7 +31,7 @@
   function labels(row) {
     const list = [];
     if (Object.hasOwn(categories, row.category)) list.push(categories[row.category]);
-    if (row.category === 'help') list.push(row.resolved ? (en ? 'Solved' : '已解决') : (en ? 'Open' : '待解答'));
+    if (row.category === 'help') list.push(row.resolved ? (en ? 'Solved' : '已解决') : (en ? 'Unanswered' : '待解答'));
     return list;
   }
   // A participant belongs to one root across languages. A receipt belongs to
@@ -75,7 +75,7 @@
       fields.append(wrapper);
       return control;
     }
-    const category = select('category', en ? 'Topic' : '主评分类', categories);
+    const category = select('category', en ? 'Topic' : '讨论分类', categories);
     category.value = 'other';
     const spoiler = select('spoiler', en ? 'Spoiler warning' : '剧透提示',
       {'':en ? 'No spoilers' : '无剧透', ...spoilers});
@@ -153,7 +153,7 @@
         button.disabled = !!root.loadingReplies || state.posting || state.pending;
         host.append(button);
         if (remove) {
-          button.title = en ? 'Available for 15 minutes after posting' : '发布后 15 分钟内可撤回';
+          button.title = en ? 'You can withdraw this post within 15 minutes.' : '发布后 15 分钟内可撤回';
           expiryTimers.push(setTimeout(() => {
             button.remove();
             if (comment !== root) save(k,null);
@@ -161,7 +161,7 @@
         }
         button.onclick = async () => {
           if (state.pending || state.posting || root.loadingReplies) return;
-          if (remove && !confirm(en ? 'Withdraw this comment? Replies will remain. This cannot be undone.' :
+          if (remove && !confirm(en ? 'Withdraw this post? Replies will stay visible. You can’t undo this.' :
               '确定撤回这条留言吗？其他人的回复会保留，撤回后无法恢复。')) return;
           if (remove && Date.now() >= deadline) { button.remove(); return; }
           const resolved = !comment.resolved;
@@ -171,7 +171,7 @@
           } catch {
             let error = host.querySelector('.pw-control-error');
             if (!error) {
-              error = make('span','pw-control-error',en ? 'Could not confirm the change. Refresh to check.' : '无法确认操作结果，请刷新查看。');
+              error = make('span','pw-control-error',en ? 'Refresh to see if your change went through.' : '暂时无法确认是否成功，请刷新查看。');
               error.setAttribute('role','alert');
               host.append(error);
             }
@@ -179,20 +179,20 @@
           } finally { busy(false); }
           if (remove) {
             save(k,null);
-            Object.assign(comment,{status:'withdrawn',displayName:null,body:null,canReply:false,pageHash:null});
+            Object.assign(comment,{status:'withdrawn',displayName:null,body:null,canReply:false,pageHash:null});window.route19?.('remove',comment.id);
             if (root !== comment) root.publishedReplies = Math.max(0,root.publishedReplies-1);
             for (const reply of root.replies) if (reply.replyToCommentId === comment.id)
               reply.replyTo = {id:comment.id,status:'withdrawn'};
           } else comment.resolved = resolved;
           renderPage();
           postNotice.textContent = remove ? (en ? 'Comment withdrawn.' : '已撤回留言。') :
-            resolved ? (en ? 'Marked as solved.' : '已标为解决。') : (en ? 'Question reopened.' : '已取消解决。');
+            resolved ? (en ? 'Marked as solved.' : '已解决') : (en ? 'Question marked as unanswered.' : '已改为待解答');
           const target = document.getElementById('pw-comment-'+comment.id) || postNotice;
           target.focus({preventScroll:true});
         };
       }
       if (root === comment && comment.category === 'help')
-        add('resolve',comment.resolved ? (en ? 'Reopen' : '取消解决') : (en ? 'Mark solved' : '标为已解决'));
+        add('resolve',comment.resolved ? (en ? 'Reopen question' : '改为待解答') : (en ? 'Mark as solved' : '标为已解决'));
       if (deadline > Date.now()) add('withdraw',en ? 'Withdraw' : '撤回');
     }
     return {body, actions, reset, restore, constrain, input, lock, remember, forget:() => choices.delete(state.draftKey)};

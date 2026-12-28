@@ -44,8 +44,8 @@
     function label(opener, target, saved) {
       if (!opener) return;
       opener.textContent = target === 'root'
-        ? (saved ? (en ? 'Continue draft' : '继续草稿') : words.add)
-        : (saved ? (en ? 'Continue reply' : '继续回复') : words.reply);
+        ? (saved ? (en ? 'Resume draft' : '继续草稿') : words.add)
+        : (saved ? (en ? 'Resume reply' : '继续回复') : words.reply);
     }
     function describe(opener, target, root) {
       label(opener, target, read(keyFor(target, root)));
@@ -79,7 +79,7 @@
           info.textContent = '';
         } else {
           localStorage.setItem(state.draftKey, JSON.stringify({body, expires:Date.now() + week}));
-          info.textContent = en ? 'Text saved on this device for 7 days' : '仅正文保存在本机，保留 7 天';
+          info.textContent = en ? 'Only the text is saved on this device for 7 days.' : '本机只保留草稿文字，保存 7 天。';
         }
         label(state.opener, state.activeTarget, !discard.hidden);
       } catch {
@@ -89,17 +89,17 @@
 
     const groups = [
       ['Emoji', ['🙂','😂','🥹','😭','🥰','🤔','😳','🙏','❤️','👀','🐾','🐺','🤝','😅','🤗','😎','🎉','✨','👍','💡','🔑','🔒','🐱','🐶']],
-      [en ? 'Text faces' : '颜文字', [':)',';)',':D',':P',':(',':O','XD','<3',':3','>:3','UwU','OwO',';w;','T_T','^-^','TwT',
+      [en ? 'Emoticons' : '颜文字', [':)',';)',':D',':P',':(',':O','XD','<3',':3','>:3','UwU','OwO',';w;','T_T','^-^','TwT',
         '(=・ω・=)','(｡･ω･｡)','(≧▽≦)','(つд⊂)','( •̀ ω •́ )✧','(ง •̀_•́)ง',':-)',';-)','^_^',":')",":'(",':/',':|','D:']]
     ];
     const panel = make('div', 'pw-expressions');
     panel.id = 'pw-expressions';
     panel.hidden = true;
     panel.setAttribute('role','group');
-    panel.setAttribute('aria-label', en ? 'Insert an expression' : '插入表情');
+    panel.setAttribute('aria-label', en ? 'Insert emoji or emoticons' : '插入表情');
     const tabs = make('div','pw-expression-tabs');
     const grid = make('div','pw-expression-grid');
-    const toggle = button(en ? '☺ Faces' : '☺ 表情', 'pw-expression-toggle', () => {
+    const toggle = button(en ? '☺ Emoji' : '☺ 表情', 'pw-expression-toggle', () => {
       if (!panel.hidden) return close();
       panel.hidden = false;
       toggle.setAttribute('aria-expanded','true');
@@ -134,7 +134,7 @@
     }
     groups.forEach(([title], i) => tabs.append(button(title, '', () => select(i))));
     const exit = button('×', 'pw-expression-close', dismiss);
-    exit.setAttribute('aria-label', en ? 'Close faces' : '收起表情');
+    exit.setAttribute('aria-label', en ? 'Close emoji picker' : '收起表情');
     tabs.append(exit);
     panel.append(tabs, grid);
     toolbar.append(toggle, info, discard);

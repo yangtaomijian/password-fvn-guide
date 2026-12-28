@@ -30,3 +30,5 @@ cp "$ROOT/site-en/assets/social/password-guide-en-def4d9f2d793.png" "$ROOT/_site
 python3 "$ROOT/scripts/normalize-sitemaps.py" "$ROOT/_site/sitemap.xml" "$ROOT/_site/en/sitemap.xml"
 python3 "$ROOT/scripts/normalize-layout.py" "$ROOT/_site"
 python3 "$ROOT/scripts/normalize-seo-html.py" "$ROOT/_site"
+python3 -B "$ROOT/scripts/reader/build.py"
+python3 -B "$ROOT/scripts/compatible.py"

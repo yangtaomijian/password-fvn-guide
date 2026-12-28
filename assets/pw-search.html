@@ -136,67 +136,8 @@
   const english = document.documentElement.lang.startsWith("en");
   const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
   const rootURL = new URL(offset, location.href);
-  const enrichSections = async records => {
-    const enriched = await Promise.all(["mechanics/affection.html", "mechanics/affection-differences.html", "collectibles/medals.html", "collectibles/compendium.html", "extras/easter-eggs.html"].map(async path => {
-      const pageRecords = records.filter(r => r.href.split('#')[0] === path);
-      if (!pageRecords.length) return {remove:[], add:[]};
-      try {
-        const response = await fetch(new URL(path, rootURL));
-        if (!response.ok) return {remove:[], add:[]};
-        const page = new DOMParser().parseFromString(await response.text(), "text/html");
-        const remove = new Set(), add = [];
-        page.querySelectorAll('.panel-tabset .tab-content > .tab-pane').forEach(pane => {
-          const tabset = pane.closest('.panel-tabset');
-          const section = tabset.closest('section');
-          const original = pageRecords.find(r => r.href === path + '#' + section?.id);
-          const label = [...tabset.querySelectorAll('[role="tab"]')].find(el => (el.getAttribute('data-bs-target') || el.getAttribute('href')) === '#' + pane.id);
-          if (!original || !label || !pane.id) return;
-          remove.add(original.href);
-          add.push({...original, href:path + '#' + pane.id, section:original.section + ' · ' + label.textContent.trim(), text:pane.textContent});
-        });
-        // Quarto indexes these pages at level 2; retain their existing level-3
-        // anchors and give individual collection instructions their own results.
-        if (/^(collectibles|extras)\//.test(path)) {
-          pageRecords.forEach(original => {
-            const id = original.href.split('#')[1];
-            const section = id && page.getElementById(id);
-            if (!section) return;
-            const children = [...section.querySelectorAll('section.level3, details[id^="medal-"]')];
-            if (!children.length) return;
-            remove.add(original.href);
-            const overview = section.cloneNode(true);
-            overview.querySelectorAll('section.level3, details[id^="medal-"]').forEach(el => el.remove());
-            add.push({...original, text:overview.textContent});
-            children.forEach(child => {
-              const heading = child.querySelector('h3, summary');
-              if (!heading || !child.id) return;
-              add.push({...original, href:path + '#' + child.id, section:heading.textContent.trim(), text:child.textContent});
-            });
-          });
-        }
-        return {remove:[...remove], add};
-      } catch {
-        // Keep the ordinary index usable if supplemental page loading fails.
-        return {remove:[], add:[]};
-      }
-    }));
-    const removed = new Set(enriched.flatMap(x => x.remove));
-    return records.filter(r => !removed.has(r.href)).concat(enriched.flatMap(x => x.add));
-  };
-  let indexPromise;
-  window.readSearchData = () => {
-    if (!indexPromise) {
-      indexPromise = fetch(new URL("search.json", rootURL)).then(response => {
-        if (!response.ok) throw new Error(`Search index: ${response.status}`);
-        return response.json();
-      }).then(enrichSections).then(records => prepare(records, english)).catch(error => {
-        indexPromise = undefined; // A temporary network failure must be retryable.
-        throw error;
-      });
-    }
-    return indexPromise;
-  };
-  window.fuseSearch = async (query, index) => search(query, index, english);
+  window.guidePrepare7 = records => prepare(records, english);
+  window.guideSearch7 = async (query, index) => search(query, index, english);
 
   const navigation = document.querySelector('#quarto-header');
   const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -316,6 +257,33 @@
       if (event.key === "Escape" && !event.isComposing &&
           event.target.matches?.(".aa-DetachedContainer .aa-Input")) event.target.blur();
     }, true);
+    // Carry the query in a local fragment only after an explicit click.
+    const choice = document.createElement('div');
+    choice.className = 'guide-discussion-choice';
+    const ask = document.createElement('button');
+    ask.type = 'button';
+    ask.className = 'guide-discussion-search';
+    ask.textContent = english ? 'Search discussions' : '去讨论区搜索';
+    const note = english ? 'Player comments may contain spoilers.' : '玩家留言仅供参考，可能含剧透。';
+    const shorter = english ? 'Use 64 characters or fewer to search discussions.' : '想搜讨论区，请先把关键词缩短到 64 个字符以内。';
+    function showChoice(after, field) {
+      const query = field?.value.trim();
+      if (!after || !query) { choice.remove(); return; }
+      if (query.length > 64) {
+        if (choice.textContent !== shorter) choice.textContent = shorter;
+      } else if (choice.firstChild !== ask) {
+        choice.replaceChildren(ask, note);
+      }
+      ask.onclick = () => {
+        const term = field.value.trim();
+        if (!term || term.length > 64) return;
+        const url = new URL('discussions.html', rootURL);
+        url.hash = 'discussion-search=' + encodeURIComponent(term);
+        document.querySelector('.aa-DetachedContainer .aa-DetachedCancelButton')?.click();
+        location.assign(url);
+      };
+      if (after.nextElementSibling !== choice) after.after(choice);
+    }
     let wasOpen = false;
     const update = () => {
       const open = document.body.classList.contains("aa-Detached");
@@ -327,11 +295,12 @@
         if (input.hasAttribute("aria-labelledby")) input.removeAttribute("aria-labelledby");
         if (input.placeholder !== placeholder) input.placeholder = placeholder;
       }
-      const empty = document.querySelector('.quarto-search-no-results');
+      const empty = document.querySelector('.aa-DetachedContainer .quarto-search-no-results:not(.no-query)');
+      showChoice(empty, input);
       if (empty && input?.value.trim()) {
         const message = english
-          ? "No matches. Try a character, day (D8), or topic such as medals. Check spelling or remove a condition."
-          : "没有找到匹配内容。试试角色名、日期（D8）或“奖牌”等主题；也可检查拼写，或减少一个条件。";
+          ? "No matches. Try a name, a day like D8, or a topic like medals. You can also check the spelling or use fewer keywords."
+          : "没找到匹配内容，试试角色名、日期（如 D8）或「奖牌」等关键词，也可以检查拼写或减少关键词。";
         if (empty.textContent !== message) empty.textContent = message;
       }
       if (wasOpen && !open) document.querySelector('.pw-search-launcher')?.focus({preventScroll:true});
@@ -340,6 +309,9 @@
       const native = document.querySelector('#quarto-search .aa-DetachedSearchButton');
       if (native) native.tabIndex = -1;
     };
+    document.addEventListener('input', event => {
+      if (event.target.matches?.('.aa-DetachedContainer .aa-Input')) update();
+    });
     new MutationObserver(update).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['class','placeholder','aria-labelledby']});
     update();
   };
