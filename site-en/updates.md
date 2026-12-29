@@ -13,55 +13,47 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 ### <time datetime="2026-12-29">29 December 2026</time> {#discussion-search}
 
-- **Comment formatting**　Select text in a comment or reply to make it bold, strike it out or hide it with Spoiler. Tap a black bar to read the hidden text and tap again to hide it. Hidden words stay out of search results and reply quotes.
-- **Replies**　Replies to the thread starter link back to the original post. Replies to other comments also show a short quote. The share and bookmark icons sit beside each post.
-- **Filters**　If you edit a search or remove a filter, **Pending changes** means the list still shows the previous results. Choose **Apply changes** or **Search** to update it.
-- If you select **Remember my nickname on this device**, this browser will save your nickname after you post a comment or reply and fill it in next time. To remove it, select **Forget nickname**. Your nickname carries over when you switch languages on this site.
-- **Discussion search**: Find comments and replies by keyword, then filter by nickname, guide page or date. Posts marked as spoilers stay hidden until you open them. You can also leave them out of the results.
-- **My discussions**: Save a thread or a reply, revisit posts you wrote in this browser or pick up an unfinished draft. As you browse, **New replies** flags new activity anywhere in a thread, including replies to other people.
-- **Private notes**: You can add a note to a saved post. Sharing the link won’t share your note. Saved posts have a separate backup from guide bookmarks. If you choose to include notes, anyone with the backup file can read them.
+- **Discussion search** lets you find comments and replies by keyword and filter them by nickname, guide page or date. Posts marked as spoilers are collapsed by default, and you can exclude them from the results.
+- In **My discussions**, save a thread or reply, revisit your posts in this browser or finish a draft. **New replies** also flags conversations between other readers in the thread.
+- **Private notes** stay out of shared links. Saved discussions have a separate backup from guide bookmarks. If you opt to include notes, anyone with the file can read them.
+- In a **comment or reply**, you can make text bold, strike it out or hide it behind a black bar. Tap the bar to show or hide the text. Hidden words stay out of search results and quotes.
+- In a **reply** to the thread starter, tap their name to return to the original post. Replies to other readers also show a short quote.
+- Select **Remember my nickname on this device** to have this browser fill it in on both the English and Chinese pages after you post successfully. Choose **Forget nickname** to clear it.
 
 ### <time datetime="2026-12-27">27 December 2026</time> {#discussion-loading}
 
-- Choose a topic when you start a discussion. You can filter for unanswered questions and mark your own question as solved in the browser you used to post it.
-- Mark story or ending spoilers before posting. Replies inherit the warning, so readers can choose when to reveal them.
-- Guest numbers and a label for the thread starter make replies easier to follow. Long threads show two replies first. Load up to ten more at a time.
-- You can withdraw a post in the same browser within 15 minutes. Replies from other readers stay visible.
-- Links from the discussion list now open the guide in your current language. Each thread shows the language of the original post.
-- Share a page, a section with a share button, or an individual comment or reply. Only the link is shared. Readers can choose when to reveal hidden hints.
-- Insert several emoji or emoticons in a row. This browser saves only the text of your draft for 7 days.
-- Comments load as you scroll near the discussion. Links to comments and replies take you straight to the post. If it’s no longer available, you’ll see a notice.
-- If a list takes longer than 8 seconds to load, select “Try again”. You’ll keep the posts already on screen if a refresh in [All discussions](discussions.md) or a request for the next page times out.
+- The **Unanswered questions** filter in [All discussions](discussions.md) shows questions that haven’t been marked as solved, even if they already have replies. To mark your own question as solved, use the browser you posted it from.
+- **Spoiler warnings** for story events or endings carry over to replies, so readers can choose when to reveal them.
+- In each **thread**, guests who post without a nickname are identified by number. The original poster has a separate label. The list shows the original post’s language, while links to the guide open in your current language.
+- This browser keeps your **draft** for 7 days. You can withdraw a post in the same browser within 15 minutes of posting it. Replies from other readers stay visible.
+- You can **share a link** to a page, a section with a share button or a single comment or reply. Links to individual posts take readers straight to them. Password hints stay closed until readers open them.
 
 ## Layout and navigation {#layout-updates .update-group}
 
 ### <time datetime="2026-12-29">29 December 2026</time> {#reader-tools}
 
-- **Link previews**　Hover over a link marked with a small note icon to see when a medal counts or how to find a missing CG. On a touchscreen, tap once to preview and again to open the link.
-- **Reading and navigation**　On your phone, tap the gear to switch between light, dark and system themes. On a guide page you can also adjust text size and line spacing. On desktop you can change the column width. The page contents now show which sections belong together.
-- **Bookmarks and search**　To save or share a paragraph on your phone, open **Library**, choose **Bookmark or share a passage**, then tap the icon beside the paragraph. You can copy the link with or without its title or use your device’s share menu if available.
-- Guide search recognises common aliases and Traditional Chinese characters. Results are grouped by page. Expand a result to see other matches or use **Filter** to narrow the list. If nothing matches, try one of the suggested terms.
-- **On device**　Open **Library** to search bookmarks by title or note. Under **On device**, you can review drafts or hide **Continue reading** on the homepage without pausing your reading history.
-- To move your history, bookmarks and notes, export a backup and open the same guide in the same language on the other device. Preview the file before importing it. You can undo the import until you close the panel or make another change. Drafts stay on this device.
-- **Corrections**: Select a passage and choose **Give feedback here** to send the maintainer a private message with a link to that passage. You can remove the link to the passage before sending.
-- The homepage now prioritizes the vault image and loads smaller font files for the title and icons.
+- Hover over a link with a small note icon for a **preview** showing when a medal counts or how to find a missing CG. On a touchscreen, tap once to preview and again to open the link.
+- Search your **Library** by bookmark title or note. On a phone, select a passage to bookmark or share. You can include the title when copying a link or use your device’s share menu if available.
+- Under **On device**, you can review drafts or hide **Continue reading** on the home page without pausing your reading history.
+- To **switch devices**, export your reading history, bookmarks and notes, then open the same guide in the same language to preview and import the file. Drafts stay on the original device. You can undo the import until you close the panel or make another change.
+- **Reading settings** let you adjust text size and line spacing, plus column width on desktop. On a phone, you can switch between light, dark and system themes.
+- **Guide search** recognises common aliases and Traditional Chinese characters. Filter results by page or expand a page to see more matches. If nothing matches, try one of the suggested terms.
+- Use **Give feedback here** to send a private message to the maintainer with or without a link to the passage.
 
 ### <time datetime="2026-12-15">15 December 2026</time> {#gallery-and-directory}
 
-- On wider screens, the [CG Gallery](collectibles/gallery.md#gallery-locator-root) shows the grid lookup and search side by side. You can keep one scene open while you search for another. Clearing one result leaves the other in place.
-- Links in [All guides](index.md#home-directory-heading) on the home page now use the same blue as the walkthrough.
-- The black-and-white arrow turns into a hand over links and drop-downs. The blue blocks on the back of the hand light up when you press. To use your system cursor, turn off “Themed cursor” in the footer. Your browser remembers the setting for both languages.
+- On wider screens, compare two scenes side by side in the [CG Gallery](collectibles/gallery.md#gallery-locator-root). Look up a slot by tab, row and column on the left while you search by scene, day or story detail on the right. Clearing one result leaves the other in place.
+- Links in [All guides](index.md#home-directory-heading) on the home page now use the same blue as the walkthrough. To use your system cursor in both languages, turn off “Themed cursor” in the footer.
 
 ### <time datetime="2026-12-14">14 December 2026</time> {#guide-layout}
 
-- Thin lines and the numerals I, II and III distinguish the three tiers of [password hints](guide/password-hints.md). As before, you can open each hint separately.
-- When you scroll up on a phone, the Back to top button now appears in the header, clear of the clues.
+- The three tiers of [password hints](guide/password-hints.md) are labelled I, II and III and open separately. On a phone, Back to top appears in the header as you scroll up, clear of the clues.
 
 ## Page redesigns {#page-redesigns .update-group .major-update}
 
 ### Home page notebook {#notebook-and-hints}
 
-- **15 November 2026:** The [home page](index.md) now has a notebook with tabs for Routes, Hints and Collectibles. Under Hints, pick D4 / D6, D7, D10 or D17 to go straight to the hints for that check.
+- **15 November 2026:** The [home page](index.md) now has a notebook with tabs for Routes, Hints and Collectibles. Under Hints, choose D4 / D6, D7, D10 or D17 to jump to the clues for that check.
 
 ## Guide releases {#guide-versions .update-group .major-update}
 
@@ -69,22 +61,22 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 - **29 July 2026:** The Chinese guide went live with character Routes, lettered Paths, password hints, Medals, the Gallery and the Compendium.
 - **2 August 2026:** The English guide went live. The English Version Archives followed on **3 August**, covering changes to Routes, passwords and mechanics between b0.7 and b0.85.
-- **4 August 2026:** The [FAQ](guide/faq.md) explains why the character icons on a save slot sometimes disagree with the story.
+- **4 August 2026:** The [FAQ](guide/faq.md) now explains when the character icons on a save slot update and why they sometimes disagree with the story.
 
 ## Hints, search and discussions {#guide-extras .update-group}
 
 ### Path P password hints {#path-p-hints}
 
-- **13 December 2026:** The [Tier 3 hint for Path P](guide/password-hints.md#final-path-p-password) now warns you that opening it will reveal the full password.
-- **17 October 2026:** The final Path P password now has three tiers of hints. You can try solving it before revealing the answer.
+- **13 December 2026:** The [Tier 3 hint for Path P](guide/password-hints.md#final-path-p-password) now warns you that opening it reveals the full password.
+- **17 October 2026:** The guide added three tiers of hints for the final Path P password. You can try the first two before revealing the answer.
 
 ### Character choices and discussions {#choices-and-discussions}
 
-- **12 October 2026:** The [Affection and Character Choice Guide](mechanics/affection.md) now lists choices by day for each character. You can also compare [friendship and romance scenes](mechanics/affection-differences.md). Matching pages in English and Chinese now share a discussion.
-- **6 October 2026:** You can follow recent comments back to their original pages from [All guide discussions](discussions.md). On desktop, you can hide the table of contents to make room for wide tables.
+- **12 October 2026:** The [Affection and Character Choice Guide](mechanics/affection.md) now lists each character’s choices by day. You can also compare [friendship and romance scenes](mechanics/affection-differences.md). Readers of matching pages in English and Chinese can join the same discussion.
+- **6 October 2026:** Follow recent comments back to their original pages from [All guide discussions](discussions.md). On desktop, you can hide the table of contents to make room for wide tables.
 
 ### Search and the CG Gallery {#search-and-gallery}
 
-- **28 September 2026:** On phones, you can open the full-size [Route and Path chart](guide/route-overview.md) and pinch to zoom in on a branch.
-- **19 September 2026:** Select a slot in the [CG Gallery](collectibles/gallery.md) and choose **View details** to see how to unlock it. You can collapse the full index.
-- **5 September 2026:** You can search by character, day or common alias. Search results leave out hidden password hints.
+- **28 September 2026:** On a phone, you can open the full-size [Route and Path chart](guide/route-overview.md) and pinch to zoom in on a branch.
+- **19 September 2026:** Select a slot in the [CG Gallery](collectibles/gallery.md) and choose **View details** to see how to unlock it.
+- **5 September 2026:** Search by character, day or common alias. Hidden password hints stay out of search results.

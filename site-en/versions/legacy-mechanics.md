@@ -4,9 +4,9 @@ description: "The cross-save Path A first-run sequence, the retired D8 Oswin inp
 toc: true
 ---
 
-This archive covers interactions that players could encounter in *Password* b0.7 but that were removed or rewritten in b0.85.
+Some choices you could make in *Password* b0.7 have changed or disappeared in b0.85.
 
-The main subjects are:
+You can replay both Path A scenes in the b0.85 Compendium, but you’ll need b0.7 to try the D8 questions and the D11 injection choices.
 
 - the two late Path A scenes limited to the first profile-wide run;
 - the two related Additional Scenes in b0.85;
@@ -16,14 +16,14 @@ The main subjects are:
 ::: {.callout-warning}
 ## Leftover content does not mean an interaction is playable
 
-A surviving password word or related line does not make an interaction usable in b0.85. Some older content remains in fragments, but the current story and interface no longer provide a complete entry.
+You may still come across an old password in b0.85 dialogue even though the menu or prompt that let you use it is gone.
 :::
 
 ## Path A first-run sequence
 
-Both b0.7 and b0.85 record the first complete late-Path-A sequence across saves: its two first-run segments play on the first normal visit, while later eligible visits skip them.
+Both b0.7 and b0.85 play Dave’s scene followed by Roswell’s the first time you reach this part of Path A. Once you’ve finished both, the game skips them on later visits.
 
-The first-run record is shared across character Routes and save slots rather than belonging to one ordinary save.
+All your Routes and save slots share that record, so changing partners won’t bring the scenes back.
 
 ### First visit {#first-normal-traversal}
 
@@ -37,7 +37,7 @@ enter the late Path A sequence
 → continue with the later Path A story
 ```
 
-The names **Dave's Demise** and **Roswell's Attempt** were later assigned to the two first-run segments by the b0.85 Additional Scenes interface. They were not separate menu choices in b0.7.
+**Dave's Demise** and **Roswell's Attempt** are the titles you’ll see in Additional Scenes in b0.85. In b0.7 the scenes played back to back without a menu.
 
 ### Later visits {#later-normal-traversals}
 
@@ -50,14 +50,14 @@ common opening material
 → continue with the later Path A story
 ```
 
-Starting a new game does not by itself reset the cross-save completion record. Clearing all of the game's cross-save progress data restores the default first-run state.
+Starting a new game keeps that record. Clearing all cross-save data restores the first-run sequence, but you’ll lose your other shared progress too.
 
 ### Loading an old save
 
-The result depends on where the save was made:
+Both builds use the same save directory name and check the same first-run record. If b0.85 picks up that record from b0.7, it skips the scenes on a normal playthrough. Keep your original saves when switching builds, as you may not be able to resume them in the new one. When you reload a save in the same build, what you see depends on where you saved.
 
-- a save loaded **before** the game checks the first-completion state reads the current cross-save completion record and may skip the first-visit segments;
-- a save made **inside** the first-visit sequence can continue from its saved location.
+- If you saved **before** the check, the game will read your current progress when you get there and may skip both scenes.
+- If you saved **inside** the sequence, you can pick up where you left off.
 
 ## Additional Scenes in b0.85
 
@@ -66,25 +66,23 @@ b0.85 adds the two segments as the first entries under **Additional Scenes** in 
 1. `Dave's Demise`
 2. `Roswell's Attempt`
 
-After both first-run segments have been completed, the entries unlock together from the same cross-save completion record.
+Both entries unlock together the first time you finish the pair of scenes.
 
 For their current list positions and troubleshooting, see [Compendium Unlock Index](../collectibles/compendium.md).
 
 ### Replays cover only part of the original story
 
-Each entry replays one part of the original Path A story.
+Each replay covers just one part of Path A.
 
-`Dave's Demise` begins with Dave's corresponding story segment and ends before the Roswell segment.
+`Dave's Demise` follows Dave and ends before Roswell’s scene begins.
 
-`Roswell's Attempt` begins with the Roswell segment and ends before the later Path A story continues.
+`Roswell's Attempt` picks up with Roswell and ends before the rest of Path A resumes.
 
-Replaying these scenes can unlock the Gallery images shown in them and retains any story effects triggered along the way.
+The game records the CGs you see and any cross-save progress you earn during a replay. Even after watching `Dave's Demise`, you still need the first 47 images in Memories to open the last slot in Trauma (row 7, column 4).
 
 ## D8 Oswin free-text conversation
 
-b0.7 contains a normal D8 conversation in which the player can type questions for Oswin.
-
-Its structure is a menu-controlled free-text loop:
+In b0.7 you could type questions for Oswin on D8. After each response the menu returned, letting you ask another question or stay silent.
 
 ```text
 Question.
@@ -97,36 +95,34 @@ Stay Silent.
 → leave the interaction
 ```
 
-There is no fixed question limit. Empty input is handled separately, and three unmatched attempts trigger a help response before the unmatched counter is reset.
+You can ask as many questions as you like. Blank entries get a separate response. Every third unmatched question brings up a hint and resets the count, even if Oswin answered other questions in between.
 
 ### What the interaction affected
 
-The conversation tracks three states for the current playthrough:
+The game keeps track of three things during this playthrough.
 
 ::: {.oz-variable-table .table-responsive}
 | Current-run state | Role |
 |---|---|
-| Family-history topic | Records whether the corresponding family-history information has been triggered |
-| Story/rabbit topic | Records whether the related topic has reached its relevant state |
-| Consecutive unmatched inputs | Counts consecutive misses; the third shows help and resets the count |
+| Family-history topic | Whether you’ve heard about the family’s past |
+| Story/rabbit topic | Whether you’ve heard a response that opens up a follow-up question |
+| Unmatched inputs | Every third miss brings up a hint and resets the count |
 :::
 
-The family-history and story/rabbit topic states can change later dialogue. The answers leave the character Route, lettered Path, medals, major ending, and main Vault success unchanged.
+Asking about family history, stories, or rabbits can change later dialogue without affecting your Route, Path, medals, main ending, or the result of the main Vault check.
 
 ## How b0.7 recognized input
 
-The system did not require most listed questions to match one exact sentence.
-
-Its parser:
+You can phrase most questions in several ways. Here’s how the game reads your question.
 
 1. converts the input to lowercase;
 2. removes a fixed set of ASCII punctuation;
 3. checks required keyword groups;
 4. accepts any listed synonym inside a group;
-5. uses exact token matching for one-word synonyms;
-6. uses literal substring matching for multiword synonyms.
+5. looks for single keywords as whole words;
+6. looks for the exact sequence of words and spaces in a phrase.
 
-Every required group must match, but their order is not enforced. Extra words are usually allowed.
+Include at least one keyword from each required group. The groups can usually appear in any order, and extra words are generally fine.
 
 ### Input limits
 
@@ -142,26 +138,24 @@ Every required group must match, but their order is not enforced. Extra words ar
 | Word order | Generally not enforced across keyword groups |
 :::
 
-A broad response can match before a more specific one, so the wording of an entry may change which response appears first.
+If a question fits more than one topic, a general reply can take precedence over the specific answer you wanted.
 
 ## State-dependent rabbit response
 
-The rabbit interaction changes according to whether a related topic was previously triggered, but the second input does not have to be the exact phrase `what rabbit`.
-
-After a rabbit-, hare-, or story-related response has triggered the relevant topic, a later rabbit-related input can receive the follow-up version.
+After getting a reply about a rabbit, a hare, or a story, try asking about rabbits again. You may get a different answer, and your second question needn’t be exactly `what rabbit`.
 
 ## Conversation prompts to try
 
-The following prompts work in b0.7. They are historical examples only and cannot be entered during normal b0.85 play.
+These prompts work in b0.7, but normal b0.85 play offers nowhere to type them.
 
-Some prompts are intentionally abbreviated or grammatically unusual because those forms match the old keyword parser reliably.
+Some examples sound clipped because those shorter phrases reliably match the keywords in the old game.
 
 <details>
 <summary><strong>Expand the prompt table</strong></summary>
 
 The input box matched groups of keywords, allowing different wording for the same topic.
 
-Capitalization does not matter. Type one prompt at a time, and keep spaces in phrases such as `hidden camera`.
+You can ignore capitalization, but type one question at a time and keep the spaces in phrases such as `hidden camera`.
 
 <div class="table-responsive table-scroll-wide oswin-dialogue-table">
 
@@ -195,37 +189,37 @@ Capitalization does not matter. Type one prompt at a time, and keep spaces in ph
 
 </div>
 
-Some subjects have more than one response, and a few answers depend on what Dave has already asked. The table is not exhaustive; other wording may work for some topics.
+Oswin may give several answers to the same question, sometimes depending on what you’ve asked before. Other phrasings can work too.
 
 </details>
 
 ## b0.85 replacement
 
-b0.85 removes the D8 free-text input and replaces the scene with scripted dialogue:
+In b0.85, the D8 conversation plays out automatically.
 
-- the fixed scene reuses selected old topics;
-- some older states still affect a small amount of later dialogue;
-- the normal input menu and old free-text responses are no longer available to the player.
+- Oswin still discusses some of the old topics.
+- Later scenes still check whether you asked about Oswin’s family history, stories or rabbits. On a fresh run in b0.85, the scripted conversation leaves those topics marked as unasked.
+- You can no longer open the question menu or type your own questions to get the old replies.
 
 Cast Files, Lore, and Additional Scenes do not contain the complete old question library either.
 
 ## D11 laboratory decision
 
-The b0.7 Oswin-alive D11 laboratory sequence contained a separate three-way decision:
+To choose who gets the injection in b0.7, pick `Support Benson` on D8 so Benson stays at the mansion. Pass the D10 password check unless you’re on Sal’s Route. Save when Dave first gets back to his bedroom before dinner on D11. Once you’ve finished the meeting with Oswin and Dave is back in his room for the night, reload that save. Pick `Visit the Vault.` and pass the [optional D11 Vault check](legacy-passwords.md) **on this run** to get the following choices.
 
 ::: {.legacy-d11-choice-table .table-responsive}
-| b0.7 choice | Earlier behavior |
+| b0.7 choice | Who gets the injection and how Dave’s hidden score changes |
 |---|---|
-| `Inject me.` | Creates no additional difference in the choice record |
-| `Inject him.` | Records one distinct choice result |
-| `Don't inject.` | Records another distinct choice result |
+| `Inject me.` | Oswin injects Dave. No change. |
+| `Inject him.` | Oswin injects himself. +1 point. |
+| `Don't inject.` | Neither gets the injection. +2 points. |
 :::
 
-This choice is distinct from the optional D11 Vault documented in [Legacy Password Archive](legacy-passwords.md).
+If you’ve never finished the lab meeting on any save, the Vault option won’t appear. Oswin injects Dave before asking `Do you feel safe?` You get the same question on later visits if you choose `Stay here.` or select `Give up` at the Vault. Pick `Yes.` for 1 point, `No.` for no change or `I don't know.` for 2 points. Both menus affect the same score. If Dave has at least 3 points including earlier choices, he won’t listen to his father’s voicemail that night. Neither menu changes your Route, Path, medals or ending.
 
-In b0.85, the menu is removed. The scene instead follows a fixed sequence in which Oswin injects Dave from behind and later reveals that the substance was saline.
+If you chose `Reveal Oz` on D8, Benson leaves and Oswin is dead by the time you reach the lab on D11. Neither menu appears.
 
-The earlier game distinguished all three choices, so some local dialogue could differ. The choices did not affect the character Route, lettered Path, medals, or ending. b0.85 no longer distinguishes these choice results.
+In b0.85, if Oswin is alive, he injects Dave from behind and later tells him it was saline. Both menus are gone.
 
 ## Related pages
 

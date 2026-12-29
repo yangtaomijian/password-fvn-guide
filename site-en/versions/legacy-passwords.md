@@ -4,7 +4,7 @@ description: "Accepted D7 alternatives and the retired D11 Vault sequence in Pas
 toc: true
 ---
 
-Two password systems from *Password* b0.7 are no longer available during normal b0.85 play:
+If you’re using a *Password* b0.7 guide, two Vault sequences have changed in b0.85.
 
 - the three accepted D7 Vault inputs in b0.7;
 - the optional D11 `METEMPSYCHOSIS` sequence.
@@ -19,29 +19,25 @@ For the current password checks, see [Tiered Password Hints](../guide/password-h
 
 ## D7 accepted inputs in b0.7
 
-The b0.7 Vault accepted three different words on D7. All three passed the input validation, played the successful-entry response, and opened a dedicated warning scene.
-
-They did not, however, have the same effect on the following day.
+On D7 in b0.7, the Vault accepted three words, each with a success response and a different warning. Only one let you continue the main story.
 
 ::: {.table-responsive .table-scroll-medium}
 | D7 input | Story effect in b0.7 | Immediate warning | Main-story result |
 |---|---|---|---|
-| `PEACEKEEPER` | Accepted non-progressing alternative | Orlando being shot | Cannot continue past D8 |
-| `ARBITER` | Accepted non-progressing alternative | Dean and Tyson fighting over the gun | Cannot continue past D8 |
+| `PEACEKEEPER` | Accepted, but leads to a Bad Ending | Orlando being shot | Cannot continue past D8 |
+| `ARBITER` | Accepted, but leads to a Bad Ending | Dean and Tyson fighting over the gun | Cannot continue past D8 |
 | Current D7 answer | Advances the main story | Benson's death warning | Satisfies the requirement to continue past D8 |
 :::
 
-Either older alternative leads into the Benson Bad Ending timeline. Only the current answer allows the player to continue past D8.
+Both alternatives led to the Benson Bad Ending, so you needed the current answer to get past D8.
 
 ## How the old hint structure worked
 
-The b0.7 D7 puzzle was more roundabout and difficult than the current check.
+If you followed the clues in b0.7, the D7 puzzle took an extra step.
 
-A normal D7 failure leads into a Bad Ending that supplies clues for both older alternatives. The player can then enter either `PEACEKEEPER` or `ARBITER` directly.
+An ordinary D7 failure gave you clues to both alternatives during the Bad Ending, so you could try either `PEACEKEEPER` or `ARBITER` next.
 
-Both accepted alternatives later converge on the same investigation sequence. That shared sequence provides the clue for the answer that actually continues the story past D8.
-
-The sequence works like this:
+Whichever one you tried, the investigation after the warning gave you a clue to the answer that would get you past D8.
 
 ```text
 ordinary D7 failure
@@ -66,42 +62,38 @@ Each accepted D7 input immediately displays a different warning image:
 | Current D7 answer | Benson's death warning |
 :::
 
-In normal play, displaying one of these images unlocks its Gallery entry.
+Once you see an image in the story, its Gallery slot unlocks.
 
-The b0.7 alternatives therefore provided a direct shortcut to the Orlando and Dean/Tyson Trauma images. That shortcut no longer works in b0.85 because the two words are no longer accepted. The unavoidable D8 Bad Ending can still display the older Trauma images during its normal failure sequence.
+To get both Trauma images in b0.7, enter either alternative first. At the D8 Bad Ending, choose `Yes` when asked `Resonate?` to return to the D7 Vault, then enter the other word. In b0.85 neither word works, but if you fail the D7 check, you can still see both images in the Bad Ending on D8.
 
 For the current Gallery structure, see [CG Gallery Completion Index](../collectibles/gallery.md).
 
 ## D11 optional Vault
 
-b0.7 also contained a non-mandatory D11 Vault sequence using `METEMPSYCHOSIS`.
-
-Unlike the four major password checks, this input was not required to continue the story. It functioned as a hidden alternate-text and laboratory branch.
+In b0.7, you can enter `METEMPSYCHOSIS` on D11. This check is optional, but you need to pass it on the current run to choose who gets the injection in the lab.
 
 ### When the option appeared
 
-After the relevant Oswin-alive D11 laboratory sequence has been completed once, the game records that progress across saves. On a later eligible run through the A/B-side D11 material that also meets a separate entry condition, the player can choose `Visit the Vault.` or `Stay here.`
+On every Route, pick `Support Benson` on D8 so Benson stays at the mansion. Choosing `Reveal Oz` locks you out of the optional Vault visit even if you’ve met Oswin before. You also need to pass the D10 password check to reach the A/B branch on D11, unless you’re on Sal’s Route.
 
-`Visit the Vault.` opens the password input. `Stay here.` continues without using it.
+If you’ve never finished the lab meeting with Oswin, make a save when Dave gets back to his bedroom before dinner on D11. Finish the meeting, wait until Dave is back in his room for the night and reload that save. You’ll now have two choices before the meeting. Pick `Visit the Vault.` to enter a password or `Stay here.` to go straight to the meeting.
 
-Because the condition is persistent, it is shared across save slots and character Routes. Starting a new game does not by itself restore the first-time state.
+The game remembers that meeting across save slots and character Routes. Even after starting a new game, you can revisit the Vault as long as you meet the D8 and D10 requirements again.
 
 ### Hint and successful input
 
 The word appears in the earlier laboratory scene.
 
-After a successful entry, the current playthrough remembers that the optional input was completed; this state is not shared across saves.
-
-It changes the D11 laboratory sequence and some later dialogue, leaving the character Route, lettered Path, medals, and ending unchanged.
+You need to get the D11 password right on the current run. If you enter the wrong word or leave it blank, choose `Try Again` to retry. Get it right and you can decide who gets the injection, if anyone. If you skip the visit or choose `Give up`, Oswin injects Dave before asking `Do you feel safe?` The lab scene and some later dialogue change, but your Route, Path, medals and ending stay the same.
 
 ## D11 legacy content in b0.85
 
-b0.85 still mentions this word in the story and retains a small amount of conditional dialogue related to `METEMPSYCHOSIS`. During normal D11 play, the matching Vault input and its successful scene are no longer available.
+The word `METEMPSYCHOSIS` still comes up in b0.85. Even if a b0.7 save from the D11 Vault loads successfully, you may resume at an earlier scene. Neither the old save nor a record of your meeting with Oswin will bring back the password prompt or injection menu.
 
-These are story traces from the older sequence, not a hidden password in the current build. A normal b0.85 playthrough uses the dialogue for a run that never completed the retired input.
+On a fresh run in b0.85, any later dialogue that still checks the D11 password follows the branch for a missed entry.
 
 ## Path P password
 
-b0.7 did not contain the current standalone input near the end of Path P. b0.85 adds that mandatory interaction after the existing Path A ending and twelve-medal transition into Path P.
+The separate text prompt late in Path P was absent from b0.7. In b0.85, it’s mandatory and comes after you finish Path A, pass the twelve-medal check, and enter Path P.
 
-Current hints for that input belong to [Tiered Password Hints](../guide/password-hints.md). Its broader version context is covered in [Major Changes in b0.85](b085-changes.md).
+See [Tiered Password Hints](../guide/password-hints.md) for clues and [Major Changes in b0.85](b085-changes.md) for the wider changes.

@@ -4,16 +4,16 @@ description: "Concrete choices for six character routes, romance and friendship 
 toc: true
 ---
 
-*Password* b0.85 has no display of the six main characters' total affection and no individual point-gain prompts. Dialogue, interactions, and the menus that appear provide observable signs of the relationship.
+*Password* b0.85 doesn’t show affection totals for the six main characters or tell you when a choice earns points. Watch for changes in dialogue, interactions and the menus you get instead.
 
-This page lists choices by date and provides routes for romance, friendship, and replaying story variations. Compare outcomes from earlier saves; later intimacy usually cannot restore an earlier missed scene.
+To compare romance, friendship or two versions of a scene, save before the first choice where the plans differ. Later interactions usually can’t bring back a scene you missed.
 
 ::: {.callout-important}
 ## What affection controls—and what it does not
 
-Character relationships affect internal narration, short dialogues, hugs and kisses, some CGs, and whether romance begins on D19.
+Relationships affect Dave’s thoughts, brief exchanges, hugs and kisses, some CGs and whether you start a romance on D19.
 
-These relationship choices do not directly decide lettered Paths, Vault password results, character survival, medals, or Path P. Follow the corresponding walkthroughs for those requirements.
+Affection has no direct effect on your Path, Vault checks, who survives, medals or access to Path P. See the relevant guides for those requirements.
 :::
 
 ## Core behavior
@@ -22,15 +22,15 @@ These relationship choices do not directly decide lettered Paths, Vault password
 
 **Saves and replaying variations**
 
-- Normal story saves retain the relationship progress at that date. Continue the choices from that date after loading an earlier save.
-- Keep saves at D3, before the D5 movie, D6 character event, D7 family topic, D8 library, and D19 relationship conversation.
+- Loading a save also takes your relationship back to that point, so follow your chosen plan from that day onward.
+- Save before exploring the mansion on D2 and before choosing whom to message on D3. Other useful saves are just before the D5 movie, on the morning of D6, and before the D7 family discussion, D8 library visit and D19 relationship conversation.
 
 **Menus and prerequisites**
 
-- The D4 maze partner selects the character route; later character-specific menus require the relevant route.
-- Choose one D5 movie and one family topic after D7 `Stay.`. Some topics also affect interactions with other characters.
-- These plans assume D1 cup name `Chase` and no D3 `THE LOVERS`, except where explicitly stated. Additional relationship Easter eggs or different cross-character topics can change whether a relationship menu appears.
-- The D6 practice kiss and Tyson rescue require a successful Vault check that day; the D15–D16 plans apply to Path A/B. Certain D18 variations also require the D17 Vault check to succeed. See the password and Path guides for those choices.
+- On D2, you can visit several rooms. Go to the room in your plan before choosing `The Vault.` to finish exploring. Your D4 maze partner sets your Route and determines whose menus you’ll see.
+- You can pick one movie on D5 and one family topic after choosing `Stay.` on D7. Some topics affect more than one character.
+- Unless a plan says otherwise, put `Chase` on the D1 cup and skip `THE LOVERS` in the D3 Vault. An extra relationship Easter egg or a different family topic can change whether you get a menu.
+- On Roswell’s Route, pass the D4 Vault check and save him afterward. On the other five Routes, choose `Visit the Vault.` on the morning of D6 and enter your partner’s word. On Orlando’s Route, choose `No.` when first asked whether to follow him. On Tyson’s, complete the rescue. For the D15–D16 scenes and D19 relationship outcomes, pass the D7 check and follow Path A or B. Some D18 scenes also require passing the D17 check.
 
 :::
 
@@ -49,7 +49,7 @@ These relationship choices do not directly decide lettered Paths, Vault password
 
 ::: {.pw-key-rule}
 
-Use the character plans below for earlier choices, then confirm the outcome through the D19 dialogue or menu. One intimate interaction does not guarantee a later romance.
+A single kiss or hug won’t tell you whether you’re headed for romance. Follow your character’s plan, then check what Dave says or which options appear on D19.
 
 :::
 
@@ -58,41 +58,41 @@ Use the character plans below for earlier choices, then confirm the outcome thro
 | Character | Romance plan | Keeping a choice | Player options | Friendship/rejection |
 |---|---|---|---|---|
 | Dean | Romance plan begins the relationship automatically | No final confirmation menu | None | Use the friendship plan from a save before D6 |
-| Orlando | Intimate route begins romance automatically | D7 `Hug.`, D9 `Invite him to stay.` plan | `I love you too.` / `Stay quiet.` | Remain quiet in the menu |
+| Orlando | Intimate route begins romance automatically | Follow the intimate plan but pick `Hug.` on D7 and `Invite him to stay.` on D9 | `I love you too.` / `Stay quiet.` | Remain quiet in the menu |
 | Tyson | Intimate route begins romance automatically | Use the response-menu plan below | `I love you.` / `...` | Remain quiet and stay brothers |
 | Roswell | Ordinary choice route allows romance | Use the choice route without relationship Easter eggs | `Relationship` / `Friendship` | Choose `Friendship` |
 | Hoss | Ordinary CG route allows romance | Use the D8–D19 menu route below | `Try dating.` / `Stay friends.` | Choose `Stay friends.` |
-| Sal | Intimate route begins romance automatically | D5 `Comedy`, D9 night cuddle plan | `Romantic` / `Platonic` | Choose `Platonic` |
+| Sal | Intimate route begins romance automatically | Follow the intimate plan but watch `Comedy` on D5 and pick `...want to cuddle?` on the night of D9 | `Romantic` / `Platonic` | Choose `Platonic` |
 
 :::
 
-Automatic romance has no rejection menu. To replay friendship, use the relevant menu or friendship plan from an earlier save.
+If romance begins automatically, you won’t have a chance to turn it down on D19. To stay friends, load an earlier save and follow the friendship plan or the one that keeps the menu.
 
 ## Hoss CG planning {#hoss-threshold-planning}
 
-The two kiss CGs appear separately on D8 and D19. This plan needs neither a D1 relationship cup name nor D3 `THE LOVERS`.
+Hoss has one kiss CG on D8 and another on D19. You can get both without using a special name on the D1 cup or entering `THE LOVERS` on D3.
 
 ### D8 hidden-library kiss CG
 
-1. D2 `Pilates?`; message `Hoss` on D3; choose Hoss as the D4 maze partner, then `Stay.`.
-2. D5 `You can pick.`; first performance response **Oh! Thank god you're here!**, second response `I... Who {i}are{/i} you?` (*are* is italicized in the game); dinner `Hoss`, movie `Action`.
-3. D6 workout `Hoss.`, then `Guys like me?` → `Neither.`.
-4. D7 `Good!`, then `Stay.` → `Hoss.`.
-5. Enter the D8 hidden library on the Hoss Route to see the formal kiss and CG, then choose `Hold his hand`.
+1. Visit `Conservatory` and choose `Pilates?` on D2, then message `Hoss` on D3. Pick Hoss as your D4 maze partner, then choose `Stay.`
+2. On D5, choose `You can pick.` For the performance, answer **Oh! Thank god you're here!** first and `I... Who {i}are{/i} you?` second (*are* is italicized in the game). Choose `Hoss` at dinner and `Action` for the movie.
+3. Pass Hoss’s Vault check on the morning of D6. Choose `Hoss.` for the workout, then `Guys like me?` → `Neither.`
+4. On D7 choose `Good!` and then `Stay.` → `Hoss.` Make sure you pass the Vault check later that day.
+5. When you enter the hidden library on Hoss’s Route on D8, the two kiss and you get the CG automatically. Choose `Hold his hand` afterward.
 
-Alternatively, change the first D5 performance response to `Am I in danger?` and the second to `Oh no! Not Slimes!`, keeping the other choices. These are two successive menus; the answers within each are mutually exclusive.
+The two D5 performance menus appear one after the other. You can also answer `Am I in danger?` first and `Oh no! Not Slimes!` second, keeping all other choices the same.
 
 ::: {.pw-key-rule}
 
-Save before the D8 library. If no formal kiss occurs there, Hoss can still kiss Dave on D9 night, but that will not unlock the missed D8 CG in that run.
+Your earlier choices determine whether you see the kiss when you enter the library on D8. If you miss the CG, load an earlier save and check your D2–D7 choices. A kiss on the night of D9 won’t unlock the D8 CG.
 
 :::
 
 ### D19 Hoss relationship CG
 
-Continue the plan with D9 companion `Hoss.`, character-event response `Answer.`, and night response `...hope you sleep well.`. D19 offers `Try dating.` / `Stay friends.`.
+Continue to D9 and choose `Hoss.` as your companion, `Answer.` during his scene and `...hope you sleep well.` at night. On D19 you’ll be able to choose between `Try dating.` and `Stay friends.`
 
-**`Try dating.`** begins the relationship and displays the D19 Hoss relationship CG. `Stay friends.` retains friendship. No additional relationship Easter egg or automatic relationship outcome is required.
+Choose **`Try dating.`** to start dating and unlock the D19 CG, or `Stay friends.` to remain friends. You can get the CG through this menu without using any extra Easter eggs or triggering an automatic romance.
 
 ## Shared interactions and cross-character choices {#shared-and-cross-character-gains}
 
@@ -107,13 +107,13 @@ Continue the plan with D9 companion `Hoss.`, character-event response `Answer.`,
 
 :::
 
-Enter only one D1 answer; the D3 Easter egg is independent. See [Easter Eggs and Hidden Inputs](../extras/easter-eggs.md) for inputs and story effects. D5 movies and D7 family topics can affect several characters; retain the specified menus when replaying these plans.
+You can only enter one name on D1, but the D3 Easter egg works independently. See [Easter Eggs and Hidden Inputs](../extras/easter-eggs.md) for the inputs and their effects. Stick to the listed D5 movie and D7 family topic when replaying a scene, as both choices can affect several characters.
 
 ## Character choice guide {#complete-point-list}
 
-Follow each character's plan first. The tables add alternative choices, dates, and prerequisites. Menu text remains in English; choices within one menu are mutually exclusive. Automatic story events need no extra action.
+Start with the plan for the outcome you want. Each character’s table lists alternatives by day and tells you when they appear. Pick just one option from each menu.
 
-In the Use column, **Pick** means an interactive choice, **Auto** an automatic story event, **Egg** an optional Easter egg, and **Back** a CG checkpoint that may require an earlier save.
+In the Use column, **Pick** marks a choice you make, **Auto** an event that happens on its own, **Egg** an optional Easter egg and **Back** a place to check for a CG. If you missed it, you may need an earlier save.
 
 ::: {.panel-tabset .character-tabs group="affection-character"}
 
@@ -121,24 +121,24 @@ In the Use column, **Pick** means an interactive choice, **Auto** an automatic s
 
 **Intimate route**
 
-- D2 `Cherry Pie!`; message `Orlando` on D3; choose Orlando as the D4 maze partner, then `Wind?`.
-- D5 `Yes.` → `Cookies` or `Brownies`, then the `Comedy` movie. On D6 choose `Orlando`, then `What was it like?`. Pass the D6 Vault check to see the practice kiss and Dave's return kiss; choose `Yes.` in the follow-up menu.
-- D7 `Advice.`, then `Stay.` → `Orlando.`; D9 Uno `...Reverse.`, then `Hold his hand.` → `Reassure him.`.
-- On Path A/B, D15 `Kiss him.` and D16 `Agree.`. Passing the D17 Vault check allows the more intimate D18 variation. On D19, continue from the end of Dean's date to Orlando's kitchen confession; the relationship begins automatically.
+- Visit `Rec Room.` on D2 and choose `Cherry Pie!`, then message `Orlando` on D3. Pick Orlando as your D4 maze partner, then choose `Wind?`
+- On D5, choose `Yes.` followed by `Cookies` or `Brownies`, then watch `Comedy`. Pass Orlando’s Vault check on the morning of D6, pick `Orlando` and ask `What was it like?` When you see `Follow Orlando?`, choose `No.` After dinner, wait for the practice kiss and Dave’s return kiss, then choose `Yes.`
+- On D7 choose `Advice.` followed by `Stay.` → `Orlando.` On D9 play `...Reverse.` in Uno, then choose `Hold his hand.` → `Reassure him.`
+- On Path A or B, pick `Kiss him.` on D15 and `Agree.` on D16. Pass the D17 Vault check for the more intimate D18 scene. On D19 after Dave’s date with Dean, Orlando confesses in the kitchen and the two become a couple automatically.
 
-**Keep the D19 response menu:** Follow the intimate route, changing only D7 `Advice.` to `Hug.` and D9 `Reassure him.` to `Invite him to stay.`. The kitchen menu offers `I love you too.` / `Stay quiet.`: accept the romance or follow the rejection branch.
+**Keep the D19 response menu:** Follow the intimate route with two changes. On D7 switch from `Advice.` to `Hug.` and on D9 from `Reassure him.` to `Invite him to stay.` In the kitchen, pick `I love you too.` to accept or `Stay quiet.` to turn Orlando down.
 
-**Tentative route:** Follow the intimate route, changing only the D3 message to Hoss, D5 movie to `Horror`, D7 to `Hug.` and `Stay.` → `Hoss.`, and D9 night to `Invite him to stay.`. D6 has only the first practice kiss, without the return-kiss menu; D9 morning comfort is more hesitant, and D10 still has a kiss, but a more tentative one. The D16 `Agree.` menu used above does not appear. D19 still offers the relationship response menu.
+**Tentative route:** Follow the intimate route, but message Hoss on D3 and watch `Horror` on D5. On D6 still answer `No.` to `Follow Orlando?` You’ll only see the first practice kiss, with no return kiss or follow-up menu. On D7 choose `Hug.` and then `Stay.` → `Hoss.` On the night of D9 choose `Invite him to stay.` Orlando hesitates when he comforts Dave on the morning of D9, and his D10 kiss is more tentative. You won’t get `Agree.` on D16, but you can still decide the relationship on D19.
 
 
-**Automatic-rejection replay:** Keep the default Easter-egg settings and the Orlando Route. Choose D2 `Apple Pie!`, D3 message Hoss, D4 `Fire?`, D5 `No.` → `Cupcakes` and `Horror`, then D6 companion `Sal` → `Who was it with?`. Choose D7 `Hug.` and `Stay.` → `Hoss.`, D9 `...Reverse.` → `Hold his hand.` → `Invite him to stay.`, and D15 `Hold his hand.`. There is no D6 practice kiss or D16 `Agree.` menu used above; the D19 kitchen scene automatically rejects romance. This plan skips the D6 kiss CG.
+**Automatic-rejection replay:** Use the default Easter-egg choices and stay on Orlando’s Route. Pick `Apple Pie!` on D2, message Hoss on D3 and choose `Fire?` on D4. On D5 choose `No.` → `Cupcakes` and watch `Horror`. Pass the D6 Vault check, choose `Sal` and ask `Who was it with?` Answer `No.` to `Follow Orlando?` On D7 choose `Hug.` and then `Stay.` → `Hoss.` On D9 choose `...Reverse.` → `Hold his hand.` → `Invite him to stay.` On D15 choose `Hold his hand.` This skips the D6 practice kiss and its CG. There’s no `Agree.` menu on D16, and Dave automatically turns Orlando down in the kitchen on D19.
 
 ::: {.affection-point-table .affection-orlando-table .table-responsive .table-scroll-large}
 
 | Day | Choice/story event | Prerequisites | Use |
 |---|---|---|---|
 | D1 | Enter `Orlando` as the cup name | Exact capitalization after trimming spaces | Egg |
-| D2 | `Cherry Pie!` | — | Pick |
+| D2 | `Cherry Pie!` | Visit `Rec Room.` | Pick |
 | D3 | `Orlando` | D3 message recipient | Pick |
 | D4 | `Wind?` | Orlando Route | Pick |
 | D5 | `Yes.` | Orlando Route | Pick |
@@ -147,8 +147,8 @@ In the Use column, **Pick** means an interactive choice, **Auto** an automatic s
 | D5 | `Comedy` | mutually exclusive D5 movie choice | Pick |
 | D6 | `Orlando` | Sal or Orlando Route | Pick |
 | D6 | `What was it like?` | Orlando Route | Pick |
-| D6 | `Yes.` | Orlando Route; successful D6 Vault check; the return-kiss follow-up menu has appeared; D6 Orlando follow-up yes/no | Pick |
-| D6 | First practice kiss without a follow-up | Orlando Route; successful D6 Vault check; no follow-up menu after the practice kiss | Auto |
+| D6 | `Yes.` | On Orlando’s Route, pass the Vault check and answer `No.` to `Follow Orlando?` This `Yes.` appears only if Dave kisses him back | Pick |
+| D6 | First practice kiss without a follow-up | On Orlando’s tentative route, pass the Vault check and answer `No.` to `Follow Orlando?` | Auto |
 | D7 | `Hug.` | Orlando Route; D7 Orlando response | Pick |
 | D7 | `Advice.` | Orlando Route; D7 Orlando response | Pick |
 | D7 | `Stay.` → `Dean.` | mutually exclusive D7 family-subject choice | Pick |
@@ -167,14 +167,14 @@ In the Use column, **Pick** means an interactive choice, **Auto** an automatic s
 
 **Romance route and D5 CG**
 
-- Visit `Greenhouse.` on D2; message `Dean` on D3; choose Dean as the D4 maze partner, then `Call for help.`.
-- D5 dinner `Dean` → `Get Closer`, movie `Romance` → `Hold his hand`. The hot-tub kiss CG then appears; choose `Yes` to confirm the kiss. The CG is displayed before that confirmation, so `No` still unlocks the image.
-- D6 pool `Dean.` → `Yes`, then `Hold his hand.` when entering the woods; D7 `Stay.` → `Dean.`; D9 companion `Dean.`; D15 `Hold off.` on Path A/B.
-- At the end of the D19 date, Dave reciprocates and the relationship begins automatically. There is no final romance confirmation menu.
+- Visit `Greenhouse.` on D2 and message `Dean` on D3. Pick Dean as your D4 maze partner, then choose `Call for help.`
+- On D5, pick `Dean` → `Get Closer` at dinner and `Romance` → `Hold his hand` for the movie. The hot-tub kiss CG appears before the confirmation menu. Pick `Yes` for this romance plan. If you only want the CG, `No` also works.
+- Pass Dean’s Vault check on the morning of D6. At the pool choose `Dean.` → `Yes`, then `Hold his hand.` when entering the woods. Pick `Stay.` → `Dean.` on D7, `Dean.` as your companion on D9 and `Hold off.` on D15 on Path A or B.
+- After the D19 date, Dave returns Dean’s feelings and they start dating. There’s no final confirmation menu.
 
-**More intimate variations:** Follow the romance route and also enter `THE LOVERS` in the D3 Vault. This gives the D9 intimacy discussion, D10 awareness of stronger feelings, D15–D16 intimate descriptions, and the D18 `I appreciate you` variation after passing the D17 Vault check. The Easter egg is not required for the D5 CG or a successful romance.
+**More intimate variations:** Follow the romance route and enter `THE LOVERS` in the D3 Vault. You’ll hear Dean discuss intimacy on D9. After passing the D10 Vault check, Dave realizes how strongly he feels. D15–D16 include more intimate scenes, and passing D17 gives you the `I appreciate you` line on D18. You can get the D5 CG and romance Dean without this Easter egg.
 
-**Friendship while keeping the D5 CG:** Use no relationship Easter eggs, and keep the D5 CG choices above. On D6 choose `No` to the return kiss, then `Keep following.` in the woods; D7 `Follow Tyson.`; D9 companion `Tyson.`; D15 `Go for it.`. Keep the other romance-route choices unchanged. On D19 Dave finds the date lacks a romantic spark, so no relationship begins. Save before D6 to compare these outcomes.
+**Friendship while keeping the D5 CG:** Follow the romance route without any relationship Easter eggs. After the D5 CG, confirm the kiss with `Yes` so you’ll get the return-kiss menu on D6. Save before D6 to compare outcomes. Turn down the return kiss with `No` and choose `Keep following.` in the woods. Pick `Follow Tyson.` on D7, `Tyson.` as your D9 companion and `Go for it.` on D15. Leave everything else unchanged. On D19 Dave feels no romantic spark and the two stay friends.
 
 
 ::: {.affection-point-table .affection-dean-table .table-responsive .table-scroll-large}
@@ -182,7 +182,7 @@ In the Use column, **Pick** means an interactive choice, **Auto** an automatic s
 | Day | Choice/story event | Prerequisites | Use |
 |---|---|---|---|
 | D1 | Enter `Dean` as the cup name | Exact capitalization after trimming spaces | Egg |
-| D2 | `Greenhouse.` — automatic on entering the room | — | Auto |
+| D2 | `Greenhouse.` — automatic on entering the room | Before you finish exploring the mansion | Auto |
 | D3 | `Dean` | D3 message recipient | Pick |
 | D4 | `Call for help.` | Dean Route | Pick |
 | D5 | Coffee with Dean and the daffodil discussion | Dean Route | Auto |
@@ -205,23 +205,23 @@ In the Use column, **Pick** means an interactive choice, **Auto** an automatic s
 
 **Intimate route**
 
-- D2 `I like how you smell.`; message `Tyson` on D3, then `Tyson.` → `Chase after Tyson.` during the lunch argument; choose Tyson as the D4 maze partner, then `Grab his hand.`.
+- Visit `Gym.` on D2 and choose `I like how you smell.` On D3 message `Tyson`, then pick `Tyson.` → `Chase after Tyson.` during the lunch argument. Choose Tyson as your D4 maze partner, then `Grab his hand.`
 - D5 `Beating?`, dinner `Tyson`, and one of `Horror`, `Comedy`, `Action`, or `Romance` on this character route.
-- D6 workout `Tyson.` → **Keep going! You can do it!**, then `You.`. Pass the Vault check, then choose `Stop Tyson.` → `Save Tyson.` → `Truth.` → `I've got your back too.` → `Stay.`. The last three responses are successive menus; all can be chosen.
-- D7 `Assist.` → `Follow Tyson.` → `Hug him.` → `Hug Tyson.`; D8 `Pet him.`; D9 companion `Tyson.`.
-- On Path A/B, D15 `'Ty'.`, D16 `As something more.`; D18 `Stay by the door.`. Dave automatically reciprocates the confession on D19 and enters a romantic relationship.
+- Pass Tyson’s Vault check on the morning of D6. For the workout pick `Tyson.` → **Keep going! You can do it!** and then `You.` To rescue him, choose `Stop Tyson.` → `Save Tyson.` The next three menus let you pick `Truth.` → `I've got your back too.` → `Stay.` in order.
+- On D7 choose `Assist.` → `Follow Tyson.` → `Hug him.` → `Hug Tyson.` Pick `Pet him.` on D8 and `Tyson.` as your D9 companion.
+- On Path A or B, pick `'Ty'.` on D15 and `As something more.` on D16. On D18 choose `Stay by the door.` On D19 Dave automatically returns Tyson’s feelings and they become a couple.
 
-**Keep the D19 response menu:** Follow the intimate route, changing only the three responses after the D6 rescue to `Lie.` → `Nothing more than that?` → `Leave.`, skipping `Pet him.` on D8, choosing `Dean.` as the D9 companion, and choosing `'Tyson'.` on D15. D16 does not offer `As something more.`. D19 offers `I love you.` / `...`: accept the romance or remain brothers. Keeping `Tyson.` as the D9 companion instead also gives the night variation about being together at home mattering more than the mansion; the D19 response menu still appears.
+**Keep the D19 response menu:** Follow the intimate route up to the D6 rescue, then choose `Lie.` → `Nothing more than that?` → `Leave.` Skip `Pet him.` on D8. Pick `Dean.` as your D9 companion and `'Tyson'.` on D15. You won’t see `As something more.` on D16. On D19, pick `I love you.` to accept or `...` to stay brothers. If you keep `Tyson.` as your D9 companion, Dave also talks that night about how spending time together at home might matter more than the mansion. You still get the D19 menu.
 
 
-**Automatically staying brothers:** Starting from the response-menu plan, also change D2 to `You could use a shower.`, D3 message to Hoss and lunch argument to `Roswell.`, D4 to `Grab his shirt.`, D5 to `Last strike?`, and D7 to `Stay put.` before `Follow Tyson.`, retaining both hugs. Keep other choices identical. D19 automatically rejects romance and treats Tyson as a brother.
+**Automatically staying brothers:** Use the response-menu plan with `Dean.` as your D9 companion. Pick `You could use a shower.` on D2, message Hoss on D3 and side with `Roswell.` at lunch. Choose `Grab his shirt.` on D4 and `Last strike?` on D5. On D7 choose `Stay put.` before `Follow Tyson.` and keep both hugs. Leave the remaining choices unchanged. Dave automatically turns Tyson down on D19 and still sees him as a brother.
 
 ::: {.affection-point-table .affection-tyson-table .table-responsive .table-scroll-large}
 
 | Day | Choice/story event | Prerequisites | Use |
 |---|---|---|---|
 | D1 | Enter `Tyson` as the cup name | Exact capitalization after trimming spaces | Egg |
-| D2 | `I like how you smell.` | — | Pick |
+| D2 | `I like how you smell.` | Visit `Gym.` | Pick |
 | D3 | `Tyson` | D3 message recipient | Pick |
 | D3 | `Tyson.` | D3 lunch argument | Pick |
 | D3 | `Tyson.` → `Chase after Tyson.` | — | Pick |
@@ -235,12 +235,12 @@ In the Use column, **Pick** means an interactive choice, **Auto** an automatic s
 | D6 | `Tyson.` → `I didn't know I was spotting for a bitch.` | Hoss or Tyson Route; D6 Tyson encouragement | Pick |
 | D6 | `Tyson.` → `Keep going! You can do it!` | Hoss or Tyson Route; D6 Tyson encouragement | Pick |
 | D6 | `You.` | Tyson Route | Pick |
-| D6 | `Stop Tyson.` → `Save Tyson.` → `Truth.` | Tyson Route; successful D6 Vault check; successive responses after the Tyson rescue | Pick |
-| D6 | `Stop Tyson.` → `Save Tyson.` → `I've got your back too.` | Tyson Route; successful D6 Vault check; successive responses after the Tyson rescue | Pick |
-| D6 | `Stop Tyson.` → `Save Tyson.` → `Stay.` | Tyson Route; successful D6 Vault check; successive responses after the Tyson rescue | Pick |
+| D6 | `Stop Tyson.` → `Save Tyson.` → `Truth.` | On Tyson’s Route, pass the D6 Vault check and rescue him. Pick this at the first prompt after the rescue | Pick |
+| D6 | `Stop Tyson.` → `Save Tyson.` → `I've got your back too.` | On Tyson’s Route, pass the D6 Vault check and rescue him. Pick this at the second prompt after the rescue | Pick |
+| D6 | `Stop Tyson.` → `Save Tyson.` → `Stay.` | On Tyson’s Route, pass the D6 Vault check and rescue him. Pick this at the third prompt after the rescue | Pick |
 | D7 | `Assist.` | Tyson Route | Pick |
-| D7 | `Follow Tyson.` → `Hug him.` | Tyson Route | Pick |
-| D7 | `Follow Tyson.` → `Hug Tyson.` | Tyson Route | Pick |
+| D7 | `Follow Tyson.` → `Hug him.` | On Tyson’s Route, choose this at the first chance to hug him after following him out | Pick |
+| D7 | `Follow Tyson.` → `Hug Tyson.` | On Tyson’s Route, choose this later when you can kiss or hug him | Pick |
 | D8 | `Pet him.` | Tyson Route | Pick |
 | D9 | `Tyson.` | Dean Route, Hoss Route, or Tyson Route; D9 daytime companion menu | Pick |
 | D15 | `'Ty'.` | Tyson Route; Path A or B; D15 Tyson name choice | Pick |
@@ -254,14 +254,14 @@ In the Use column, **Pick** means an interactive choice, **Auto** an automatic s
 
 **Romance/friendship choice route**
 
-- Visit `Museum.` on D2; message `Roswell` on D3 and choose `Roswell.` during the lunch argument; choose Roswell as the D4 maze partner, answer `Nah.`, then `Sure.` back at the mansion and `Invest` in the investment discussion.
-- D6 `Okay.` → `Lie`, then `Kiss him.` at lunch. `Hug him.` also displays the same CG; `Do nothing.` avoids it. To retain the D16 `I like you.` option below, follow the plan and choose `Kiss him.`.
-- D7 `Stay.` → `Roswell.`; D9 Uno `...Wild.`; on Path A/B, D15 `Agree.` and D16 `I like you.` (the game emphasizes *you*).
-- D19 offers `Relationship` / `Friendship`, leading to romance or friendship. Save before the menu to compare both.
+- Visit `Museum.` on D2, message `Roswell` on D3 and choose `Roswell.` during the lunch argument. Pick Roswell as your D4 maze partner and answer `Nah.` Back at the mansion, answer `Sure.` Pass the Vault check, pick `Invest` when he asks about investing and make sure you save Roswell afterward.
+- At lunch on D6, choose `Okay.` the first time Roswell asks. Pick a card, then choose `Lie` followed by `Kiss him.` The other option, `Hug him.`, unlocks the same kiss CG, but to keep `I like you.` available on D16 with this plan, stick with `Kiss him.`
+- On D7 choose `Stay.` → `Roswell.` and on D9 play `...Wild.` in Uno. On Path A or B choose `Agree.` on D15 and `I like you.` on D16 (the game emphasizes *you*).
+- Save before the D19 menu to try both outcomes. Pick `Relationship` to date Roswell or `Friendship` to stay friends.
 
 **Automatic romance variation:** Follow the choice route and also enter `THE LOVERS` in the D3 Vault. Dave automatically accepts Roswell on D19, with no relationship menu.
 
-**Reserved route:** Follow the choice route, changing only the D3 message to Hoss, D4 `Invest` to `Vacation`, D6 lunch response to `Do nothing.`, and the D7 family topic to `Hoss.`. D9 comfort is more awkward; D16 does not offer `I like you.`, and D19 automatically remains friendship. This replay plan avoids the D6 kiss CG; use the choice route above when collecting it.
+**Reserved route:** Follow the choice route, but message Hoss on D3 and still side with `Roswell.` at lunch. Swap `Invest` for `Party` on D4, choose `Hug him.` at lunch on D6 and pick `Hoss.` for the D7 family topic. You’ll still see the D6 kiss CG, followed by a more awkward attempt at comfort on the morning of D9. You won’t get `I like you.` on D16, and Dave and Roswell automatically stay friends on D19.
 
 
 ::: {.affection-point-table .affection-roswell-table .table-responsive .table-scroll-large}
@@ -269,15 +269,15 @@ In the Use column, **Pick** means an interactive choice, **Auto** an automatic s
 | Day | Choice/story event | Prerequisites | Use |
 |---|---|---|---|
 | D1 | Enter `Roswell` as the cup name | Exact capitalization after trimming spaces | Egg |
-| D2 | `Museum.` — automatic on entering the room | — | Auto |
+| D2 | `Museum.` — automatic on entering the room | Before you finish exploring the mansion | Auto |
 | D3 | `Roswell` | D3 message recipient | Pick |
 | D3 | `Roswell.` | D3 lunch argument | Pick |
 | D4 | `Nah.` | Roswell Route | Pick |
 | D4 | `Sure.` | — | Pick |
 | D4 | `Invest` | Roswell Route; D4 Roswell investment choice | Pick |
-| D4 | `Vacation` | Roswell Route; D4 Roswell investment choice | Pick |
+| D4 | `Vacation` / `Party` | Choose one of four answers to Roswell’s investment question. Pick `Party` for the reserved plan | Pick |
 | D4 | `Pay Debts` | Roswell Route; D4 Roswell investment choice | Pick |
-| D6 | `Okay.` | Roswell Route | Pick |
+| D6 | `Okay.` | Accept Roswell’s first invitation. Picking `Nah.` and then agreeing won’t raise affection | Pick |
 | D6 | `Lie` | Roswell Route | Pick |
 | D6 | `Kiss him.` | Roswell Route; the lunch response menu has appeared; D6 Roswell response | Pick |
 | D6 | `Hug him.` | Roswell Route; the lunch response menu has appeared; D6 Roswell response | Pick |
@@ -294,21 +294,21 @@ In the Use column, **Pick** means an interactive choice, **Auto** an automatic s
 
 **D8 CG and D19 relationship-menu route**
 
-Follow the D2–D9 [Hoss CG plan](#hoss-threshold-planning) above. It uses ordinary menus and keeps `Try dating.` / `Stay friends.` on D19, allowing both romance and friendship while retaining access to both kiss CGs.
+Follow the [Hoss CG plan](#hoss-threshold-planning) for D2–D9. Save before the D19 choice between `Try dating.` and `Stay friends.` to see both outcomes. Choosing romance lets you collect both kiss CGs without any special inputs.
 
-**Late-kiss replay:** Change only D2 to `Yoga?` and the D3 message to Dean, keeping the other CG-route choices. The D8 library kiss is skipped, and the first kiss happens on D9 night; this does not unlock the missed D8 CG.
+**Late-kiss replay:** Follow the CG route, but pick `Yoga?` on D2 and message Dean on D3. Hoss skips the library kiss and first kisses Dave on the night of D9, which won’t unlock the D8 CG.
 
-**Automatic romance variation:** Keep the menu route, changing only the second D5 performance response to `Oh no! Not Slimes!`. D19 automatically enters romance and displays the relationship CG without an accept/reject menu. The two supportive D5 performance responses are successive menus and can both be chosen.
+**Automatic romance variation:** Follow the D8–D19 menu plan, keeping the first supportive response during the D5 performance and changing only the second to `Oh no! Not Slimes!` The menus appear in succession, so you can support him both times. On D19 the two start dating automatically and the relationship CG appears without a menu.
 
 
-**Automatic-friendship replay:** Starting from the D8–D19 menu plan, change only D2 to `Yoga?`, D3 message to Dean, D7 to `Follow Tyson.`, D8 library exit to `Follow quietly`, D9 companion to `Dean.`, and D9 night to `...want you to stay.`. Keep other choices identical. D19 automatically remains friendship. This plan does not obtain the D8 kiss CG.
+**Automatic-friendship replay:** Follow the D8–D19 menu plan with these changes. Pick `Yoga?` on D2, message Dean on D3 and choose `Follow Tyson.` on D7. Choose `Follow quietly` when leaving the library on D8, then pick `Dean.` as your companion on D9 and `...want you to stay.` that night. You’ll miss the D8 kiss CG, and the two automatically stay friends on D19.
 
 ::: {.affection-point-table .table-responsive .table-scroll-large}
 
 | Day | Choice/story event | Prerequisites | Use |
 |---|---|---|---|
 | D1 | Enter `Hoss` as the cup name | Exact capitalization after trimming spaces | Egg |
-| D2 | `Pilates?` | — | Pick |
+| D2 | `Pilates?` | Visit `Conservatory` | Pick |
 | D3 | `Hoss` | D3 message recipient | Pick |
 | D4 | `Stay.` | Hoss Route | Pick |
 | D5 | `You can pick.` | Hoss Route | Pick |
@@ -336,32 +336,34 @@ Follow the D2–D9 [Hoss CG plan](#hoss-threshold-planning) above. It uses ordin
 
 **Intimate route**
 
-- D2 `Throw towel over.`; message `Sal` on D3; choose Sal as the D4 maze partner, then `Continue searching.`.
+- Visit `Pool.` on D2 and choose `Throw towel over.` Message `Sal` on D3. Pick Sal as your D4 maze partner, then choose `Continue searching.`
 - D5 `Yes` → `Swim to Sal.` → `The day we first met.` → `No`, dinner `Sal`, movie `Action`.
-- D6 companion `Sal`, then `Wait.` → either `Video games?` or `Talk?` → `No.`. Pick one activity.
-- D7 `Stay.` → `Sal.`; D9 Uno `...Skip.`, comfort `Approach.`, night `...want to talk more?`. The approach is accepted as a hug. D11 A/B includes the brief admission of liking someone; on D19 Dave automatically accepts Sal's invitation to date.
-- On D16, choose `Remain still.` or `Hug.` for the interaction you want to see; neither changes this plan's D19 relationship outcome.
+- Pass Sal’s Vault check on the morning of D6, then choose `Sal` followed by `Wait.` Pick either `Video games?` or `Talk?` for the activity and follow up with `No.`
+- On D7 choose `Stay.` → `Sal.` On D9 play `...Skip.` in Uno, pick `Approach.` for a hug that Sal accepts and choose `...want to talk more?` that night. On Path A or B, Sal admits he likes someone on D11 and Dave automatically accepts his invitation to go out on D19.
+- If the D16 menu appears, choose `Remain still.` or `Hug.` for the interaction you’d like to see. Neither changes this plan’s D19 outcome.
 
-**Keep the D19 relationship menu:** Follow the intimate route, changing only D5 `Action` to `Comedy` and D9 night to `...want to cuddle?`. D19 offers `Romantic` / `Platonic`, for romance or a platonic relationship.
+**Keep the D19 relationship menu:** Follow the intimate route, but swap `Action` for `Comedy` on D5 and pick `...want to cuddle?` on the night of D9. On D19 you can choose `Romantic` to start dating or `Platonic` to keep things platonic.
 
-**Reserved route:** Follow the intimate route, changing only the D5 movie to `Horror`, D7 family topic to `Dean.`, D9 comfort to `Talk.`, and D9 night to `...want to cuddle?`. D9 morning remains reserved and the Abi discussion is shorter. If you replay with `Approach.` instead, the hug is rejected. D11 omits the brief admission of liking someone; D19 still offers the relationship menu. Change only this plan's D9 night to `...want to talk more?` to see the D11 admission while retaining the D19 menu.
+**Reserved route:** Follow the intimate route, but watch `Horror` on D5 and choose `Dean.` for the D7 family topic. On D9 pick `Talk.` for comfort and `...want to cuddle?` at night. Sal holds back in the morning, and the conversation about Abi is shorter. With `Talk.` on D9, either night choice leaves the decision up to you on D19. Pick `...want to talk more?` instead of `...want to cuddle?` if you want to hear Sal admit he likes someone on D11.
+
+If you follow this route but choose `Approach.` instead of `Talk.`, Sal turns down the hug and skips that admission on D11. You can still get the D19 menu by choosing `...want to talk more?` that night. Choosing `...want to cuddle?` instead puts you on the friendship branch automatically on D19.
 
 
-**Automatic platonic outcome:** Starting from the reserved plan, change only the D3 message to Hoss and D9 Uno to `...Reverse.`. Keep the other choices. D19 has no relationship menu and automatically retains close friendship.
+**Automatic platonic outcome:** Follow the reserved plan, but message Hoss on D3 and choose `...Reverse.` in Uno on D9. Dave and Sal stay close friends without a menu on D19.
 
 ::: {.affection-point-table .affection-sal-table .table-responsive .table-scroll-large}
 
 | Day | Choice/story event | Prerequisites | Use |
 |---|---|---|---|
 | D1 | Enter `Sal` as the cup name | Exact capitalization after trimming spaces | Egg |
-| D2 | `Throw towel over.` | — | Pick |
+| D2 | `Throw towel over.` | Visit `Pool.` | Pick |
 | D3 | `Sal` | D3 message recipient | Pick |
 | D4 | `Continue searching.` | Sal Route | Pick |
-| D5 | `Yes` | Sal Route | Pick |
+| D5 | `Yes` | When Sal invites you to swim on his Route | Pick |
 | D5 | `Swim to Sal.` | Sal Route | Pick |
 | D5 | `The day we first met.` | Sal Route | Pick |
-| D5 | `No` | Sal Route | Pick |
-| D5 | Dinner together after choosing `Sal` | Sal Route | Auto |
+| D5 | `No` | When asked if you like the rain on Sal’s Route | Pick |
+| D5 | Sit next to `Sal` at dinner | Available on Sal’s and Orlando’s Routes. Only Sal’s Route raises his affection here | Pick |
 | D5 | `Comedy` | mutually exclusive D5 movie choice | Pick |
 | D5 | `Action` | mutually exclusive D5 movie choice | Pick |
 | D6 | `Sal` | Sal or Orlando Route | Pick |
@@ -373,7 +375,7 @@ Follow the D2–D9 [Hoss CG plan](#hoss-threshold-planning) above. It uses ordin
 | D7 | `Stay.` → `Sal.` | mutually exclusive D7 family-subject choice | Pick |
 | D7 | `Stay.` → `Orlando.` | mutually exclusive D7 family-subject choice | Pick |
 | D9 | `...Skip.` | Roswell Route, Orlando Route, or Sal Route; D9 Uno final-card menu | Pick |
-| D9 | `Approach.` | Sal Route; the intimate route or relationship-menu plan above; D9 Sal comfort menu | Pick |
+| D9 | `Approach.` | Always available when comforting Sal on his Route. He accepts the hug on the intimate and relationship-menu plans but refuses it on the reserved plan | Pick |
 | D9 | `Talk.` | Sal Route; D9 Sal comfort menu | Pick |
 | D9 | `...want to cuddle?` | Sal Route; D9 night Sal menu | Pick |
 | D9 | `...want to talk more?` | Sal Route; D9 night Sal menu | Pick |
@@ -386,19 +388,19 @@ Follow the D2–D9 [Hoss CG plan](#hoss-threshold-planning) above. It uses ordin
 
 ### Replaying relationship variations {#path-c-resets-sals-value}
 
-Use an earlier save on the relevant character route and follow the plans above to replay Sal's intimacy and D19 outcomes. See the [lettered Path guide](../guide/path-system.md) for Path requirements.
+To see another scene with Sal or change the D19 outcome, load a save on his Route from before the first choice you need to change. See the [lettered Path guide](../guide/path-system.md) for Path requirements.
 
 ### The D16 `Remain still.` interaction {#d16-remain-still.-awards-no-points}
 
 When D16 on the Sal Route offers `Remain still.` / `Hug.`, the game displays no numerical point-gain prompt.
 
-- `Remain still.`: wait for Sal to approach and hug Dave, then lift him, with playful dialogue.
-- `Hug.`: Dave initiates; Sal hugs back and pats his head, emphasizing mutual understanding and comfort.
+- `Remain still.` lets Sal come closer and hug Dave. He lifts Dave off the ground and the two joke about it.
+- `Hug.` has Dave reach out first. Sal hugs him back and pats his head in a quiet moment of understanding.
 
 ::: {.callout-warning}
 ## Do not use this D16 menu to repair a relationship plan
 
-`Remain still.` does not advance the relationship further. Arrange the D19 outcome around D9; within the plans above, either D16 option can be used to replay the interaction.
+`Remain still.` won’t advance the relationship. To change the outcome on D19, revisit your choices around D9 and choose whichever D16 interaction you’d like to see.
 :::
 
 ## Related guides

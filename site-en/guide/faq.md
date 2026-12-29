@@ -8,41 +8,41 @@ toc: true
 
 ### Are character Routes and lettered Paths the same thing?
 
-No. The D4 partner choice sets the character Route, while later choices, password checks, and survival outcomes determine the lettered Path. The two systems continue alongside each other.
+Your D4 partner sets your Route, but even with the same partner you can reach different Paths depending on later choices, password checks and who survives.
 
 See [Route and Path Overview](route-overview.md) and [Lettered Path System](path-system.md).
 
 ### How do I reach Path P?
 
-Complete Path A after all twelve medals have been recorded. Medal progress carries across saves and playthroughs, but the final check runs only after the Path A ending.
+Finish Path A with all twelve medals recorded. You can collect them across different saves and playthroughs, but the game checks your collection only after the Path A ending.
 
-If you finished Path A too early, collect the missing medals and complete it again. See [Twelve-Medal Collection Guide](../collectibles/medals.md).
+If you’ve already seen that ending, collect the missing medals and finish Path A again. See [Twelve-Medal Collection Guide](../collectibles/medals.md).
 
 ### Why does my save display a different Path from the choice I made?
 
-The save slot shows the Path confirmed by the story when that save was created. Some choices do not update the display until their outcome is revealed later.
+When a choice settles an outcome before Dave finds out, the Path shown on new saves only changes once he learns what happened.
 
-The Sal Route can also display `Path C` briefly after a failed D10 check even though its Route-specific exception keeps the story on the shared Path A/B side. See [Lettered Path System](path-system.md).
+If you give up on the D10 password on Sal’s Route, new saves may show `Path C` even though the story continues on A/B. On Path B, new saves show B once the evening events on D11 are over. On Path A, new saves won’t show A until the D15 meeting. See [Lettered Path System](path-system.md).
 
 ### Why can the save-slot survival icons disagree with the story?
 
-A save slot keeps the survival icons from the moment it is created or overwritten, so older slots do not update as the player continues elsewhere. Only Dean, Tyson, Orlando, Sal, Roswell, and Hoss are shown on D1–D6; Benson appears on D7–D9, and Oswin appears from D10 onward.
+The icons reflect the moment you created or last overwrote the save. On D1–D6 you’ll see Dean, Tyson, Orlando, Sal, Roswell and Hoss, with Benson joining them on D7–D9 and Oswin appearing from D10 onward.
 
-Most main-story deaths update the icons after Dave confirms what happened, so Oswin temporarily appearing alive on D10 can be a normal narrative delay. A few endings in b0.85 also fail to update the icons correctly: saves made during the character-specific Bad Endings, late Path F, or one Path E ending may still show dead characters as alive.
+Most deaths in the main story only affect the icons once Dave knows about them, so Oswin can still appear alive on D10. In b0.85 a display error can also make dead characters appear alive during character-specific Bad Endings, late on Path F and in one Path E ending.
 
-This affects the save display only, not the story, lettered Path, or ending.
+An incorrect icon has no effect on the story, Path or ending.
 
 ## Passwords
 
 ### What format do Vault passwords use?
 
-Vault input is not case-sensitive, and leading or trailing spaces are removed. Spelling, punctuation, internal spaces, and the correct day still matter.
+The Vault ignores capitalization and trims spaces at either end. If a word fails, double-check the day, spelling, punctuation and any spaces inside it.
 
 The first password group also depends on the current character Route. For progressive clues, see [Tiered Password Hints](password-hints.md).
 
 ### Why can the Sal D10 or Tyson D17 check fail without ending the run?
 
-Both Routes have later story events that prevent the usual disaster, but the failed check is not treated as a success and its successful warning content is still missed.
+On Sal’s Route you can give up on D10, avoid the D11 disaster and still reach A/B, but you need to pass the D17 check to stay there. On Tyson’s Route you need to pass on D10 to reach A/B, but you can give up on D17 and still avoid the D19 disaster. In either case you miss the warning for the password you skipped. Giving up on D10 on Sal’s Route also costs you his Vault CG.
 
 See [Lettered Path System](path-system.md) for the full consequences.
 
@@ -50,29 +50,29 @@ See [Lettered Path System](path-system.md) for the full consequences.
 
 ### Do I need to collect all twelve medals in one playthrough?
 
-No. Medals accumulate across saves and playthroughs. Multiple character Routes are required because four medals are Route-exclusive.
+Medals carry over between saves and playthroughs. In fact, you’ll need to play more than one Route because four medals are specific to individual Routes.
 
 See [Twelve-Medal Collection Guide](../collectibles/medals.md).
 
 ### Why did I find a medal in the story, but it still appears missing?
 
-Some medals appear before the game records them. Aquarius and Taurus, for example, are not added to the collection until the D16 inventory scene.
+Finding a medal doesn’t always add it to your collection right away. Aquarius and Taurus only count once you reach the D16 inventory scene on Path A or B.
 
 If a Lore entry is still locked, try restarting the game first so the Compendium can refresh. See [Medal Persistence and Final Check](../mechanics/medal-persistence.md).
 
 ### Will deleting normal save slots remove my medals?
 
-No. Medal progress is stored separately from ordinary save slots. Loading or deleting a normal story save does not undo medals that have already been recorded.
+The game stores medal progress separately, so loading or deleting a regular save won’t affect any medals you’ve already earned.
 
-Deleting all game data or moving to another device may still remove them. See [Medal Persistence and Final Check](../mechanics/medal-persistence.md).
+You can still lose medals if you clear all game data or transfer only your regular saves to another device. See [Medal Persistence and Final Check](../mechanics/medal-persistence.md).
 
 ## Gallery, Affection, and Compendium
 
 ### How do I locate a missing Gallery CG?
 
-Use the [CG Gallery Completion Index](../collectibles/gallery.md) to search the 72 Memories and 28 Trauma entries by Memories/Trauma tab, row and column, scene label, date/Path, story clue, or character category.
+Open the [CG Gallery Completion Index](../collectibles/gallery.md) and look up the gap by tab, row and column. You can also search the 72 Memories and 28 Trauma entries by scene name, day, Path, story clue or character.
 
-Not every story image appears in the Gallery, and the displayed completion number may require a restart to refresh.
+Some story images have no Gallery entry. If the total hasn’t updated, restart the game. If you’ve seen the image in Trauma row 7, column 4 but the slot is still locked, check that you’ve also seen the first 47 images in Memories, through row 12, column 3.
 
 ### Does affection determine whether I can complete the game?
 
@@ -84,19 +84,19 @@ It changes dialogue, intimate options, some CGs, and the D19 relationship outcom
 
 Try restarting the game first so the Compendium can display any entries you just unlocked.
 
-If it remains locked, check the entry's requirement in [Compendium Unlock Index](../collectibles/compendium.md). For an Epilogue, make sure the previous Replay reached its ending instead of using **End Replay** early.
+If it’s still locked, check the [Compendium Unlock Index](../collectibles/compendium.md). Each of the first five Epilogues requires the matching Cast File. To unlock the first one, you’ll need Tyson’s Cast File and the Path P ending. From the second Epilogue onward, you also need to finish the previous one, so choosing **End Replay** too early can leave the next one locked.
 
 ## Interface and Version
 
 ### Why does the character on the main menu change or disappear?
 
-The main menu reflects the character Route and Path in the newest save. If that save was made before a character Route was confirmed, the menu shows Dave; Path E uses an empty background.
+The main menu uses your newest save. It shows Dave before you pick a partner and an empty background if the save is marked Path E. In one branch of Path D the ending is E but the save still says D, so your partner stays on the menu.
 
-Some late Path A scenes can also change the menu character temporarily. Continue the story and make a new save to restore the appropriate display.
+If a late Path A scene temporarily changes the menu character, continue the story and make a new save to restore the usual display.
 
 ### Why does my game not match this guide?
 
-The main guide covers Password b0.85, with separate archives for b0.7 and the differences between the two builds. If Routes, password scenes, or CG locations differ substantially, check your game version and download source.
+Check your game version and download source first. The main guide covers Password b0.85, so older instructions for b0.7 may point to different Routes, password scenes or CG locations.
 
 For older material, see:
 
@@ -107,11 +107,11 @@ For older material, see:
 
 ## Still Stuck?
 
-You’re welcome to get in touch if you’re stuck. To help me understand what happened, include:
+If you ask in the comments or contact me directly, please include the following details.
 
 1. the game version and current day;
 2. the character Route and Path shown in the relevant save;
 3. whether the relevant D10 or D17 check succeeded;
-4. the exact medal, Cast File, Lore entry, or Additional Scene that is missing; for a Gallery CG, include its Memories/Trauma tab, row and column, and scene label if known.
+4. the exact name of the missing medal, Cast File, Lore entry or Additional Scene. For a Gallery CG, give the Memories/Trauma tab, row and column, plus the scene name if you know it.
 
-Restart once before reporting a Gallery or Compendium display problem. For an Additional Scene, also confirm that the preceding Replay reached its ending.
+Restart the game before reporting a Gallery or Compendium display problem. If a later Epilogue is still locked, also check that you watched the previous one to the end.

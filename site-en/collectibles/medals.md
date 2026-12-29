@@ -4,9 +4,9 @@ description: "How to collect all twelve zodiac medals and unlock the Path P sequ
 toc: true
 ---
 
-The twelve zodiac medals are persistent collectibles that carry across saves and playthroughs. A complete set is checked immediately after `PATH A: END`; if all twelve have been recorded, the story continues into the Path P sequence.
+The twelve zodiac medals carry over between saves and playthroughs. Keep reading after `PATH A: END` appears. The game checks each medal during the conversation that follows and continues into Path P if you have all twelve.
 
-Compendium dates are useful hints, but they do not follow one consistent rule. Depending on the medal, a date may refer to when the object first appears, when its identity is confirmed, or when the game formally records it.
+A Compendium date can mark the day someone found the medal, the day someone identified its sign, or the day the game recorded it.
 
 ::: {.callout-warning}
 ## Spoilers
@@ -17,29 +17,27 @@ This page reveals medal locations, several character-route scenes, and parts of 
 ## Key rules
 
 - All twelve zodiac medals are required for the Path P sequence.
-- Medal progress is stored in persistent data and is not rolled back when you load an older save.
+- Loading an earlier save keeps every medal the game has already recorded.
 - Four character routes have exclusive medals:
   - Dean Route: Pisces
   - Roswell Route: Cancer
   - Sal Route: Capricorn
   - Hoss Route: Libra
-- Orlando Route and Tyson Route have no exclusive collectible medal.
+- Orlando and Tyson have no exclusive medals.
 - Path A provides Aries, Scorpio, and Virgo, while Path B provides Gemini and Sagittarius.
-- Aquarius, Taurus, and Leo can be unlocked on either the Path A or Path B side.
+- You can get Aquarius, Taurus, and Leo on either Path A or Path B.
 - You can collect all twelve medals without entering Path C–G.
 
 ::: {.callout-important}
 ## Found, identified, and unlocked are not always the same
 
-A medal can appear in the story before the game records it as a persistent collectible.
-
-For example:
+Before you reload to switch routes, check when the game records the medal. The characters may find it earlier or identify its sign later.
 
 - Aquarius is found on D4, but it is not formally recorded until the D16 A/B inventory scene.
 - Taurus is found on D7 and likewise is not formally recorded until D16.
-- Pisces, Cancer, and Capricorn are recorded on D9, even when their exact zodiac identities are confirmed later.
+- On D9, Dean’s route gives you Pisces, Roswell’s gives you Cancer and Sal’s gives you Capricorn. The medals count even if the characters identify the signs later.
 
-When story discovery and permanent unlock occur at different times, both are listed separately.
+The table below lists the discovery and unlock dates separately.
 :::
 
 ## Collection requirements at a glance
@@ -53,17 +51,17 @@ When story discovery and permanent unlock occur at different times, both are lis
 
 ## Recommended four-route plan
 
-The four character-route medals belong to four mutually exclusive routes, so each one must be played from the D4 partner choice. Only two of those runs need to continue through a major ending.
+Dean, Roswell, Sal, and Hoss each have an exclusive medal. Since you can only pick one partner on D4, you’ll need all four routes. Finish Path B with one partner and Path A with another. On the other two routes, you can switch as soon as you get the exclusive medal.
 
 ### Step 1: Save before the D4 route choice
 
 Create a save before choosing a partner for the medal-search competition.
 
-Loading this save later does not undo medals the game has already recorded. For safety, let each medal scene finish and make a normal save before returning to the D4 branch.
+Loading this save keeps any medals the game has already recorded. To be safe, let each medal scene finish and save in a separate slot before returning to D4.
 
 ### Step 2: Complete Path B on one collectible route
 
-Choose Dean, Roswell, Sal, or Hoss and complete Path B.
+Pick Dean, Roswell, Sal, or Hoss. Choose **Reveal Oz** on D8 and pass the D10 Vault check to enter Path B. On Sal’s route alone, giving up on D10 also leads to Path B after that D8 choice.
 
 That run provides six medals:
 
@@ -74,7 +72,7 @@ That run provides six medals:
 - Sagittarius
 - the exclusive medal for the selected character route
 
-Because these are non-Tyson routes, the D17 password must be handled correctly to avoid being diverted into Path F/G.
+Whichever of the four partners you chose, you need to pass the D17 password check to stay on Path B. You can retry a wrong answer, but giving up puts you on Path G on D20.
 
 ### Step 3: Collect two more route medals
 
@@ -83,13 +81,13 @@ Return to the D4 save and collect two of the three remaining character-route med
 - Dean Route: Pisces is recorded on D9.
 - Roswell Route: Cancer is recorded on D9.
 - Sal Route: Capricorn is recorded on D9.
-- Hoss Route: Libra is recorded on D16 and requires the Path A or Path B side.
+- Hoss Route: The game records Libra on D16 of either Path A or Path B.
 
-The Dean, Roswell, and Sal runs can end after the medal is recorded on D9. Hoss must be continued to D16.
+If you chose Dean, Roswell, or Sal, you can reload once the game records the medal on D9. With Hoss, keep going until D16.
 
 ### Step 4: Finish Path A on the final collectible route
 
-Use the one collectible route not yet completed and finish Path A.
+Reload your D4 save and pick the partner whose medal you’re still missing. Choose **Support Benson** on D8 and pass the D10 Vault check to enter Path A. You can still give up on D10 if you picked Sal, but giving up on D17 sends all four routes to Path F on D20.
 
 This final run provides:
 
@@ -98,7 +96,7 @@ This final run provides:
 - Scorpio;
 - Virgo.
 
-The successful twelve-medal check occurs only after the Path A ending, so placing Path A last avoids having to complete it a second time.
+Save Path A for last so you only have to play through its ending once. That’s the only time the game checks for all twelve medals.
 
 ### Two efficient patterns
 
@@ -106,12 +104,12 @@ The successful twelve-medal check occurs only after the Path A ending, so placin
 
 | Pattern | Path B run | Short collection runs | Final Path A run |
 |---|---|---|---|
-| A | Hoss Route | Two of Dean, Roswell, and Sal to D9 | The remaining D9 route |
-| B | Dean, Roswell, or Sal Route | The other two D9 routes | Hoss Route to D16 and then Path A |
+| A | Hoss Route | Pick two of Dean, Roswell, and Sal. Get each partner’s medal on D9 before switching. | Finish Path A with the remaining partner |
+| B | Dean, Roswell, or Sal Route | Get the D9 medal with each of the other two partners from that list. | Get Libra on D16 with Hoss and continue to the end of Path A |
 
 :::
 
-Either pattern branches into four runs from the D4 character-route choice: one full Path B run, one full Path A run, and two short runs that reach the D9 route medals.
+Both plans put Hoss on a full run of Path B or Path A, leaving two shorter runs from the D4 save that can end as soon as you get the medal on D9.
 
 ## Twelve-medal quick reference
 
@@ -119,17 +117,17 @@ Either pattern branches into four runs from the D4 character-route choice: one f
 
 | Medal | Requirement | Story location | Persistent unlock |
 |---|---|---|---|
-| **Aquarius** | Path A or B side | Orlando finds it in the D4 hedge maze | D16 A/B inventory scene |
-| **Taurus** | Path A or B side | Found under the giant pumpkin on D7 | D16 A/B inventory scene |
+| **Aquarius** | Path A or B | Orlando finds it in the D4 hedge maze | D16 A/B inventory scene |
+| **Taurus** | Path A or B | Found under the giant pumpkin on D7 | D16 A/B inventory scene |
 | **Gemini** | Path B | The two halves are reunited on D25 B | D25 B |
 | **Cancer** | Roswell Route | Museum book scene on D9 | D9 |
 | **Leo** | Path A or B | Hidden inside a hollowed-out children's book on D22 | D22 |
 | **Virgo** | Complete Path A | Florencia gives it to Dave during the Path A ending | Path A ending |
-| **Libra** | Hoss Route + Path A or B | Hidden library on D16 | D16 |
+| **Libra** | On Hoss’s route, take either Path A or Path B | Hidden library on D16 | D16 |
 | **Scorpio** | Path A | Found inside Roswell's letter on D24 A | D24 A |
 | **Sagittarius** | Complete Path B | Florencia gives it to Dave during the Path B ending | Path B ending |
 | **Capricorn** | Sal Route | Pool locker scene on D9 | D9 |
-| **Aries** | Path A | Roswell's bedside table on D23 | D23 |
+| **Aries** | First pass through Path A or the Dave's Demise replay | Roswell's bedside table on D23 | D23 |
 | **Pisces** | Dean Route | River fishing scene on D9 | D9 |
 
 :::
@@ -141,26 +139,22 @@ The entries below follow the traditional zodiac order.
 <details id="medal-aries">
 <summary><strong>Aries — Path A</strong></summary>
 
-On D23, Dave finds the medal on the bedside table in Roswell's room. The game records Aries immediately, and Oswin identifies it moments later.
-
-The scene is automatic once reached.
+The first time you reach D23 on Path A, Dave finds the medal on Roswell’s bedside table. The game records Aries just before Oswin identifies it. Once you’ve played through both Dave’s and Roswell’s sequences, later runs skip this scene. If you’re still missing Aries, replay `Dave's Demise` in the Compendium, then quit and restart the game to check again.
 </details>
 
 <details id="medal-taurus">
 <summary><strong>Taurus — Path A or B</strong></summary>
 
-The medal is first found on D7 after the giant pumpkin is removed from the greenhouse. Its identity is discussed at the time, but it is not formally recorded until the D16 A/B inventory scene.
+Moving the giant pumpkin in the greenhouse on D7 reveals the medal. The characters discuss its sign then, but the game waits until the D16 A/B inventory scene to record it.
 
 </details>
 
 <details id="medal-gemini">
 <summary><strong>Gemini — Path B</strong></summary>
 
-Gemini consists of two halves.
+Gemini comes in two halves, but you’ll only see Tyson take out the first half in the hedge maze on D4 if he’s your partner.
 
-On the Tyson Route, Dave sees Tyson reveal the first half during the D4 hedge-maze sequence. On other routes, that scene is not shown. The complete medal is assembled automatically on D25 B and recorded regardless of the selected character route.
-
-Tyson Route is useful for seeing the full discovery context, but it is not required for collection.
+On D25 B the two halves come together automatically, and the game records Gemini regardless of your partner.
 </details>
 
 <details id="medal-cancer">
@@ -173,90 +167,80 @@ On D9, a medal falls from a museum bookshelf while Dave and Roswell are examinin
 <details id="medal-leo">
 <summary><strong>Leo — Path A or B</strong></summary>
 
-On D22, Thanatos directs Dave to a hollowed-out copy of a children's story. Leo is hidden inside with a Hammond family photograph.
-
-The medal is identified and recorded immediately.
+On D22, Thanatos leads Dave to a hollowed-out children’s book containing Leo and a Hammond family photograph. The characters identify the medal and the game records it on the spot.
 </details>
 
 <details id="medal-virgo">
 <summary><strong>Virgo — complete Path A</strong></summary>
 
-Florencia gives Virgo to Dave during every Path A relationship-ending branch. No particular boyfriend or character route is required.
-
-All six relationship endings unlock the same Virgo medal, so any one of them is enough.
+Florencia gives Dave Virgo in all six relationship endings on Path A, regardless of your boyfriend or character route.
 </details>
 
 <details id="medal-libra">
 <summary><strong>Libra — Hoss Route, D16 A/B</strong></summary>
 
-Hoss finds Libra in the hidden library on D16.
-
-Unlike the route medals for Dean, Roswell, and Sal, Libra is not available on D9. A Hoss run must reach D16 on Path A or B.
+Hoss finds Libra in the hidden library on D16. Unlike Dean, Roswell, and Sal, whose medals you can collect on D9, Hoss needs to reach D16 on Path A or B.
 </details>
 
 <details id="medal-scorpio">
 <summary><strong>Scorpio — Path A</strong></summary>
 
-On D24 A, Dave finds the medal inside Roswell's letter after reading it. The game records it at once, although the scene itself does not immediately name the zodiac sign.
+Near the end of Path A on D24, Dave finds the medal after reading Roswell’s letter. The game records Scorpio immediately, even though nobody names the sign in that scene.
 
-Its identity is confirmed later by the complete-set sequence or the Compendium.
+You can confirm the sign in the Compendium or in the scene that plays when you have the full set.
 </details>
 
 <details id="medal-sagittarius">
 <summary><strong>Sagittarius — complete Path B</strong></summary>
 
-Florencia gives Sagittarius to Dave during every Path B relationship-ending branch.
+Florencia gives Dave Sagittarius at the end of Path B.
 
-Some branches name it directly and others describe the arrow-shaped symbol, but all six Path B ending branches record Sagittarius.
+Some endings name the sign while others only describe the arrow, but all six Path B endings count.
 </details>
 
 <details id="medal-capricorn">
 <summary><strong>Capricorn — Sal Route</strong></summary>
 
-On D9, Dave and Sal find the medal inside an unusually secured pool locker. They cannot identify the symbol at the time, but the game records the medal immediately.
-
-The zodiac name is confirmed during the D16 A/B inventory scene.
+Dave and Sal find the medal in a tightly locked pool locker on D9. The game records it immediately, even though they can’t identify the sign until the D16 A/B inventory scene.
 </details>
 
 <details id="medal-aquarius">
 <summary><strong>Aquarius — Path A or B</strong></summary>
 
-Orlando finds Aquarius at the center of the hedge maze on D4. On the Orlando Route, its identity is also stated during that scene.
+Orlando finds Aquarius at the center of the hedge maze on D4, and you’ll hear the sign named then if you’re on his Route.
 
-The medal is not formally recorded until the D16 A/B inventory scene, so the D4 discovery alone does not complete the unlock.
+Even if you’ve seen the discovery on D4, you still need to reach the D16 A/B inventory scene for the medal to count.
 </details>
 
 <details id="medal-pisces">
 <summary><strong>Pisces — Dean Route</strong></summary>
 
-On D9, Dean retrieves the medal from the river while fishing with Dave. They do not correctly identify it at the time, but the game records the medal immediately.
-
-Its identity is confirmed during the D16 inventory scene.
+Dean fishes the medal out of the river with Dave on D9. The game records Pisces immediately, so you can switch routes here if this is the only medal you need. If Oswin is still alive on D16, he names the sign during the inventory scene.
 </details>
 
 ## Why twelve medals may not trigger Path P
 
 Check the following:
 
-1. Did you complete Path A after all twelve medals had been formally recorded?
-2. Did you reach D16 A/B for Aquarius and Taurus rather than stopping after their earlier discovery scenes?
-3. If collecting Libra, did the Hoss Route reach D16 on the Path A or B?
-4. Did the Path B run reach D25, where Gemini is awarded?
-5. Did that run continue through the Path B ending, where Sagittarius is awarded?
+1. If you had to go back for missing medals, did you finish Path A again once you had all twelve?
+2. After finding Aquarius and Taurus, did you continue to the D16 A/B inventory scene?
+3. For Libra, did you reach D16 on Path A or B with Hoss?
+4. On Path B, did you reach D25 and see the two halves of Gemini come together?
+5. Did you keep going to the end of Path B to get Sagittarius?
 6. Does the Compendium still show an unidentified medal entry after restarting the game?
 7. Was persistent data cleared, replaced, or incompletely transferred between devices?
 
-The twelve-medal check is not continuously active. If Path A was completed before the collection was complete, obtaining the remaining medals later does not automatically reopen the final sequence; Path A must be completed again.
+The game checks for all twelve medals only at the end of Path A. If you picked up the last few medals afterward, you’ll need to play through the Path A ending again to enter Path P.
 
 For how the game stores these medals and runs the final check, see [Medal Persistence and Final Check](../mechanics/medal-persistence.md).
 
 ## Why can the Compendium date differ from the discovery date?
 
-Compendium medal dates are clues; they do not consistently mark first discovery, name confirmation, or permanent unlock.
+A Compendium date may refer to the discovery, the identification of the sign, or the day the game recorded the medal.
 
 - Aquarius uses the D4 story-discovery date even though the game records it on D16.
 - Taurus uses D16 even though the medal first appears on D7.
-- Pisces and Capricorn use D9 even though their identities are confirmed on D16.
+- Pisces and Capricorn both show D9, even though the characters may only identify the signs later.
 
 ## Related guides
 

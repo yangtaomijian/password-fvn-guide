@@ -4,16 +4,16 @@ description: "How character routes and lettered Paths work together in Password 
 toc: true
 ---
 
-The story structure in *Password* combines two parallel systems:
+In *Password*, your Route tells you whose story you’re following, while your Path tracks the main story’s branches.
 
-- a **character Route**, chosen on D4;
-- a **lettered Path**, shaped by later choices, password checks, and survival outcomes.
+- Your **character Route** follows the partner you confirm on D4.
+- Your **lettered Path** depends on later choices, password checks and who survives.
 
-Your character Route determines whose story and relationship you follow. The lettered Path determines how the main story develops, who survives, and which ending you reach.
+Look up your Route for a particular character’s scenes or romance, or check your Path to see which endings you can reach.
 
 ## b0.85 route map
 
-The diagram below combines the main timeline, character-route selection, key password checks, bad-ending branches, and the lettered Path structure.
+Follow the timeline from the partner choice through the password checks to see where the story branches into Paths A–G, Path P and the main Bad Endings. The map also marks exceptions for particular Routes.
 
 [![Password b0.85 route and Path map](../assets/route-map-b085-en.webp){width=100% fig-alt="Password b0.85 timeline showing character routes, password checks, lettered Paths, route exceptions, and major bad-ending branches"}](../assets/route-map-b085-en.webp){target="_blank" rel="noopener noreferrer" tabindex="0"}
 
@@ -23,11 +23,11 @@ For the exact requirements of each lettered Path, see [Lettered Path System](pat
 
 ## Character routes
 
-On D4, Dave chooses a partner for the medal-search competition. The player first selects a character name, then confirms the choice with **Yes.**
+Before the D4 medal hunt, select a partner for Dave and confirm with **Yes.**
 
-Once confirmed, the selected character route remains fixed for the normal playthrough. Later **Resonate?** jumps can return the player to an earlier password check or failure scene, but they do not reopen the D4 partner selection or change the route.
+To switch partners, load a save from before the D4 choice. **Resonate?** can take you back to an earlier password check or failure scene without reopening the partner menu or changing your Route.
 
-Character routes continue to affect:
+Your choice of partner affects all of the following.
 
 - character-specific dialogue;
 - private and intimate scenes;
@@ -35,11 +35,11 @@ Character routes continue to affect:
 - dating and boyfriend branches;
 - route-specific variations within later Path scenes.
 
-They remain relevant throughout the game, even after the lettered Paths begin to organize the larger story structure.
+Even late in the story, two players on the same Path can see different scenes depending on their partner.
 
 ## Save-slot route indicators
 
-Each save slot uses the selected character Route’s color and displays that character’s portrait in the upper-right corner.
+You can identify the Route on the Save and Load screens by the slot’s background color and the portrait in its upper-right corner.
 
 | Character route | Approximate save-slot tint |
 |---|---|
@@ -50,41 +50,41 @@ Each save slot uses the selected character Route’s color and displays that cha
 | Hoss Route | purple |
 | Sal Route | bright green |
 
-The portrait and color correspond to the character you chose on D4.
+The portrait and color identify your D4 partner, not your Path. A late Path A sequence temporarily replaces your partner’s portrait with Dave’s. Save again after that sequence to see your partner’s portrait return. There’s no need to replay D4.
 
 ## Lettered Paths
 
-The lettered system consists of Path A–G and Path P.
+The eight lettered Paths are A through G and P.
 
-The first major split occurs on D8, when the player chooses **Support Benson** or **Reveal Oz**. Password checks and later survival outcomes continue to shape the story on D10, D17, and subsequent days.
+After you pass the D7 password check, the choice between **Support Benson** and **Reveal Oz** on D8 affects which Path you take. The D10 check and who survives also matter. Only Paths A and B have a further check on D17.
 
-Unlike the character route, the current Path can change during the same playthrough. For example, a run can begin on the Path A side and later continue into Path P after the final medal check.
+Your Path can change while your partner stays the same. For instance, Path A leads to Path P if you have all twelve medals at the final check.
 
-Path changes are not limited to the final Path P transition. A run that begins on the Path C side can also end up on Path D after the D14 survival outcomes.
+You can also start on Path C and switch to Path D depending on who survives D14.
 
-For the full Path requirements and route-specific exceptions, see [Lettered Path System](path-system.md).
+See [Lettered Path System](path-system.md) for the full requirements, the different ways to reach Path E and the Sal and Tyson exceptions.
 
 ## Why the save-slot Path can update late
 
-Save slots do not reveal an outcome before Dave learns what happened, so the displayed Path may temporarily lag behind the story's actual direction.
+When a choice settles an outcome before Dave learns about it, new saves may still show the earlier Path until he finds out.
 
-For example:
+Here’s when the label changes from Path A to Path B.
 
 1. Choosing **Reveal Oz** on D8 already locks in Oswin's early death.
-2. Passing the D10 password check still sets the current Path to A at that point.
+2. If you pass the D10 password check, the game initially sets your Path to A.
 3. During D11, saves made before Dave discovers Oswin's body can still display `Path A`.
-4. When the body is discovered on D11 night, the game changes the current Path to B immediately.
-5. Saves made after that scene already display `Path B`; the D12 day-transition screen is simply the next new-day display to show B.
+4. The moment Dave finds the body on the night of D11, the Path changes to B.
+5. New saves show `Path B` right away, even before the D12 day transition.
 
 ::: {.callout-note}
 ## Sal Route display quirk
 
-After giving up on the D10 password during the Sal Route, the save slot may temporarily display `Path C`. This is a display quirk in b0.85 and earlier versions; the story still follows the shared Path A/B sequence. For the exact mechanics, see [Lettered Path System](path-system.md).
+If you give up on the D10 password on Sal’s Route, new saves may show `Path C` even though the story continues on Path A/B. In b0.85, if Oswin is dead, new saves show B once Dave finds the body on the night of D11. If Oswin is alive, they won’t show A again until Dave meets him on D15. The display error also affects earlier versions. See [Lettered Path System](path-system.md) for the Route requirements.
 :::
 
 ## How the two systems divide the story
 
-The lettered Paths increasingly organize the major survival and timeline outcomes, while the selected character route continues to shape dialogue, intimate scenes, and relationship outcomes within those Path branches.
+Use your Route to check which relationship scenes you can see. Your Path tells you how the main story develops and who survives.
 
 ::: {.route-system-table .table-responsive}
 
@@ -95,7 +95,7 @@ The lettered Paths increasingly organize the major survival and timeline outcome
 
 :::
 
-Two players can share the same lettered Path while seeing different character-route scenes, and two runs on the same character route can still diverge into different lettered Paths.
+Different partners can give you different scenes on the same Path, while a key choice or password result can send you down another Path with the same partner.
 
 ## Related guides
 

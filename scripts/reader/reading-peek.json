@@ -4,7 +4,7 @@
       "collectibles/medals.html",
       "后记 · LORE",
       "后记里的日期怎么看？",
-      "有的日期对应首次发现，有的对应游戏正式记录奖牌的时间。先查这枚奖牌的记录条件，再决定从哪一天读档。"
+      "后记标的可能是发现奖牌、认出星座或游戏记下奖牌的日期。先查这枚奖牌的记录条件，再决定从哪一天读档。"
     ],
     "mechanics-medal-persistence": [
       "mechanics/medal-persistence.html",
@@ -58,7 +58,7 @@
       "en/collectibles/medals.html",
       "Compendium · LORE",
       "What do the dates in Lore mean?",
-      "Some dates mark when you first see a medal, others when the game records it. Check what counts for that medal before choosing a save."
+      "A date can mark when you found the medal, when someone identified its sign or when the game recorded it. Check the unlock condition before choosing a save."
     ],
     "en-mechanics-medal-persistence": [
       "en/mechanics/medal-persistence.html",

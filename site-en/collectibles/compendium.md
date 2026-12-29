@@ -17,18 +17,18 @@ The b0.85 Compendium contains three fixed sections:
 
 :::
 
-The Compendium button appears on the **main menu** after the first ending is completed. It is not available from the normal in-game navigation menu.
+Finish Path A or reach one of the qualifying Bad Endings to unlock the Compendium on the **main menu**. The regular endings for Paths B through G don’t unlock it on their own. You won’t find the button in the in-game menu.
 
-Locked entries remain in their original positions and display `?????`, so a missing item can be identified by its section and list order.
+On Path A, keep reading past `PATH A: END` until the medal count is over. If you return to the main menu too soon, the Compendium button may temporarily disappear.
+
+Locked entries stay in place and show `?????`, so you can use their section and position to identify them in the tables below.
 
 ::: {.callout-important}
 ## Unlocks are persistent, but the display can lag behind
 
-Cast Files, Additional Scenes, and Lore remain unlocked permanently, but the Compendium does not refresh every new entry while the game remains open.
+Cast Files, Additional Scenes, and Lore stay unlocked across saves. The game may already have recorded a new entry even if you still see `?????` when you reopen the Compendium.
 
-A newly earned entry may therefore remain `?????` even after it has been saved. Simply closing and reopening the Compendium is not guaranteed to refresh it.
-
-If an entry still displays `?????`, try restarting the game first, then check its unlock requirements.
+If you still see `?????`, quit and restart the game before checking the requirements.
 :::
 
 ## Cast Files
@@ -42,16 +42,16 @@ If an entry still displays `?????`, try restarting the game first, then check it
 | 1 | Dave | D14 A/B flashback about Dave's father |
 | 2 | Tyson | Tyson Route, D15 A/B |
 | 3 | Roswell | Roswell Route, D18 A/B |
-| 4 | Orlando | D15 meeting; Route requirement depends on Oswin's state |
-| 5 | Hoss | Optional D3 conversation, with an optional D8 fallback |
-| 6 | Sal | Successful D10 password scene, or Sal Route fallback on D15 |
+| 4 | Orlando | D15 meeting on Orlando’s route if Oswin is alive, or on any route if he’s dead |
+| 5 | Hoss | Message Hoss on D3 or wait for the automatic unlock in the D8 library scene |
+| 6 | Sal | On Sal’s route, pass the D10 password check. If you miss it, Sal’s file unlocks when you talk to him on D15. |
 | 7 | Dean | Dean Route, D11 A/B |
 | 8 | Benson | Late Path A sequence |
 | 9 | Thanatos | Late Path A time-loop sequence |
 | 10 | Thanatos - Part 2 | Complete the full Path P sequence |
-| 11 | Memphis | Path C meeting on D13 |
+| 11 | Memphis | At the D13 meeting on Path C, keep reading after Oswin mentions Memphis until Orlando says Memphis is his father. |
 | 12 | Dominic | Late Path A meeting |
-| 13 | Jack | Same meeting as Dominic |
+| 13 | Jack | Meet Dominic and Jack late in Path A |
 | 14 | Florencia | Path D, G, A, or B ending scene |
 | 15 | David | Same D14 A/B flashback as Dave |
 | 16 | Hoyt | Same D14 A/B flashback as Dave and David |
@@ -60,11 +60,11 @@ If an entry still displays `?????`, try restarting the game first, then check it
 
 ### Dave, David, and Hoyt
 
-All three files unlock during the same D14 A/B flashback, on any character Route and at any affection level.
+The D14 A/B flashback unlocks Hoyt’s file first, then Dave’s and David’s. Your route and affection levels don’t matter.
 
 ### Orlando
 
-Orlando's Cast File has two different D15 conditions:
+At the D15 meeting, the requirement for Orlando’s file depends on whether Oswin is alive.
 
 ::: {.oswin-state-table .table-responsive}
 
@@ -75,47 +75,45 @@ Orlando's Cast File has two different D15 conditions:
 
 :::
 
-The in-game locked hint only mentions Orlando Route progression, so it does not reveal the second method.
+The in-game hint mentions only the Orlando Route, but if Oswin is dead, you can unlock the file at the meeting on any Route.
 
 ### Hoss
 
-The earliest unlock is the optional D3 conversation `Message...? → Hoss`.
+Pick `Message...? → Hoss` on D3 to unlock Hoss’s file before you choose your partner on D4.
 
-Because the D4 partner choice has not yet occurred, this method does not require the Hoss Route.
-
-An optional D8 hidden-library discovery can also unlock the file. This method also works outside the Hoss Route.
+If you didn’t message Hoss on D3, his file unlocks automatically during the hidden library scene on D8, regardless of whom you chose as your partner.
 
 ### Sal
 
-The successful D10 password scene unlocks Sal's Cast File on any character Route.
+**Sal’s Cast File is exclusive to his Route.** Choose Sal as your partner on D4 and pass the D10 password check to unlock his file during the conversation that follows.
 
-On the Sal Route, failing that password does not permanently lose the file. A D15 Sal conversation provides another unlock opportunity.
+If you’re already on Sal’s Route and missed the D10 check, you can keep playing. Talking to Sal on D15 unlocks the same file.
 
 ### Thanatos and Thanatos - Part 2
 
-The normal Thanatos file unlocks during the late Path A time-loop sequence. An incomplete twelve-medal check provides another unlock opportunity.
+The first Thanatos file unlocks during the time loop late in Path A. You can also get it at the final check if you’re missing a medal. If `Roswell's Attempt` is already available in the Compendium, replay it and restart the game to see the file. You don’t need to leave a medal uncollected.
 
-`Thanatos - Part 2` unlocks after the full Path P sequence is completed.
+Finish Path P to unlock `Thanatos - Part 2`.
 
 ### Dominic and Jack
 
-Dominic and Jack unlock consecutively during the same late Path A meeting.
+When you meet Dominic and Jack late in Path A, both files unlock together.
 
 ### Florencia
 
-Florencia has several alternative unlock points:
+You can unlock Florencia’s file at any of these endings:
 
 - Path D ending on D14;
 - Path G ending;
 - Path A ending sequence;
 - Path B ending sequence.
 
-The earliest unlock point is the Path D ending. Path C, E, and F do not unlock the file.
+The earliest chance to get the file is the Path D ending. You can’t get it on Path C, E, or F.
 
 <details>
 <summary><strong>Oswin is not listed</strong></summary>
 
-b0.85 contains 16 Cast Files. Oswin is not among them.
+Oswin isn’t among the 16 characters with Cast Files in b0.85.
 </details>
 
 ## Additional Scenes
@@ -126,8 +124,8 @@ b0.85 contains 16 Cast Files. Oswin is not among them.
 
 | Order | Additional Scene | Unlock requirement |
 |---:|---|---|
-| 1 | Dave's Demise | Unlocks alongside `Roswell's Attempt` after completing the two first-run late-Path-A segments for Dave and Roswell |
-| 2 | Roswell's Attempt | Unlocks alongside `Dave's Demise` after completing the two first-run late-Path-A segments for Dave and Roswell |
+| 1 | Dave's Demise | Unlocks with `Roswell's Attempt` once you’ve seen both Dave’s and Roswell’s scenes on your first run through late Path A |
+| 2 | Roswell's Attempt | Unlocks with `Dave's Demise` once you’ve seen both Dave’s and Roswell’s scenes on your first run through late Path A |
 | 3 | Tyson Epilogue | Complete Path P and unlock Tyson's Cast File |
 | 4 | Dean Epilogue | Complete Tyson Epilogue and unlock Dean's Cast File |
 | 5 | Orlando Epilogue | Complete Dean Epilogue and unlock Orlando's Cast File |
@@ -140,7 +138,7 @@ b0.85 contains 16 Cast Files. Oswin is not among them.
 
 ### Dave's Demise and Roswell's Attempt
 
-The first two scenes unlock together after completing the two first-run late-Path-A segments for Dave and Roswell. They can then be replayed independently. The seven Epilogues that follow unlock in sequence.
+Once you’ve played through both Dave’s and Roswell’s scenes late in Path A for the first time, you can replay either one separately in the Compendium.
 
 ### Epilogue dependency chain
 
@@ -156,7 +154,7 @@ Tyson
 → Roswell
 ```
 
-The first five character Epilogues use the following additional Cast File checks:
+You need the matching Cast File for each of the first five Epilogues, but neither of the last two requires one.
 
 | Epilogue | Cast File required |
 |---|---|
@@ -168,26 +166,24 @@ The first five character Epilogues use the following additional Cast File checks
 | Dave Epilogue | None |
 | Roswell Epilogue | None |
 
-Only Tyson Epilogue directly requires completion of Path P. Each later scene requires the preceding Epilogue to have been played through.
+Only Tyson’s Epilogue checks whether you’ve finished Path P. From Dean onward, you need to finish the previous Epilogue to unlock the next one.
 
 ### Watch each Epilogue to the end {#play-each-epilogue-almost-to-the-end}
 
-The game counts an Epilogue as completed only near the end of its replay.
+The game records completion near the end of each Epilogue, so choosing **End Replay** too early leaves the next scene locked.
 
-Using **End Replay** too early prevents the next scene from unlocking.
-
-Even a fully completed Epilogue may not make the next scene appear until the game is restarted. If the next entry still displays `?????`, try restarting first. If it remains locked, try replaying the previous Epilogue.
+If you watched to the end and the next entry still shows `?????`, restart the game. If it’s still locked, check which Cast File the next Epilogue needs before replaying the previous one.
 
 ::: {.callout-warning}
 ## Epilogue chain stuck on `?????`
 
 Check these points in order:
 
-1. Did the previous Epilogue reach its actual ending rather than exit through **End Replay**?
+1. Did you watch the previous Epilogue to the end or choose **End Replay** early?
 2. For Dean through Hoss, is the corresponding Cast File unlocked?
-3. Has Tyson Epilogue been made available by completing Path P and unlocking Tyson's file?
-4. Has the game been restarted since the latest entry was unlocked or Epilogue was completed?
-5. Is the cross-save progress data from an older installation or incomplete device transfer?
+3. Did you finish Path P and unlock Tyson’s file to get his Epilogue?
+4. Have you restarted the game since you last unlocked an entry or finished an Epilogue?
+5. Resetting your endings on D1 locks `Thanatos - Part 2` and the Tyson Epilogue again. Epilogues you’ve finished still count. If you switched devices or came from an older version, check that your shared progress carried over.
 :::
 
 ## Lore
@@ -211,8 +207,8 @@ The Lore section contains the twelve zodiac entries in traditional order:
 
 :::
 
-Each Lore entry unlocks with its corresponding medal. The final twelve-medal check after Path A uses the same records.
+Each medal unlocks its own Lore entry. At the end of Path A, the game reads those same records to check whether you have all twelve medals.
 
-Lore may remain locked on screen even when a newly earned medal already counts toward the Path P check. If it is still locked after restarting the game, the medal was probably not formally recorded.
+A new medal may already count toward Path P even if its Lore entry still looks locked. If it stays locked after you restart, the game probably hasn’t recorded the medal yet.
 
-For collection locations and an optimized route order, see [Twelve-Medal Collection Guide](medals.md). For how medal progress is saved and refreshed, see [Medal Persistence and Final Check](../mechanics/medal-persistence.md).
+See the [Twelve-Medal Collection Guide](medals.md) for locations and a suggested route order. [Medal Persistence and Final Check](../mechanics/medal-persistence.md) explains when the game saves your progress and refreshes the display.

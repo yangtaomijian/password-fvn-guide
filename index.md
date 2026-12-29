@@ -21,7 +21,7 @@ css: assets/home-scene/scene.css
 
 ## 关于本站
 
-《Password》是 Grizz 创作的 FVN（兽人视觉小说）。这份非官方攻略整理当前公开的 **b0.85**：角色路线与字母线、结局与 Path P、密码提示、收集及解锁机制，不收录 Patreon 专属或未公开内容。
+《Password》是 Grizz 创作的 FVN（兽人视觉小说）。这份非官方攻略以公开版 **b0.85** 为准，介绍角色线与字母线、各个结局和 Path P，也提供密码提示、收集方法与解锁条件，不收录 Patreon 专属或未公开的内容。
 
 ## [全部攻略]{#home-directory-heading tabindex="-1"} {#浏览资料库}
 
@@ -33,7 +33,7 @@ css: assets/home-scene/scene.css
 ### 攻略
 
 - [剧情线路总览](guide/route-overview.md){#剧情线路总览} — D4 角色线与后续故事分支
-- [字母线系统](guide/path-system.md) — 角色 Route 与故事 Path
+- [字母线系统](guide/path-system.md) — 查每条 Path 的进入条件和例外
 - [密码分级提示](guide/password-hints.md){#密码分级提示} — 四次主要检定的逐层线索
 - [常见问题与排查](guide/faq.md){#常见问题与排查} — 路线、密码、结局与解锁
 :::
@@ -49,10 +49,10 @@ css: assets/home-scene/scene.css
 ::: {.pw-home-directory-group}
 ### 机制
 
-- [密码输入与检定规则](mechanics/password-checks.md) — 输入规则与检定方式
-- [奖牌持久化与最终检定](mechanics/medal-persistence.md) — 持久记录与最终检查
-- [好感度与角色选择指南](mechanics/affection.md) — 角色选择与好感度
-- [好感度与剧情差分](mechanics/affection-differences.md) — 查看不同条件下的剧情变化
+- [密码输入与检定规则](mechanics/password-checks.md) — 核对输入日期、格式与失败后果
+- [奖牌持久化与最终检定](mechanics/medal-persistence.md) — 查奖牌何时计入收集、何时检查是否收齐
+- [好感度与角色选择指南](mechanics/affection.md) — 按角色和日期查恋爱与友情选项
+- [好感度与剧情差分](mechanics/affection-differences.md) — 回看不同选择下的对白和场景
 :::
 
 ::: {.pw-home-directory-group}
@@ -64,7 +64,7 @@ css: assets/home-scene/scene.css
 ::: {.pw-home-directory-group .pw-home-archives}
 ### 版本档案
 
-比较 **b0.7 与 b0.85** 的差异。旧档案仅供历史参考，不与当前攻略混用。
+这里比较 **b0.7 与 b0.85** 的差异，旧版档案仅供对照。游玩 b0.85 时，请以攻略正文为准。
 
 - [b0.85 版本主要变化](versions/b085-changes.md){#b0.85-版本主要变化} — 功能、剧情互动、密码与画廊变化
 - [旧版本线路档案](versions/legacy-routes.md){#旧版本线路档案} — 已删除的 D6 离开宅邸分支与历史线路
@@ -77,11 +77,11 @@ css: assets/home-scene/scene.css
 ::: {.pw-home-reading-notes}
 ### 剧透预警
 
-攻略包含路线、坏结局、奖牌、CG、后记和结局条件；想先体验剧情，可在相应章节结束后阅读，卡关时优先看分级提示或 FAQ。
+路线、坏结局、奖牌、CG 和后记攻略都会涉及剧情或结局条件。想先自己体验剧情，可以等当前章节结束后再读，中途卡关时优先看分级提示或 FAQ。
 
 ### 密码提示原则
 
-四次主要密码检定逐层给提示，不直接写出正确单词；彩蛋输入和旧版本密码另行说明。
+四次主要密码检定都可以逐层展开提示，页面不会直接给出答案。彩蛋输入和旧版本密码另有说明。
 :::
 
 ## 游戏与本站 {#官方入口}
@@ -92,13 +92,13 @@ css: assets/home-scene/scene.css
 
 ### 本站资料来源
 
-以 [原 B 站攻略专栏](https://www.bilibili.com/opus/753129391801761813) 为基础，结合 b0.85 现行内容和 b0.7—b0.85 差异重新整理；侧重可检索的结构、收集条件与机制，不保留长篇剧情概览。
+本站在 [原 B 站攻略专栏](https://www.bilibili.com/opus/753129391801761813) 的基础上，结合 b0.85 的剧情和 b0.7 至 b0.85 的改动，按路线、收集条件和游戏机制重新整理了攻略，方便按需检索，不再保留长篇剧情概览。
 
 ::: {.pw-discussions-entry}
 [查看全站讨论](discussions.md) — 汇集中英文攻略页的公开讨论，可返回原页阅读和回复，无需账号。
 :::
 
-攻略错误、表述不清、链接或页面问题，可用页脚的**「私下反馈」**；反馈不可用或涉及仓库时，使用 [GitHub Issues](https://github.com/yangtaomijian/password-fvn-guide/issues)。
+如果发现攻略有误、说明不清、链接失效或页面异常，可通过页脚的**「私下反馈」**告诉我。反馈功能不可用或问题涉及仓库时，请使用 [GitHub Issues](https://github.com/yangtaomijian/password-fvn-guide/issues)。
 
 ```{=html}
 <script defer src="assets/portrait-blink/blink.js"></script>

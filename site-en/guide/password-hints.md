@@ -4,25 +4,25 @@ description: "Progressive hints for the four key password checks and the final P
 toc: true
 ---
 
-One of *Password*'s central mechanics is carrying information across timelines. Most password clues come from the dialogue in bad endings; **Resonate?** then returns you to the earlier password check. A few passwords are hinted at before the input appears.
+Some clues appear before you reach the Vault, but many turn up in Bad Ending dialogue. Once you’ve found a clue, use **Resonate?** to return to the earlier check and try again with what you’ve learned.
 
-In b0.85, four password checks have a major effect on the main story:
+Look up your current story day to find the corresponding hint for the four main checks in b0.85.
 
 1. D4 or D6, depending on the character Route
 2. D7
 3. D10
-4. D17
+4. D17 on Path A or B only
 
-The final Path P sequence also contains a simpler standalone password. D1 and D3 have optional inputs, while D2 allows an attempt but has no valid password.
+Path P has a separate final password. The D1 and D3 inputs are optional, and while you can type a word on D2, the Vault won’t accept any answer.
 
 ::: {.callout-important}
 ## How to use this page
 
-This guide provides progressive hints rather than revealing the key passwords outright, except for the final Path P Tier 3 hint, which shows the full password when opened.
+The hints for the four main checks never spell out the answers, but opening Tier 3 for Path P reveals the full password.
 
-Start with Tier 1. Open Tier 2 only when necessary, then use Tier 3 as the final step. In the letter patterns, each `_` represents one hidden letter.
+Start with Tier 1 and open the next tier only if you need another clue. Each `_` in a letter pattern stands for one hidden letter.
 
-Every password covered by the four key checks and the final Path P sequence is a single English word. Input is not case-sensitive, but the spelling must be correct.
+Each of the four main checks and the final Path P prompt takes a single English word. Capitalization doesn’t matter, but the spelling must match.
 :::
 
 ## First key password group
@@ -30,18 +30,18 @@ Every password covered by the four key checks and the final Path P sequence is a
 **Input time:**
 
 - Roswell Route: D4 afternoon
-- All other character routes: D6 morning
+- All other Routes: choose `Visit the Vault.` on the morning of D6. Choosing `Stay in Bed.` skips this check.
 
-Each of the six character routes has its own password. You must enter the word associated with your current route to receive the warning needed to avoid that route's early failure.
+Each of the six Routes has its own word, so use your current partner’s word to see the warning that can help you avoid their early Bad Ending.
 
-Entering another character's valid password shows the warning vision associated with that character, but it does not protect the character on your current route.
+On D6, a valid word for another character shows their warning and takes you straight to breakfast, leaving your own partner in danger. To enter your partner’s word instead, load a save from before the check or choose **Resonate?** at the Bad Ending.
 
 <details>
 <summary><strong>Tier 1 hint</strong></summary>
 
 The clearest clue for each password appears in that character's early bad ending.
 
-These passwords are designed around information carried back from a failed timeline. After seeing the relevant failure, use **Resonate?** to return to the earlier password check.
+Once you’ve found the clue, use **Resonate?** to return to the earlier check.
 </details>
 
 <details>
@@ -51,7 +51,9 @@ Look for a word that is repeated, unusually emphasized, or written in all capita
 
 The word usually relates directly to the cause of that character's death or danger.
 
-For Tyson's clue, choose **Open it.** when the letter appears. Choosing **Ignore it.** skips the explicit word.
+When you find the letter on Tyson’s Route, choose **Open it.** to read the written clue. Choosing **Ignore it.** skips it.
+
+On Orlando’s Route, choose **Take the letter.** on D7. If you choose **Leave it behind.**, you’ll miss the clue in the letter.
 </details>
 
 <details>
@@ -66,21 +68,21 @@ For Tyson's clue, choose **Open it.** when the letter appears. Choosing **Ignore
 </details>
 
 ::: {.callout-note}
-For Roswell, entering the correct password reveals the warning but does not automatically save him. You must still make the appropriate choice later in the sequence.
+Solving the password on Roswell’s Route gives you a warning, but you still need to make the right choice later to save him. On Orlando’s and Tyson’s Routes, your choices after the warning matter too.
 :::
 
 ## Second key password
 
-**Input time:** D7 evening
+**Input time:** Before dinner on D7
 
 Only one password is accepted here in b0.85.
 
 <details>
 <summary><strong>Tier 1 hint</strong></summary>
 
-Allow the password check to fail and continue into the Benson bad ending.
+If you fail the check, keep reading until you reach Benson’s Bad Ending.
 
-The clearest clue appears in the conversations surrounding Benson's death. **Resonate?** then returns you to the D7 Vault.
+Look for the clue in the conversations about Benson’s death, then use **Resonate?** to return to the D7 Vault.
 </details>
 
 <details>
@@ -100,25 +102,25 @@ The word describes the act of turning against someone who trusted you.
 </details>
 
 ::: {.callout-note}
-The two older candidate words are not accepted passwords in b0.85. Their earlier use is covered in [Legacy Password Archive](../versions/legacy-passwords.md).
+Some older clues still appear in the dialogue, but b0.85 no longer accepts the two other words. See [Legacy Password Archive](../versions/legacy-passwords.md) for how they used to work.
 :::
 
 ## Third key password
 
-**Input time:** D10 evening
+**Input time:** After dinner on D10
 
 <details>
 <summary><strong>Tier 1 hint</strong></summary>
 
 The word is spoken several times before the password check.
 
-Outside the Sal Route, revealing Oswin changes which character is involved in part of the conversation, but it does not change the password.
+Outside Sal’s Route, your earlier decision about revealing Oswin changes who takes part in the conversation without changing the password.
 </details>
 
 <details>
 <summary><strong>Tier 2 hint</strong></summary>
 
-The same word can summarize the disaster that unfolds on the Path C/D side after this check is missed.
+The same word also describes what happens on Paths C and D if you miss this check.
 </details>
 
 <details>
@@ -131,20 +133,20 @@ The word describes the deliberate killing of many people in a single event.
 
 ### Sal Route exception
 
-Giving up on this password during the Sal Route does not move the run to the ordinary Path C/D side. The earlier intervention in Sal's sleep-related problem prevents that branch.
+On Sal’s Route, Dave has already intervened to help Sal sleep, so giving up here won’t send you to Path C or D.
 
-For Gallery completion, you still need to enter the correct password. Entering it displays Sal's Vault CG and a related image filed under another character's Gallery category. Other Sal Gallery content is obtained through normal Route progression and does not depend on this password.
+To unlock Sal’s Vault CG, you need to solve this password on his Route. Solving it on another Route won’t unlock that image.
 
 ## Fourth key password
 
-**Input time:** D17 afternoon
+**Input time:** D17 afternoon on Path A or B
 
 <details>
 <summary><strong>Tier 1 hint</strong></summary>
 
-Focus on Orlando's wording.
+Pay attention to what Dave and Orlando say about Tyson. If you asked Tyson first, only Dave uses the key word.
 
-During the Vault sequence, the correct memory prompt is **Orlando said it.** Tyson's dialogue is relevant to the situation, but it is not the direct source of the answer.
+At the Vault, the game accepts **Orlando said it.** as the correct answer. If you picked Tyson, you can still enter the correct password at the next prompt without reloading.
 </details>
 
 <details>
@@ -165,15 +167,15 @@ The answer names a legendary human who transforms into a wolf-like creature, usu
 
 ### Tyson Route exception
 
-On the Tyson Route, the story stays on Path A/B after a failed D17 check.
+On Tyson’s Route, you stay on Path A or B even if you fail the D17 check.
 
-On D18, Tyson identifies the source of the high-frequency sound and then sleeps in Dave's room, preventing the D19 disaster. No extra affection threshold, romance status, character-survival requirement, or additional choice is needed.
+Once the source of the high-frequency sound comes to light on D18, Tyson sleeps in Dave’s room, preventing the D19 disaster. You don’t need a particular affection level, a romance, a specific survivor or an extra choice.
 
 For the full branch logic, see [Lettered Path System](path-system.md).
 
 ## Final Path P password
 
-The final Path P sequence contains a standalone password that is separate from the ordinary day-based Vault system. Its clue is presented immediately before the input, and an incorrect answer automatically returns to the same prompt.
+The final password on Path P has its own rules. The clue comes just before the prompt, and if you get it wrong, you can try again immediately without waiting for a Bad Ending.
 
 <details>
 <summary><strong>Tier 1 hint</strong></summary>
@@ -197,27 +199,27 @@ Full password: `APOTHEOSIS`.
 
 ## Optional and legacy inputs
 
-The early-game Vault contains several inputs that are not required for normal progression:
+Here’s what to expect from optional inputs and older password clues.
 
-- D1 has a hidden Easter input.
-- D2 allows the player to enter text, but no answer is accepted on that day.
-- D3 has an optional Easter input that increases affection for all six characters.
-- Some retired password words are still mentioned in b0.85, but they are no longer accepted inputs.
-- A D11 word is shown and defined in the story, but it is not a usable password in b0.85.
+- The hidden D1 Vault input resets your ending records and closes the game.
+- On D2 you can type a word, but the Vault accepts no answer.
+- The optional D3 Easter egg raises affection for all six characters.
+- Some words from older builds still come up in dialogue, but b0.85 no longer accepts them.
+- The story shows and explains a word on D11. You can’t use it as a password in b0.85.
 
-These items are not part of the four route-critical password checks.
+You can progress through the main story without any of these inputs.
 
 For the optional inputs and their effects, see [Easter Eggs and Hidden Inputs](../extras/easter-eggs.md).
 
 ## Retry behavior
 
-A normal wrong answer does not immediately display **Resonate?**
+On the days listed below, you can retry a wrong guess in the Vault without waiting for **Resonate?**
 
-- D3 and D6 use **Try Another Password**.
+- D3 and D6 use **Try Another Password**. On D6 you won’t get that menu if the Vault accepts a word for another partner.
 - D4, D7, D10, and D17 use **Try Again**.
-- The corresponding exit option is **Give up**.
-- **Resonate?** appears after certain Bad Endings or Path endpoints and sends the player back to an earlier password check.
-- The final Path P password automatically repeats after an incorrect answer and has no exit menu.
+- To stop trying, choose **Give up**.
+- At certain Bad Endings and Path endings, **Resonate?** takes you back to an earlier password check.
+- On Path P, a wrong answer automatically brings up the same prompt without an exit menu.
 
 ## Still stuck?
 
@@ -228,6 +230,6 @@ Check the following:
 3. Is the spelling exact? Capitalization does not matter, and leading or trailing spaces are removed automatically.
 4. Are you entering the word on the correct day?
 5. For the first password group, are you using the word associated with your current character route?
-6. Have you mistaken a failed-timeline clue for something that should appear before the first attempt?
+6. Does the clue appear only after you reach a Bad Ending?
 
-If the result still seems wrong, note your character Route, current day, displayed Path, and most recent major choice before comparing the steps again.
+If you’re still stuck, note your character Route, current day, Path shown on the save and last major choice so you can compare them with the guide.

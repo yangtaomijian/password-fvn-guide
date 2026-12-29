@@ -4,14 +4,9 @@ description: "Password b0.85 中 Path A—G 与 Path P 的基本分支关系"
 toc: true
 ---
 
-《Password》中存在两套彼此独立、但会相互影响的路线系统，它们共同构成了游戏的核心推进力：
+D4 比赛开始前，Dave 要从 Dean、Tyson、Roswell、Orlando、Hoss 和 Sal 中选一名搭档，一起寻找奖牌。确认搭档后就选定了相应的**角色线**，之后会看到这名角色的专属剧情。
 
-- **角色线**在 D4 选择搭档后确定，包括 Dean、Tyson、Roswell、Orlando、Hoss 和 Sal；
-- **字母线**主要由 D8 的选择，以及 D10、D17 的密码检定和后续剧情状态决定。
-
-选择某条角色线并不等于自动进入了某条字母线。角色线主要决定同行角色和具体剧情，字母线则决定后半段主线的发展方向。
-
-两套系统的整体区别见[剧情线路总览](route-overview.md)。
+即使选了同一名搭档，也可能进入不同的**字母线**。D8 的选择和 D10 的密码检定都会影响后半段的剧情走向，部分路线还会在 D17 再次检查密码。角色线与字母线的关系见[剧情线路总览](route-overview.md)。
 
 ::: {.callout-warning}
 ## 路线剧透
@@ -20,13 +15,13 @@ toc: true
 更早、只与特定角色线或前置条件有关的坏结局不在这里逐一展开。
 :::
 
-在正常进入 Path A—D 的分流前，遗漏更早的金库要求会在 D8 触发 `BAD END: BENSON`。这是独立失败结局，不属于 Path A—G。
+如果在 D7 金库放弃输入密码，D8 就会触发 `BAD END: BENSON`。这个坏结局出现在 Path A—D 分歧之前，独立于各条字母线。
 
 ## 基础分流：Path A—D
 
-D8 的 **Support Benson** 与 **Reveal Oz** 是字母线的第一个主要分歧。该选择会影响 Oswin 是否早死；D10 的密码检定则决定流程继续留在共同的 Path A/B 剧情，还是转入 Path C/D 剧情。
+D8 选 **Support Benson** 还是 **Reveal Oz**，关系到 Oswin 是否早死，而 D10 的密码检定通常决定接下来走 Path A/B 还是 Path C/D。
 
-除 Sal 线外，常规对应关系如下：
+除 Sal 线外，可以用下表对照所选分支和检定结果。
 
 ::: {.path-base-split-table .table-responsive}
 
@@ -39,21 +34,21 @@ D8 的 **Support Benson** 与 **Reveal Oz** 是字母线的第一个主要分歧
 
 :::
 
-D8 的选择会先锁定后续方向，但不会立刻改变画面或存档中显示的字母线；具体字母线要到之后的事件中才会确定。
+D8 的选择不会立即改变画面和存档里的字母线，要等相关事件发生后，才能看到这次选择的结果。
 
 ### Sal 线的特殊情况
 
-Sal 线在 D10 放弃密码检定后，会根据此前 Oswin 的状态继续留在 Path A/B 剧情。
+在 Sal 线，D10 无论答对还是放弃输入，接下来的字母线都由 D8 的选择决定。选了 **Support Benson** 就走 Path A，选了 **Reveal Oz** 就走 Path B。
 
-正确完成检定仍然关系到画廊收集：成功分支会显示 Sal 的金库 CG，并同时显示一张归入其他角色分类的相关图像；Sal 的其他画廊内容则通过角色线正常推进获得，不依赖这次检定。
+想收齐画廊，仍要在 Sal 线答对 D10 的密码。六条角色线答对后都能看到 Sal 失控的画面，只有 Sal 线会接着出现他的金库 CG。
 
 ## 后续分流：Path E—G
 
-处于常规 Path C/D 剧情的流程会进入 D14 救援事件。最终结果还取决于 Sal 是否活着抵达磨坊，以及玩家在 **Save Benson.** 与 **Save Sal.** 之间的选择。
+走 Path C/D 都会遇到 D14 的磨坊救援。只有 Sal 活着抵达磨坊，才需要在 **Save Benson.** 和 **Save Sal.** 之间选择。
 
-因此，从 Path C 一侧开始的流程最终可能结束为 Path C、Path D 或 Path E；从 Path D 一侧开始的流程最终可能结束为 Path D 或 Path E，但无法回到 Path C，因为 Oswin 的早期死亡无法逆转。
+从 Path C 出发，可能走到 C、D 或 E 结局。如果从 Path D 出发，Oswin 已经死亡，后续只能走向 D 或 E，无法回到 C。
 
-当 Sal 活着抵达 D14 磨坊事件时，主要结果如下：
+如果 D11 在泳池边连续两次选了 **Kill Sal.**，D14 就不会出现救援菜单，Path C 和 Path D 都会走向 Path E 结局。若 Sal 还活着，按下表查救援结果。
 
 ::: {.d14-result-table .table-responsive}
 
@@ -62,13 +57,13 @@ Sal 线在 D10 放弃密码检定后，会根据此前 Oswin 的状态继续留�
 | Path C 一侧 | **Save Benson.** | 保持 Path C |
 | Path C 一侧 | **Save Sal.** | 剧情转入 Path D |
 | Path D 一侧 | **Save Sal.** | 保持 Path D |
-| Path D 一侧 | **Save Benson.** | 进入 Path E |
+| Path D 一侧 | **Save Benson.** | 触发 Path E 结局 |
 
 :::
 
-在 Path C 一侧选择救 Sal，会导致 Benson 死亡，随后 Oswin 自尽，因此流程会从 Path C 转入 Path D。其他若干会让所有人死亡的结果则会进入 Path E。
+在 Path C 救下 Sal，Benson 就会死，随后 Oswin 自尽，剧情转入 Path D。
 
-Path E 以全员死亡为结果，并且有多种进入方式。它不对应某一个单独选项；具体结果取决于流程进入 D14 时已经形成的角色生死状态。
+同样是选 **Save Benson.**，Oswin 还活着时可以留在 Path C，Oswin 已死时则会走向全员死亡的 Path E 结局。
 
 Path A 和 Path B 则会继续推进到 D17 的密码检定。
 
@@ -81,21 +76,21 @@ Path A 和 Path B 则会继续推进到 D17 的密码检定。
 
 :::
 
-密码实际输入发生在 D17；失败的主要后果在 D19 出现，流程再于 D20 根据 Oswin 是否存活进入 Path F 或 Path G。
+除 Tyson 线外，D17 检定失败会在 D19 引发灾难，D20 再根据 Oswin 的生死分流。他还活着就进入 Path F，已经死亡则进入 Path G。
 
 ### Path F/G 内的提前坏结局
 
-D17 检定失败后，流程会经历 D19 灾难，在 D20 进入 Path F 或 Path G，随后 D21 出现 **Stay.** 与 **Leave.** 的选择。
+D19 的灾难会让剧情在 D20 转入 Path F 或 Path G，之后到 D21 就要在 **Stay.** 和 **Leave.** 之间选择。
 
-选择 **Leave.** 会使 Dave 独自离开队伍，并进入 `BAD END: DOMINIC`。与正常的 Path F、Path G 结局不同，该分支不会提供 **Resonate?**。
+选 **Leave.**，Dave 会独自离开队伍，触发 `BAD END: DOMINIC`。常规 Path F 和 Path G 结局都可以选 **Resonate?**，这个坏结局则没有该选项。
 
 ### Tyson 线的特殊情况
 
-Tyson 线在 D17 输错密码或选择放弃后，仍会沿此前的 Path A/B 方向继续。
+Tyson 线即使在 D17 放弃输入密码，也会留在原来的 Path A 或 Path B。
 
 D18 会揭示高频声音的来源，Tyson 随后改在 Dave 的房间睡觉，从而避免 D19 的灾难。
 
-该保护不要求额外好感度、恋爱状态、特定角色存活或附加选项。Tyson 线仍然可能因为更早的 D10 失败进入 Path C/D；它只豁免 D17 失败所导致的 F/G 分流。
+走 Tyson 线时，无须额外提高好感度、建立恋爱关系、保住特定角色或再做选择，就能避开 D17 失败引发的灾难。不过，如果更早在 D10 检定失败，仍可能转入 Path C/D。
 
 <details>
 <summary><strong>Sal 线与 Tyson 线的豁免有何不同？</strong></summary>
@@ -108,7 +103,7 @@ D18 会揭示高频声音的来源，Tyson 随后改在 Dave 的房间睡觉，�
 | 是否视为密码成功 | 否 | 否 |
 | 失败场景 | Sal 会进入角色线专属的金库场景 | 与其他角色线使用同一个 D17 失败场景 |
 | 被阻止的灾难 | D11 灾难及常规 Path C/D 分流 | D19 灾难及后续 Path F/G 分流 |
-| 字母线显示 | 存档可能暂时显示 `Path C`，但剧情仍在共同的 Path A/B 流程中 | 已形成的 `Path A` 或 `Path B` 显示保持一致 |
+| 字母线显示 | 存档可能显示 `Path C`。走 B 线时，D11 晚上发现尸体后改为 B。走 A 线时，直到 D15 与 Oswin 会面才改回 A | 存档仍显示原来的 `Path A` 或 `Path B` |
 | 可能错过的成功限定内容 | 成功预警场景及相关画廊内容 | 成功预警及相关密码专属对白 |
 | 之后无法进入的剧情 | 真正的 Path C/D/E 剧情与结局 | Path F/G 剧情与结局 |
 | 是否仍可能进入其他字母线分流 | 之后 D17 检定失败时，Sal 线仍可进入 Path F/G | 更早的 D10 检定失败时，Tyson 线仍可进入 Path C/D |
@@ -119,15 +114,15 @@ D18 会揭示高频声音的来源，Tyson 随后改在 Dave 的房间睡觉，�
 
 ## Path P
 
-收齐十二枚奖牌并完成 Path A 后，剧情会继续进入 Path P。
+能否进入 Path P，要看 Path A 结束时游戏已经记录了几枚奖牌。
 
-进入 Path P 需要：
+按下面三步核对进度。
 
 1. 一直保持在 Path A；
 2. 完成 Path A 主结局，并在 `PATH A: END` 之后到达最终奖牌检定；
 3. 游戏中已经记录全部十二枚奖牌。
 
-如果奖牌不足十二枚，流程会在普通 Path A 结局后结束；集齐十二枚后，剧情会继续进入 Path P 的后续时间线段落。
+如果奖牌还没收齐，剧情就停在普通 Path A 结局，去其他路线补齐后还要再走一次 Path A 结局才能进入 Path P。
 
 具体收集方法见[十二枚奖牌收集指南](../collectibles/medals.md)。
 
@@ -137,14 +132,14 @@ D18 会揭示高频声音的来源，Tyson 随后改在 Dave 的房间睡觉，�
 
 | 字母线 | 进入方式 |
 |---|---|
-| **Path A** | Oswin 没有早死；留在 D10 安全侧；通过 D17 检定或受到 Tyson 线保护，避免 F/G 分流 |
-| **Path B** | Oswin 早死；留在 D10 安全侧；通过 D17 检定或受到 Tyson 线保护，避免 F/G 分流 |
-| **Path C** | Oswin 没有早死；非 Sal 线在 D10 检定失败 |
-| **Path D** | 非 Sal 线进入 D10 失败侧，且 Oswin 已死亡；Path C 还可能在 D14 转入 Path D |
-| **Path E** | 从常规 C/D 剧情进入 D14 后，几种会让所有人死亡的结果 |
-| **Path F** | 从 Path A 方向出发；非 Tyson 线在 D17 检定失败；D19 灾难发生时 Oswin 存活 |
-| **Path G** | 从 Path B 方向出发；非 Tyson 线在 D17 检定失败；D19 灾难发生时 Oswin 已死亡 |
-| **Path P** | 完成 Path A 主干，并在最终奖牌检定时已集齐十二枚奖牌 |
+| **Path A** | D8 选 **Support Benson** 保住 Oswin，D10 通过检定即可进入（Sal 线可放弃）。想留在 Path A，除 Tyson 线外还须通过 D17 检定 |
+| **Path B** | D8 选 **Reveal Oz**，Oswin 会早死。D10 通过检定即可进入 B（Sal 线可放弃）。想留在 Path B，除 Tyson 线外还须通过 D17 检定 |
+| **Path C** | 除 Sal 线外，D8 选 **Support Benson** 并在 D10 放弃输入即可进入。想留在 Path C，要让 Sal 活到 D14，再在磨坊选 **Save Benson.** |
+| **Path D** | 除 Sal 线外，D8 选 **Reveal Oz** 并在 D10 放弃输入可直接进入 D。若已在 Path C，D14 在磨坊选 **Save Sal.** 也能转入 D |
+| **Path E** | 走 Path C 或 D，D11 在泳池边连续两次选 **Kill Sal.**，D14 就会全员死亡。若 Sal 活到磨坊，只有在 Path D 选 **Save Benson.** 才会进入 E 结局 |
+| **Path F** | 在 Tyson 以外的角色线上走 Path A，D17 放弃输入后会在 D19 遇到灾难，D20 转入 F。想看常规结局，D21 选 **Stay.** |
+| **Path G** | 在 Tyson 以外的角色线上走 Path B，D17 放弃输入后会在 D19 遇到灾难，D20 转入 G。想看常规结局，D21 选 **Stay.** |
+| **Path P** | 走完 Path A 主结局，游戏在最终检定时已记录全部十二枚奖牌 |
 
 :::
 

@@ -4,17 +4,17 @@ description: "Concrete prerequisite choices, observable story variations, and D1
 toc: true
 ---
 
-Character interactions in *Password* b0.85 change parts of the dialogue, intimate scenes, and relationship outcomes.
+To replay a conversation, an intimate scene or a relationship outcome in *Password* b0.85, start with the character’s table below.
 
-See the [character choice guide](affection.md#complete-point-list) for dates and exact menus. This page groups prerequisite choices and story outcomes by scene to help you replay different **variations**.
+Use the [character choice guide](affection.md#complete-point-list) for dates and exact choices. To compare two **variations**, load a save from before the first choice where the plans differ.
 
 ::: {.callout-important}
 ## Reading the tables
 
-- “Intimate plan,” “reserved plan,” and similar names refer to the complete plans in the character guide. Make only the specified changes, keeping other choices identical.
-- Plans assume D1 `Chase` and no D3 `THE LOVERS`. Saves with relationship Easter eggs or different D5 movies or D7 family topics may produce different menus.
-- Start from a save before the changed choice. D9 morning comfort precedes the daytime companion menu; later choices cannot change a variation already seen.
-- Reach the relevant character route and date. D15–D16 plans apply to Path A/B; scenes that also require successful Vault checks are noted in the tables below.
+- “Intimate plan,” “reserved plan” and similar names refer to the complete plans in the character guide, so change only the choices listed for the scene you want.
+- These plans assume you wrote `Chase` on the D1 cup and skipped `THE LOVERS` on D3. A save with a different Easter egg, D5 movie or D7 family topic may give you a different menu.
+- Save before the choice you want to change. On D9, for example, the comfort scene happens in the morning, so switching companions later that day can’t change it.
+- Check the Route and day first, as the D15–D16 instructions apply only to Paths A and B. The tables flag any Vault checks you need to pass for a particular scene.
 :::
 
 ## Character story variations {#character-specific-checks}
@@ -27,12 +27,12 @@ See the [character choice guide](affection.md#complete-point-list) for dates and
 
 | Replay target | Main story locations | Choices/checkpoints | Dialogue or story effect |
 |---|---|---|---|
-| Practice kiss / hesitant comfort | D6 after Orlando's dinner; D9 morning | Use the tentative plan in the character guide; pass the D6 Vault check. The intimate plan also gives the practice kiss, but uses more direct D9 comfort; the automatic-rejection plan gives the version without practice. | On D6 Orlando proposes kissing practice to help Dave prepare for Dean, displaying the practice-kiss CG. If the practice scene does not occur, the CG does not appear. On the tentative route’s D9 morning, Orlando offers to help but remains hesitant. |
-| Return kiss after practice | D6 kissing practice | Use the intimate plan through D6; use the tentative plan to compare the first-kiss-only version. | Dave pulls Orlando closer and kisses back after the first kiss, then receives a `Yes.` / `No.` follow-up menu. The first-kiss-only version ends without this more active response. |
-| Direct comfort / kitchen response menu | D9 morning; D19 Orlando kitchen scene | Use the intimate or response-menu plan for D9. For D19 use the response-menu plan on the Orlando Route and continue to the kitchen after Dean’s date ends. | On D9 Orlando recognizes Dave is close to breaking down, touches his face, and asks whether someone hurt him. The D19 menu plan offers `I love you too.` / `Stay quiet.` to accept or reject romance. |
-| Challenging the Dean excuse | D15 A/B dream; D16 A/B morning; D16 Orlando event | Use the intimate or response-menu plan on Path A/B. The tentative plan gives the more reserved version. | In the D15 dream, Dave challenges Orlando for using Dean as an excuse and questions whether he loves Orlando too. On D16 morning, Orlando’s distance genuinely hurts Dave; in the character event, Dave confronts him for steering every serious conversation toward Dean. |
-| Direct / tentative D10 kiss | D10 night on the Orlando Route | The intimate plan gives the more direct kiss; the response-menu and tentative plans give the hesitant kiss. | Both versions include a kiss. In the direct version, Orlando touches Dave’s face and Dave interprets it as emotionally meaningful; the tentative version begins with Orlando asking Dave to close his eyes. A previous D6 practice kiss is also recalled here. |
-| Physical intimacy / automatic confession | D18 Orlando scene; two D19 Orlando scenes | Use the intimate plan. D18 also requires passing the D17 Vault check; D19 requires reaching the corresponding Orlando branches. | On D18 Dave takes Orlando’s hand and pulls him closer; a D19 follow-up adds reciprocal touching. At the later kitchen confession, Orlando explicitly says he loves Dave and the relationship begins automatically. |
+| Practice kiss / hesitant comfort | D6 after Orlando’s dinner, D9 morning | Follow the tentative plan, pass the D6 Vault check and answer `No.` to `Follow Orlando?` Choosing `Yes.` skips the practice kiss and leads to a Bad Ending the next day. The intimate plan also includes the kiss. The automatic-rejection plan skips it. | Orlando suggests a practice kiss to help Dave prepare for Dean. You only get the CG if they practice. On the morning of D9, Orlando hesitates as he offers to help Dave on the tentative route and comforts him more directly on the intimate route. |
+| Return kiss after practice | D6 kissing practice | Use the intimate plan through D6; use the tentative plan to compare the first-kiss-only version. | After the first kiss, Dave pulls Orlando closer and kisses him back, giving you a choice between `Yes.` and `No.` The tentative route ends the scene after the first kiss. |
+| Direct comfort / kitchen response menu | D9 morning; D19 Orlando kitchen scene | Use the intimate or response-menu plan for D9. For D19 use the response-menu plan on the Orlando Route and continue to the kitchen after Dean’s date ends. | On D9 Orlando sees that Dave is close to breaking down, touches his face and asks if someone hurt him. If you kept the D19 menu, pick `I love you too.` to accept or `Stay quiet.` to turn him down. |
+| Challenging the Dean excuse | D15 A/B dream; D16 A/B morning; D16 Orlando event | Use the intimate or response-menu plan on Path A/B. The tentative plan gives the more reserved version. | In the D15 dream, Dave challenges Orlando for using Dean as an excuse and wonders if he loves Orlando too. Orlando’s distance hurts Dave the next morning. When the two talk later, Dave calls him out for bringing up Dean whenever they try to have a serious conversation. |
+| Direct / tentative D10 kiss | D10 night on Orlando’s Route | The intimate plan gives the more direct kiss, while the response-menu and tentative plans give the more hesitant one. | They kiss either way. On the intimate route Dave remembers the D6 practice kiss and feels this one means something different. In the tentative version Orlando asks Dave to close his eyes, and the kiss feels familiar if they’ve kissed before. Choosing `Hug.` on D7 also leads to a kiss, so that sense of familiarity alone doesn’t tell you whether you got the practice CG. |
+| Physical intimacy / automatic confession | D18 Orlando scene; two D19 Orlando scenes | Use the intimate plan. D18 also requires passing the D17 Vault check; D19 requires reaching the corresponding Orlando branches. | Dave takes Orlando’s hand and pulls him closer on D18. The two share another intimate moment on D19. Later in the kitchen, Orlando tells Dave he loves him and they become a couple automatically. |
 
 :::
 
@@ -42,9 +42,9 @@ See the [character choice guide](affection.md#complete-point-list) for dates and
 
 | Condition | Result |
 |---|---|
-| Intimate plan | Automatically accepts Orlando and enters romance. |
-| Response-menu plan | `I love you too.` accepts romance; `Stay quiet.` follows rejection. |
-| Automatic-rejection plan | Automatically follows the rejection branch. |
+| Intimate plan | Dave accepts Orlando’s confession automatically. |
+| Response-menu plan | Choose `I love you too.` to accept or `Stay quiet.` to turn him down. |
+| Automatic-rejection plan | Dave turns Orlando down without a menu. |
 
 :::
 
@@ -54,11 +54,11 @@ See the [character choice guide](affection.md#complete-point-list) for dates and
 
 | Replay target | Main story locations | Choices/checkpoints | Dialogue or story effect |
 |---|---|---|---|
-| Hot-tub kiss CG | D5 Dean Route hot tub | Use Dean’s D5 CG plan; the movie must be `Romance`. For the flirting-only version: skip D2 `Greenhouse.`, message Hoss on D3, skip D4 `Call for help.`, choose Hoss at D5 dinner, then `Do nothing` during the movie. | Dean interprets the movie as a hint, displays the hot-tub kiss CG, then offers a kiss confirmation. The CG appears first, so `No` still unlocks it. The flirting-only version has no formal kiss choice. |
-| Romance / friendship after the date | End of the D19 Dean date | On the Dean Route, compare the romance and friendship plans. Dean’s date on other character routes returns to friendship. | In the romance version, Dave says he wanted the date too and describes feelings close to love, leading to the relationship and intimacy scene. In the friendship version, Dave finds no sufficient romantic spark. |
-| Intimacy discussion and safety | D9 morning; D15 A/B dream; D16 A/B morning | Use Dean’s more-intimate-variations plan. The ordinary romance plan is more reserved on D9 and in the D15 dream, but D15 `Hold off.` also gives the D16 feeling of safety. The friendship plan gives the reserved version. | On D9 Dean distinguishes casual sex from intimacy with someone important. In the D15 dream Dave admits liking Dean very much. On D16 morning the embrace feels safe and soft, making Dave want to wake this way often. |
-| Feelings beyond ordinary liking | D10 night | Use the more-intimate-variations plan and pass the D10 Vault check. The ordinary romance plan omits this realization. | Dave realizes his feelings for Dean may exceed ordinary liking and thinks they should have a serious conversation later. |
-| `I appreciate you` | D18 post-meeting Dean scene | Use the more-intimate-variations plan and pass the D17 Vault check. The ordinary romance plan uses `I appreciate it`. | On D18 Dave says the more personal `I appreciate you`, explicitly anticipates the next day’s date, and initiates stronger kissing before they stop to rest. |
+| Hot-tub kiss CG | D5 Dean Route hot tub | Follow Dean’s D5 CG plan and pick `Romance` for the movie. For flirting only, skip `Greenhouse.` on D2, message Hoss on D3 and skip `Call for help.` on D4. On D5 choose Hoss at dinner and `Do nothing` during the movie. | Dean takes Dave’s movie choice as a hint, and the hot-tub kiss CG appears before the confirmation menu, so you still unlock it if you pick `No`. If they only flirt, you won’t get the kiss menu. |
+| Romance / friendship after the date | End of the D19 Dean date | On the Dean Route, compare the romance and friendship plans. Dean’s date on other character routes returns to friendship. | If Dave returns Dean’s feelings, he says he was looking forward to the date too and what he feels is close to love. Once they start dating, they share an intimate scene. On the friendship route, Dave feels the date lacked a spark. |
+| Intimacy discussion and safety | D9 morning; D15 A/B dream; D16 A/B morning | Use Dean’s more-intimate-variations plan. The ordinary romance plan is more reserved on D9 and in the D15 dream, but D15 `Hold off.` also gives the D16 feeling of safety. The friendship plan gives the reserved version. | On D9 Dean talks about the difference between casual sex and being intimate with someone who matters to him. In the D15 dream, Dave admits how much he likes Dean. The next morning he feels so safe in Dean’s arms that he wants to wake up like this more often. |
+| Feelings beyond ordinary liking | D10 night | Use the more-intimate-variations plan and pass the D10 Vault check. The ordinary romance plan omits this realization. | Dave wonders if he’s starting to feel more than fondness for Dean and thinks they should sit down for a serious talk. |
+| `I appreciate you` | D18 post-meeting Dean scene | Use the more-intimate-variations plan and pass the D17 Vault check. The ordinary romance plan uses `I appreciate it`. | Dave makes it personal with `I appreciate you`. He tells Dean he’s looking forward to their date the next day and deepens the kiss before they stop to rest. |
 
 :::
 
@@ -68,8 +68,8 @@ See the [character choice guide](affection.md#complete-point-list) for dates and
 
 | Condition | Result |
 |---|---|
-| Romance plan | Automatically begins romance and intimacy, with no final confirmation menu. |
-| Friendship plan | The date lacks a romantic spark; no relationship begins. |
+| Romance plan | Dave returns Dean’s feelings and the intimate scene follows without another choice. |
+| Friendship plan | Dave feels no spark on the date and the two stay friends. |
 
 :::
 
@@ -79,12 +79,12 @@ See the [character choice guide](affection.md#complete-point-list) for dates and
 
 | Replay target | Main story locations | Choices/checkpoints | Dialogue or story effect |
 |---|---|---|---|
-| Asking for a hug / trust dialogue | D9 morning; D9 night Tyson event; D19 relationship check | Use the D19 response-menu plan, choosing Dean as the D9 companion. | On D9 morning Dave directly asks for a hug and Tyson stays to comfort him. At night Tyson explains his trust, sensitivity during brushing, and relationship to his wolf identity. This plan offers `I love you.` / `...` on D19. |
-| Being together at home / love and brotherhood | D9 night; D15 A/B; D16 A/B morning; D18 Tyson scenes | Use the response-menu plan, but choose `Tyson.` as the D9 companion; keep D15 `'Tyson'.`. | On D9 night Dave says being together at home may matter more than the mansion. In the D15 dream he says he loves Tyson and nearly says it again after waking. On D16 morning he considers the attachment romantic; D18 expands the conflict between family and romance. The intimate plan uses the more direct near-confession on D9 night. |
-| Shared loss of a father | D9 morning | Use the intimate plan, changing only D2 to `You could use a shower.` and the D3 message to Hoss; choose Dean as the D9 companion. | On D9 morning Dave says he wants his father. Tyson gives a fuller hug and admits Dave’s father was almost his own father too, making their shared loss explicit. |
-| Wanting fatherly advice | D9 Tyson character event | Use the preceding plan, but choose `Tyson.` as the D9 companion. This choice occurs after morning comfort. | The D9 character discussion about Dave’s father adds a short admission that Tyson also wishes he had fatherly advice. The preceding plan omits this extra dialogue. |
-| Near-confession / more direct attraction | D9 night; D10 Tyson investigation; D16 A/B Tyson event | Use the intimate plan, changing only D2 to `You could use a shower.`. Keep Tyson as the D3 message recipient and D9 companion. | On D9 night Dave nearly confesses and wants Tyson even if the relationship hurts him. On D10 Tyson asks Dave to promise to stay happy; D16 adds more direct attraction, relationship anxiety, emotional openness, and `As something more.`. |
-| Stronger intimacy / automatic confession | D18 Tyson scenes; D19 Tyson Route | Use the intimate plan through D18–D19. The response-menu plan gives the more reserved version. | D18 adds stronger gazes, touches, hugs, and romantic context. On D19 Dave calls Tyson special more directly and automatically reciprocates, entering romance and the subsequent intimacy scene. |
+| Asking for a hug / trust dialogue | D9 morning; D9 night Tyson event; D19 relationship check | Use the D19 response-menu plan, choosing Dean as the D9 companion. | On the morning of D9 Dave asks for a hug and Tyson stays to comfort him. That night Tyson talks about trust, why he’s sensitive to brushing and what being a wolf means to him. On D19 you can choose `I love you.` or `...` |
+| Being together at home / love and brotherhood | D9 night; D15 A/B; D16 A/B morning; D18 Tyson scenes | Use the response-menu plan, but choose `Tyson.` as the D9 companion; keep D15 `'Tyson'.`. | That night Dave says spending time together at home might matter more than the mansion. In the D15 dream he tells Tyson he loves him and almost says it again when he wakes. The next morning he wonders if what he feels is romantic. On D18 he struggles with seeing Tyson as both family and a possible partner. The intimate plan brings Dave closer to confessing on D9. |
+| Shared loss of a father | D9 morning | Follow the intimate plan, but choose `You could use a shower.` on D2 and message Hoss on D3. After the morning scene, pick Dean as your D9 companion to compare with the next row. | When Dave says he wants his father, Tyson hugs him tighter and admits that Dave’s father was almost a father to him too. They talk openly about the loss they share. |
+| Wanting fatherly advice | D9 Tyson character event | Use the preceding plan, but choose `Tyson.` as the D9 companion. This choice occurs after morning comfort. | When they talk about Dave’s father, Tyson admits he wishes he could get some fatherly advice too. The choices in the previous row skip those lines. |
+| Near-confession / more direct attraction | D9 night; D10 Tyson investigation; D16 A/B Tyson event | Use the intimate plan, changing only D2 to `You could use a shower.`. Keep Tyson as the D3 message recipient and D9 companion. | That night Dave nearly confesses that he wants Tyson even if it hurts. On D10 Tyson asks Dave to promise he’ll stay happy. On D16 the two are more open about attraction and their worries about the relationship. You can choose `As something more.` |
+| Stronger intimacy / automatic confession | D18 Tyson scenes; D19 Tyson Route | Use the intimate plan through D18–D19. The response-menu plan gives the more reserved version. | On D18 the two hold each other’s gaze longer and share more touches and hugs. Dave tells Tyson how special he is on D19 and automatically returns his feelings. They become a couple and share an intimate scene. |
 
 :::
 
@@ -94,9 +94,9 @@ See the [character choice guide](affection.md#complete-point-list) for dates and
 
 | Condition | Result |
 |---|---|
-| Intimate plan | Automatically reciprocates and enters romance and intimacy. |
-| Response-menu plan | `I love you.` accepts romance; `...` remains quiet and retains brotherhood. |
-| Automatically-staying-brothers plan | Automatically rejects romance and sees Tyson as a beloved brother. |
+| Intimate plan | Dave returns Tyson’s feelings automatically and the intimate scene follows. |
+| Response-menu plan | Choose `I love you.` to accept or `...` to stay silent and remain brothers. |
+| Automatically-staying-brothers plan | Dave automatically turns down romance and sees Tyson as a brother he loves. |
 
 :::
 
@@ -106,10 +106,10 @@ See the [character choice guide](affection.md#complete-point-list) for dates and
 
 | Replay target | Main story locations | Choices/checkpoints | Dialogue or story effect |
 |---|---|---|---|
-| Lunch response / awkward comfort | D6 lunch; D9 morning | The choice plan offers the D6 response menu; the reserved plan gives awkward D9 comfort. For Roswell’s automatic D6 kiss: skip D2 `Museum.`, message Hoss and ask Tyson in the D3 argument, choose D4 maze `Yeah.`, then `Nah.` back at the mansion and `Vacation`, followed by D6 `Nah.` → `Truth`. | D6 offers `Kiss him.`, `Hug him.`, and `Do nothing.`. The first two display the same kiss CG; the last avoids it. Roswell’s automatic-kiss version also displays the CG. The reserved plan gives awkward D9 morning comfort. |
-| Listening / relationship menu | D9 morning; D19 Roswell Route | Use Roswell’s romance/friendship choice plan. | On D9 Roswell notices Dave’s distress more quickly, sits beside him, and offers to listen, replacing the awkward comfort. D19 offers `Relationship` / `Friendship`. |
-| Sleeping closer / `I like you.` | D15 A/B night; D16 A/B morning; D16 Roswell event | Continue the choice plan with D15 `Agree.` and D16 `I like you.` on Path A/B. The reserved plan omits that option. | On D15 night Dave moves closer to sleep. On D16 morning he comforts Roswell after a nightmare and wonders whether this is love or deep friendship. The character event offers `I like you.` (with *you* emphasized); Roswell is visibly happy with that response. |
-| Automatically accepting romance | D19 Roswell Route | Use the choice plan and also enter `THE LOVERS` on D3; reach the final D19 conversation. | Dave says he cannot accept Roswell leaving before the relationship has truly begun, and automatically becomes his partner. |
+| Lunch response / awkward comfort | D6 lunch, D9 morning | Both the choice and reserved plans give you the D6 response menu. To see the version without a menu, skip `Museum.` on D2, message Hoss on D3 and side with Tyson at lunch. In the D4 maze, answer `Yeah.` Back at the mansion, answer `Nah.` and pick `Vacation`, then answer `Nah.` the first time Roswell asks on D6. Either reply to his follow-up works. Pick a card and answer `Truth`. | On D6 Dave initiates the kiss if you pick `Kiss him.` If you choose `Hug him.`, Roswell kisses Dave after the hug. Without a menu, Roswell also kisses Dave first. All three versions show the same CG. The reserved plan gives you the awkward attempt at comfort on the morning of D9. |
+| Listening / relationship menu | D9 morning; D19 Roswell Route | Use Roswell’s romance/friendship choice plan. | Roswell notices Dave’s distress sooner on D9, sits beside him and offers to listen. On D19 you can choose `Relationship` or `Friendship`. |
+| Sleeping closer / `I like you.` | D15 A/B night; D16 A/B morning; D16 Roswell event | Continue the choice plan with D15 `Agree.` and D16 `I like you.` on Path A/B. The reserved plan omits that option. | Dave moves closer to Roswell as they fall asleep on D15. In the morning, he comforts Roswell after a nightmare and wonders whether this is love or deep friendship. Roswell is delighted if you choose `I like you.` (with the emphasis on *you*). |
+| Automatically accepting romance | D19 Roswell Route | Use the choice plan and also enter `THE LOVERS` on D3; reach the final D19 conversation. | Dave says he can’t bear the thought of Roswell leaving before their relationship has even begun, and the two become a couple without a menu. |
 
 :::
 
@@ -119,25 +119,25 @@ See the [character choice guide](affection.md#complete-point-list) for dates and
 
 | Condition | Result |
 |---|---|
-| Automatic-romance plan | Automatically accepts Roswell and becomes his partner. |
-| Romance/friendship choice plan | `Relationship` accepts romance; `Friendship` retains friendship. |
-| Reserved plan | Automatically remains friendship. |
+| Automatic-romance plan | Dave accepts Roswell’s confession without a menu. |
+| Romance/friendship choice plan | Choose `Relationship` to date Roswell or `Friendship` to stay friends. |
+| Reserved plan | Dave and Roswell stay friends without a menu. |
 
 :::
 
 ### Hoss
 
-Hoss’s two kiss CGs come from scenes on different dates and should be checked separately.
+Check which of Hoss’s two kiss CGs you’re missing before you replay D8 or D19.
 
 ::: {.affection-difference-table .table-responsive .table-scroll-large}
 
 | Replay target | Main story locations | Choices/checkpoints | Dialogue or story effect |
 |---|---|---|---|
-| Pool date and flirting | D6 pool and lunch sequence | Use Hoss’s D8 CG plan. For reserved responses: D2 `Yoga?`, D3 message Dean, skip D4 `Stay.`, skip D5 `You can pick.` and both supportive performance responses, choose Dean at dinner and `Horror`, then choose Tyson on D6 and skip `Guys like me?` / `Neither.`. | On D6 Hoss treats their time more like a date and flirts openly, including saying he better understands Dean’s interest in Dave. The reserved version is more restrained. |
-| Formal D8 kiss / D9 concern | D8 morning; D8 room and hidden library; D9 morning and night | Complete the D8 CG plan before entering the library. For the late-kiss replay, change only D2 to `Yoga?` and the D3 message to Dean. | The CG plan gives a D8 morning cheek kiss, then a formal library kiss and CG, which later scenes remember. D9 adds concern, flirting, and wanting another kiss. The late-kiss plan skips the D8 library kiss and kisses Dave on D9 night, without unlocking the D8 CG. |
-| Romantic questions / relationship menu | D15 A/B; D16 A/B morning and Hoss event; D18; D19 | Use the D8–D19 relationship-menu plan; D15–D16 applies to Path A/B. | In the D15 dream Dave almost kisses Hoss; after waking Hoss kisses his forehead and asks him to resolve his feelings for Dean first. On D16 Dave directly asks about romantic interest; D18 hints someone else may be interested if Dean is not; D19 offers `Try dating.` / `Stay friends.`. |
-| Envying Tyson’s open concern | D10 Hoss investigation | Use the CG plan, confirming the formal D8 kiss. For the alternate dialogue, change only D8 to skip `Hold his hand`, D9 companion to Dean, and D9 night to `...want you to stay.`. | On D10, after a previous kiss, Hoss envies Tyson’s ability to openly care for Dave; the comparison plan emphasizes Tyson’s confidence in disregarding others’ opinions. If no kiss has occurred when this investigation is reached, Hoss gives Dave a first kiss in a separate scene; it still does not unlock the D8 CG. |
-| Automatic romance / relationship CG | D19 Hoss Route | Use Hoss’s automatic-romance plan, choosing both supportive D5 performance responses. | D19 adds more direct relationship discussion, begins romance automatically, and displays the relationship CG. This version has no accept/reject menu. |
+| Pool date and flirting | D6 pool and lunch sequence | Use Hoss’s D8 CG plan. For reserved responses: D2 `Yoga?`, D3 message Dean, skip D4 `Stay.`, skip D5 `You can pick.` and both supportive performance responses, choose Dean at dinner and `Horror`, then choose Tyson on D6 and skip `Guys like me?` / `Neither.`. | Hoss treats their time together more like a date. He flirts openly and says he can see why Dean likes Dave. With the other choices, he holds back. |
+| Formal D8 kiss / D9 concern | D8 morning; D8 room and hidden library; D9 morning and night | Complete the D8 CG plan before entering the library. For the late-kiss replay, change only D2 to `Yoga?` and the D3 message to Dean. | On D8 Hoss kisses Dave on the cheek in the morning, then kisses him in the library, where the CG appears. On D9 he shows concern for Dave, flirts and wants to kiss him again. If you follow the late-kiss plan, they skip the library kiss. Their kiss on the night of D9 won’t unlock the D8 CG. |
+| Romantic questions / relationship menu | D15 A/B; D16 A/B morning and Hoss event; D18; D19 | Use the D8–D19 relationship-menu plan; D15–D16 applies to Path A/B. | Dave almost kisses Hoss in the D15 dream. When Dave wakes, Hoss kisses his forehead and asks him to sort out his feelings for Dean first. On D16 Dave asks Hoss if he likes him romantically. D18 hints that if Dean isn’t pursuing Dave, someone else might be. On D19 you can pick `Try dating.` or `Stay friends.` |
+| Envying Tyson’s open concern | D10 Hoss investigation | Save after the D8 library kiss, before the hand-holding choice. Follow the CG plan first, then reload and choose `Follow quietly` instead of `Hold his hand`. Pick Dean as your D9 companion and choose `...want you to stay.` that night. | On the CG plan, Hoss envies how openly Tyson cares for Dave. With the alternate choices, he focuses on Tyson’s confidence in ignoring what others think. If they still haven’t kissed by this investigation, Hoss first kisses Dave in another scene. You still won’t get the D8 CG. |
+| Automatic romance / relationship CG | D19 Hoss Route | Use Hoss’s automatic-romance plan, choosing both supportive D5 performance responses. | They talk more openly about their feelings, start dating automatically and unlock the relationship CG. There’s no menu to turn Hoss down. |
 
 :::
 
@@ -147,9 +147,9 @@ Hoss’s two kiss CGs come from scenes on different dates and should be checked 
 
 | Condition | Result |
 |---|---|
-| Automatic-romance plan | Automatically begins romance and displays the D19 relationship CG. |
-| D8–D19 relationship-menu plan | `Try dating.` begins romance and displays the D19 CG; `Stay friends.` retains friendship. |
-| Automatic-friendship replay | Automatically remains friendship. |
+| Automatic-romance plan | The two start dating automatically and you get the D19 relationship CG. |
+| D8–D19 relationship-menu plan | Choose `Try dating.` for romance and the D19 CG, or `Stay friends.` for friendship. |
+| Automatic-friendship replay | Dave and Hoss stay friends without a menu. |
 
 :::
 
@@ -160,13 +160,13 @@ Hoss’s two kiss CGs come from scenes on different dates and should be checked 
 | CG | Actual requirement | Meaning |
 |---|---|---|
 | D8 hidden-library kiss CG | Hoss Route; follow the D8 CG plan and see the formal kiss | CG displayed in the D8 library scene |
-| D19 Hoss relationship CG | A successful D19 relationship | Available through automatic romance or accepting with `Try dating.` |
+| D19 Hoss relationship CG | Start dating Hoss on D19 of his Route | You get the CG whether Dave accepts automatically or you choose `Try dating.` |
 
 :::
 
-If no formal kiss occurs in the D8 library, a D9 night kiss can still happen and be remembered later, but it does not unlock the D8 CG. See the [Hoss choice guide](affection.md#tabset-1-5) for the replay plan.
+If you missed the D8 library kiss, Hoss may still kiss Dave on the night of D9. Later scenes remember that kiss, but you’ll need an earlier save for the D8 CG. See the [Hoss choice guide](affection.md#tabset-1-5) for the replay steps.
 
-For coordinates and the earliest normal display locations, see [CG Gallery Completion Index](../collectibles/gallery.md).
+To find each CG’s row and column and the first scene where it appears, see [CG Gallery Completion Index](../collectibles/gallery.md).
 
 ### Sal
 
@@ -174,10 +174,10 @@ For coordinates and the earliest normal display locations, see [CG Gallery Compl
 
 | Replay target | Main story locations | Choices/checkpoints | Dialogue or story effect |
 |---|---|---|---|
-| Reserved looks and comfort | D8; D9 morning | Use Sal’s reserved plan; the intimate plan gives more direct D9 comfort. | D8 adds brief eye contact and a restrained response. On the reserved plan’s D9 morning, Sal notices Dave has something on his mind and explains he came to check on him, but remains reserved. |
-| Accepted hug / more intimate dialogue | D9 morning and Sal event; D9 night; D15 A/B; D16 A/B; D18; D19 | Use the intimate or relationship-menu plan. On D9 keep the specified Uno choice before choosing `Approach.`. | Sal asks more directly why Dave is upset, expands the Abi discussion, and accepts `Approach.` as a hug. He also stays overnight in other versions, but the invitation and cuddle dialogue differ. D15–D18 adds physical closeness, acceptance of Dave’s imperfections, and conflict over whether loving Dave betrays Dean. The D19 menu plan offers `Romantic` / `Platonic`. |
-| Brief admission of liking someone | D11 A/B Sal dialogue | Use the reserved plan, changing only D9 night to `...want to talk more?`, then replay D11 A/B. The intimate and relationship-menu plans also include it. | Sal admits liking someone, having realized it recently and still finding it difficult, without identifying the person. The reserved plan with D9 `...want to cuddle?` omits this short answer. |
-| Automatically accepting a date | D19 Sal sequence | Use Sal’s intimate plan and reach the final D19 sequence. | An injured Sal arrives in the relevant scene; later he explicitly admits his attraction to Dave and asks about dating after leaving the mountain. Dave automatically accepts. |
+| Reserved looks and comfort | D8; D9 morning | Use Sal’s reserved plan; the intimate plan gives more direct D9 comfort. | On D8 they briefly meet each other’s eyes and hold back. The next morning Sal notices something’s bothering Dave and says he came to check on him. He won’t press the issue if Dave doesn’t want to talk. |
+| Accepted hug / more intimate dialogue | D9 morning and Sal event; D9 night; D15 A/B; D16 A/B; D18; D19 | Use the intimate or relationship-menu plan. On D9 keep the specified Uno choice before choosing `Approach.`. | Sal asks Dave directly why he’s upset and they talk more about Abi. Sal accepts the hug when you choose `Approach.` He can stay over in other versions too, but the invitation and the conversation about cuddling differ. From D15 to D18 the two grow physically closer. Sal accepts Dave’s imperfections but wonders whether loving him would betray Dean. The menu plan offers `Romantic` or `Platonic` on D19. |
+| Brief admission of liking someone | D11 A/B Sal dialogue | Use the reserved plan, changing only D9 night to `...want to talk more?`, then replay D11 A/B. The intimate and relationship-menu plans also include it. | Sal admits he likes someone but won’t say who. He’s only just realized it and is still struggling with it. You’ll miss these lines if you choose `...want to cuddle?` on D9 in the reserved plan. |
+| Automatically accepting a date | D19 Sal sequence | Use Sal’s intimate plan and reach the final D19 sequence. | After arriving injured, Sal tells Dave how he feels and asks if he’d like to go out once they’re off the mountain. Dave says yes without a menu. |
 
 :::
 
@@ -187,9 +187,9 @@ For coordinates and the earliest normal display locations, see [CG Gallery Compl
 
 | Condition | Result |
 |---|---|
-| Intimate plan | Automatically accepts the invitation and begins romance. |
-| Relationship-menu / reserved plan | `Romantic` accepts romance; `Platonic` retains a platonic relationship. |
-| Automatic-platonic plan | Emphasizes close friendship and retains a platonic relationship. |
+| Intimate plan | Dave automatically accepts the date and they become a couple. |
+| Relationship-menu / reserved plan | Pick `Romantic` to date Sal or `Platonic` to keep things platonic. |
+| Automatic-platonic plan | The two stay close friends without a menu. |
 
 :::
 
@@ -197,7 +197,7 @@ For coordinates and the earliest normal display locations, see [CG Gallery Compl
 ::: {.callout-warning}
 ## Intimacy is not a fixed relationship rank
 
-A hug, kiss, or overnight stay does not by itself mean romance. Keep earlier menus consistent when replaying variations, and confirm the actual relationship through the D19 response.
+Even if the two hug, kiss or spend the night together, they may still end up as friends. Check Dave’s response on D19 to see whether they become a couple, and keep the rest of the plan’s choices the same when replaying a scene.
 :::
 
 ## Related guides
