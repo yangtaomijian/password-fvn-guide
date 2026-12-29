@@ -10,7 +10,7 @@
       if (!raw) return null;
       const saved = JSON.parse(raw);
       if (typeof saved?.body === 'string' && Number.isFinite(saved.expires) &&
-          saved.expires > Date.now()) return {body:saved.body};
+          saved.expires > Date.now()) return {body:(typeof saved.localText==="string" && Array.isArray(saved.ranges) ? saved.localText : saved.body),ranges:saved.ranges};
       localStorage.removeItem(key);
     } catch { /* Storage can be disabled or contain an unreadable record. */ }
     return null;
@@ -78,8 +78,8 @@
           localStorage.removeItem(state.draftKey);
           info.textContent = '';
         } else {
-          localStorage.setItem(state.draftKey, JSON.stringify({body, expires:Date.now() + week}));
-          info.textContent = en ? 'Only the text is saved on this device for 7 days.' : '本机只保留草稿文字，保存 7 天。';
+          localStorage.setItem(state.draftKey, JSON.stringify({...bodyInput.fx.pack(), expires:Date.now() + week}));
+          info.textContent = en ? 'Draft text and formatting stay on this device for 7 days.' : '草稿文字和格式在本机保留 7 天。';
         }
         label(state.opener, state.activeTarget, !discard.hidden);
       } catch {

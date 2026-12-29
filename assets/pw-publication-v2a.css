@@ -623,3 +623,29 @@ body footer.footer .pw-carambi-link:is(:hover, :focus-visible) {
   body #pw-page-toc-panel #TOC a.guide-toc-parent { color: var(--pw-heading) !important; font-weight: 650; border-left-color: var(--pw-accent) !important; }
 }
 body #pw-page-toc-panel #TOC .guide-toc-branch-toggle[hidden] { display: none !important; }
+
+/* Extend both layers beneath floating mobile browser controls. Equal padding
+   keeps the panel's last item above the controls at the end of the scroll. */
+@media (max-width: 991.98px) and (hover: none) {
+  :root { --drawer-bleed: max(96px, 100lvh - 100dvh); }
+  body #quarto-sidebar.show:has(.pw-nav-language),
+  #quarto-sidebar-glass.show {
+    bottom: calc(-1 * var(--drawer-bleed)) !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  body #quarto-sidebar.show:has(.pw-nav-language) {
+    padding-bottom: calc(var(--drawer-bleed) + 0px) !important;
+  }
+}
+@media (max-width: 767.98px) and (hover: none) {
+  html body.pw-mobile-toc-enabled #pw-page-toc-panel,
+  body .pw-mobile-toc-backdrop {
+    bottom: calc(-1 * var(--drawer-bleed)) !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  html body.pw-mobile-toc-enabled #pw-page-toc-panel {
+    padding-bottom: calc(var(--drawer-bleed) + 1rem) !important;
+  }
+}
