@@ -48,7 +48,7 @@ D8 的选择不会立即改变画面和存档里的字母线，要等相关事�
 
 从 Path C 出发，可能走到 C、D 或 E 结局。如果从 Path D 出发，Oswin 已经死亡，后续只能走向 D 或 E，无法回到 C。
 
-如果 D11 在泳池边连续两次选了 **Kill Sal.**，D14 就不会出现救援菜单，Path C 和 Path D 都会走向 Path E 结局。若 Sal 还活着，按下表查救援结果。
+如果 D11 在泳池边连续两次选了 **Kill Sal.**，D14 就不会出现救援菜单，Path C 和 Path D 都会走向 Path E 结局。下表仅适用于 Sal 还活着的情况。
 
 ::: {.d14-result-table .table-responsive}
 

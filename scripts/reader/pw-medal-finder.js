@@ -64,9 +64,9 @@
   panel.append(grid,controls);
   const help = node('details','help');
   const hint = node('div','hint',tr(
-    '在主菜单打开后记，从背景资料（LORE）第一项往下数，已解锁的也算。若刚拿到的奖牌仍显示问号，先保存并重启游戏。若还没有后记入口，请先查看解锁条件。',
-    'Open Compendium → LORE from the main menu. Count from the top, including unlocked entries. If a new medal still shows question marks, save and restart the game. If the Compendium is missing, check the unlock requirements below.'));
-  hint.append(link(tr('后记说明','Compendium guide'),'compendium.html'));
+    '从主菜单「后记」里的背景资料（LORE）第一项往下数，已解锁的也算在内。刚拿到的奖牌若仍显示问号，先保存并重启游戏。',
+    'In the main menu’s Compendium → LORE list, count from the top, including unlocked entries. If a new medal still shows question marks, save and restart the game.'));
+  hint.append(link(tr('后记解锁条件','Compendium unlock requirements'),'compendium.html'));
   help.append(node('summary','',tr('格位怎么看？','How to count slots')),hint);
   const answer = node('div','answer');
   answer.id = 'pw-medal-answer';
@@ -144,16 +144,16 @@
       tip = tr('同一角色线的 D16 A/B 盘点也能补记，不必重走 D9。','It counts on D9. A save on the same route before the D16 medal review on Path A or B also works.');
 
     } else if (name==='Gemini') {
-      tip = tr('只见过半枚还不算。D25 自动合成，不必重走 Tyson 线。','Seeing one half does not count. The halves join on D25 with any partner.');
+      tip = tr('只见过半枚时不会记入后记，要等到 D25 两半自动合成才算拿到，不必重走 Tyson 线。','The medal counts once the two halves join automatically on D25, regardless of your partner.');
     } else if (name==='Scorpio') {
       tip = tr('即使当场没说出星座名称，也已经记录。','It counts even though the sign is not named in that scene.');
     } else if (ending) {
-      tip = tr('十二枚的检定在 Path A 结局后。若最后一枚在别处补齐，还要再走一次 Path A 结局。','The full set is checked after the Path A ending. If you finish the set elsewhere, play through that ending again.');
+      tip = tr('游戏在 Path A 结局后检查十二枚奖牌是否齐全，若最后一枚是在别处补的，就得再走一次 Path A 结局。','The game checks for all twelve medals after the Path A ending, so if you finish the set elsewhere, play through that ending again.');
     }
     if(indices.length===2){
       record.textContent=tr('金牛座、水瓶座 · Path A 或 B · D16','Taurus & Aquarius · Path A or B · D16');
-      save=tr('读 D16 盘点前的存档，看完这段剧情就能记下两枚奖牌。','Load a save before the D16 medal review. Finish it once to register both medals.');
-      tip=tr('D4 和 D7 是发现日，不用分别重跑。','D4 and D7 are discovery dates. You can skip replaying those days.');
+      save=tr('读 D16 盘点前的存档，看完这段剧情就能记下两枚奖牌。','Load a save before the D16 medal review and finish the scene to register both medals.');
+      tip=tr('D4 和 D7 是发现日，不用分别重跑。','D4 and D7 are just the discovery dates, so you can skip replaying those days.');
     }
     const group=node('div','group');
     const actions=node('div','actions');

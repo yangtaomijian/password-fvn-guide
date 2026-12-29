@@ -6,7 +6,7 @@ toc: true
 
 Some clues appear before you reach the Vault, but many turn up in Bad Ending dialogue. Once you’ve found a clue, use **Resonate?** to return to the earlier check and try again with what you’ve learned.
 
-Look up your current story day to find the corresponding hint for the four main checks in b0.85.
+Four password checks affect the main story in b0.85.
 
 1. D4 or D6, depending on the character Route
 2. D7
@@ -20,7 +20,7 @@ Path P has a separate final password. The D1 and D3 inputs are optional, and whi
 
 The hints for the four main checks never spell out the answers, but opening Tier 3 for Path P reveals the full password.
 
-Start with Tier 1 and open the next tier only if you need another clue. Each `_` in a letter pattern stands for one hidden letter.
+Each `_` in a letter pattern stands for one hidden letter.
 
 Each of the four main checks and the final Path P prompt takes a single English word. Capitalization doesn’t matter, but the spelling must match.
 :::

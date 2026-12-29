@@ -57,7 +57,7 @@
   root.append(summary);
   const selected=new Map(), items=[], groups=[];
   const panel=el('div','panel'), left=el('div','left'), right=el('div','right');
-  const intro=el('div','intro',t('对照游戏画廊点选空格。记不清位置时，可以显示场景名，先找旁边已解锁的图。','Select the missing slots in the same layout as the game. To find a gap, show scene names and search for a picture beside it.'));
+  const intro=el('div','intro',t('记不清空格的位置时，可以显示场景名，搜索旁边已解锁的画面。','If you’re unsure where a gap is, show scene names and search for an image next to it.'));
   const reveal=el('label','show');
   const toggle=el('input','toggle');
   toggle.type='checkbox';
@@ -106,14 +106,14 @@
   const status=el('strong','status');
   status.setAttribute('aria-live','polite');
   const result=el('div','results');
-  const empty=el('div','empty',t('选中后按剧情日期排列，可在这里展开获取条件。','Your picks will appear here in story order. Expand a scene for its requirements.'));
+  const empty=el('div','empty',t('按剧情日期排列','In story order'));
   const clear=btn('clear',t('全部清空','Clear all'),()=>{
     selected.clear();
     for(const x of items)x.expanded=false;
     paint();
     groups.find(g=>!g.board.hidden).button.focus();
   });
-  const tip=el('div','tip',t('同一天的场景可能分属不同路线。点行列链接可查看附近的对白（含剧透）。','Scenes on the same day may require different routes. Follow a row and column link for nearby dialogue (spoilers).'));
+  const tip=el('div','tip',t('同一天的场景可能分属不同路线，行列链接中的对白含剧透。','Scenes on the same day may require different routes. The dialogue linked from each slot contains spoilers.'));
   const postNote=el('div','tip',t('* 这条路线在结局后重新从 D1 计日。','* On this route, the day count restarts at D1 after an ending.'));
   const lastNote=el('div','tip',t('解锁 Trauma 最后一格还需集齐 Memories 前 47 张。','The last Trauma slot also requires the first 47 images in Memories.'));
   const position=item=>t('第 '+item.r+' 行第 '+item.c+' 列','Row '+item.r+', column '+item.c);
@@ -213,7 +213,7 @@
       header.append(el('span','day',item.day.label),link);
       const notes=el('div','notes');
       const condition=el('div','condition',item.day.unlock ||
-        t('索引只列了日期，点行列链接可查看附近的对白。','The index lists only the day. Follow the row and column link for nearby dialogue.'));
+        t('索引里只有日期，附近的对白见行列链接。','Only the day is listed here. The slot links to the surrounding dialogue.'));
       notes.append(el('strong','scene',item.day.scene),condition);
       const show=btn('single',t('查看条件（含剧透）','Show requirements (spoilers)'),()=>{
         item.expanded=!item.expanded;

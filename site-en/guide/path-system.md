@@ -49,7 +49,7 @@ Both Paths C and D lead to the D14 rescue, but you only choose between **Save Be
 
 From Path C, you can finish on C, D or E. From Path D, only D and E are possible because Oswin has already died.
 
-If you chose **Kill Sal.** twice at the pool on D11, you won’t get the rescue menu on D14. Both C and D lead to the Path E ending in that case. If Sal is still alive, use the table below.
+If you chose **Kill Sal.** twice at the pool on D11, the rescue menu won’t appear on D14 and both C and D lead to the Path E ending. The outcomes below apply only if Sal is still alive.
 
 ::: {.d14-result-table .table-responsive}
 

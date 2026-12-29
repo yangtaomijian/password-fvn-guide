@@ -111,7 +111,7 @@ You can only enter one name on D1, but the D3 Easter egg works independently. Se
 
 ## Character choice guide {#complete-point-list}
 
-Start with the plan for the outcome you want. Each character’s table lists alternatives by day and tells you when they appear. Pick just one option from each menu.
+Each character’s table lists alternative choices by day and the conditions for each. You can pick only one option per menu.
 
 In the Use column, **Pick** marks a choice you make, **Auto** an event that happens on its own, **Egg** an optional Easter egg and **Back** a place to check for a CG. If you missed it, you may need an earlier save.
 

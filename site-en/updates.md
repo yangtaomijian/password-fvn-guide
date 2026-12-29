@@ -38,6 +38,7 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 - In the [Gallery](collectibles/gallery.md), select several gaps to see how to unlock each scene by story day. If you’re unsure which slot is missing, turn on **Show scene names and unlock requirements (spoilers)** and search for a scene next to it.
 - Select your missing [medals](collectibles/medals.md) to see which ones you can pick up together and which require separate character routes.
+- The [medal guide](collectibles/medals.md) now distinguishes finding a medal from having it appear in the Compendium. For example, Aquarius (D4) and Taurus (D7) both count at the D16 review on Path A or Path B.
 
 ### <time datetime="2026-12-29">29 December 2026</time> {#reader-tools}
 

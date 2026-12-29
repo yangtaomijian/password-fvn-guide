@@ -4,7 +4,7 @@ description: "How to collect all twelve zodiac medals and unlock the Path P sequ
 toc: true
 ---
 
-The twelve zodiac medals carry over between saves and playthroughs. Keep reading after `PATH A: END` appears. The game checks each medal during the conversation that follows and continues into Path P if you have all twelve.
+The twelve zodiac medals carry over between saves and playthroughs. During the conversation after `PATH A: END`, the game checks each medal and continues into Path P if you have all twelve.
 
 A Compendium date can mark the day someone found the medal, the day someone identified its sign, or the day the game recorded it.
 
@@ -15,7 +15,7 @@ A Compendium date can mark the day someone found the medal, the day someone iden
 ::: {.callout-warning}
 ## Spoilers
 
-This page reveals medal locations, several character-route scenes, and parts of the Path A and Path B endings.
+Spoilers for medal locations, several character routes and parts of the Path A and Path B endings.
 :::
 
 ## Key rules

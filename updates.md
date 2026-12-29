@@ -38,6 +38,7 @@ b0.7 和 b0.85 的差异见[版本档案](versions/b085-changes.md)。
 
 - 在[画廊](collectibles/gallery.md)里可以一次选中多个空格，按剧情日期查看获取条件。记不清空格的位置时，勾选「显示场景名和获取条件（含剧透）」，搜一下相邻场景的角色名或关键词，就能对照找到空格。
 - 在[奖牌页](collectibles/medals.md)选出缺少的几枚奖牌，就能看到哪些可以一起补、哪些要分开走不同的角色线。
+- [奖牌页](collectibles/medals.md)区分了发现奖牌和游戏记下奖牌的时间。比如 D4 找到的水瓶座和 D7 找到的金牛座，都要等到 Path A 或 Path B 的 D16 盘点才会记入进度。
 
 ### <time datetime="2026-12-29">2026 年 12 月 29 日</time> {#reader-tools}
 

@@ -4,9 +4,9 @@ description: "Removed route branches and route-related differences between Passw
 toc: true
 ---
 
-If you can’t find a choice from an older guide in b0.85, check whether it belonged to a b0.7 branch that’s since been removed.
+Some choices from older guides no longer appear in b0.85. In b0.7, some of them could end a run early, while others only changed what you saw on the way to a Bad Ending.
 
-This page covers choices that could end a run early or change what you saw on the way to a Bad Ending. The other archives cover passwords, replays, and broader story changes.
+The other archives cover passwords, replays and broader story changes.
 
 ::: {.callout-warning}
 ## Historical reference only

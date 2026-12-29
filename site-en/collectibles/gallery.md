@@ -4,9 +4,7 @@ description: "The Memories and Trauma grid order, earliest appearance dates, and
 toc: true
 ---
 
-Find a missing CG in the Password b0.85 Gallery by matching the pictures beside the empty slot, or look it up by row and column.
-
-The Gallery has two tabs.
+In either tab of the Password b0.85 Gallery, you can identify a missing CG by its row and column or by the images next to the empty slot.
 
 - **Memories** contains 72 character and story CGs.
 - **Trauma** contains 28 images of deaths and other traumatic events.
@@ -28,7 +26,7 @@ For example:
 - Memories row 12, column 1 shows Dave brushing Tyson.
 - Trauma row 4, column 3 shows the folded note from D11.
 
-You can also look up the scene name in the grid, then check the trigger index below for the date, route and nearby dialogue.
+The grid lists scene names, while the trigger index gives the date, route and nearby dialogue for each scene.
 :::
 
 ## Unlock mechanics
