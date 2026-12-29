@@ -37,6 +37,7 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 ### <time datetime="2026-12-29">29 December 2026</time> {#reader-tools}
 
+- **Link previews**　Hover over a link marked with a small note icon to see when a medal counts or how to find a missing CG. On a touchscreen, tap once to preview and again to open the link.
 - **Reading and navigation**　On your phone, tap the gear to switch between light, dark and system themes. On a guide page you can also adjust text size and line spacing. On desktop you can change the column width. The page contents now show which sections belong together.
 - **Bookmarks and search**　To save or share a paragraph on your phone, open **Library**, choose **Bookmark or share a passage**, then tap the icon beside the paragraph. You can copy the link with or without its title or use your device’s share menu if available.
 - Guide search recognises common aliases and Traditional Chinese characters. Results are grouped by page. Expand a result to see other matches or use **Filter** to narrow the list. If nothing matches, try one of the suggested terms.

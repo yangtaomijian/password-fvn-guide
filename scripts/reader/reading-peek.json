@@ -1,0 +1,538 @@
+{
+  "cards": {
+    "collectibles-medals": [
+      "collectibles/medals.html",
+      "后记 · LORE",
+      "后记里的日期怎么看？",
+      "有的日期对应首次发现，有的对应游戏正式记录奖牌的时间。先查这枚奖牌的记录条件，再决定从哪一天读档。"
+    ],
+    "mechanics-medal-persistence": [
+      "mechanics/medal-persistence.html",
+      "持久进度",
+      "读旧档会丢奖牌吗？",
+      "游戏会跨存档保留已记录的奖牌。如果刚拿到的奖牌在后记里仍显示为问号，可以先重启游戏再看。"
+    ],
+    "mechanics-affection": [
+      "mechanics/affection.html",
+      "攻略速查",
+      "好感度在哪里看？",
+      "游戏没有显示总分。想回看某段互动，先按角色和日期找前置选择，再从那之前的存档比较。"
+    ],
+    "guide-path-system": [
+      "guide/path-system.html",
+      "攻略速查",
+      "角色线和字母线怎么区分？",
+      "D4 选搭档确定角色线。查字母线时，另看 D8 的选择和之后的密码检定。"
+    ],
+    "guide-password-hints": [
+      "guide/password-hints.html",
+      "攻略速查",
+      "只想要一点提示？",
+      "先按遇到检定的日期找对应段落，从第一层提示开始。看到足够的线索就可以停下。"
+    ],
+    "mechanics-medal-persistence-2": [
+      "mechanics/medal-persistence.html",
+      "持久进度",
+      "找到奖牌时还没记录？",
+      "水瓶座和金牛座分别在 D4、D7 出现，要到 D16 的 A/B 盘点才会记录。不用为了这两枚重跑发现日。"
+    ],
+    "collectibles-gallery": [
+      "collectibles/gallery.html",
+      "画廊 · CG",
+      "先记页签，再看行列",
+      "Memories 和 Trauma 分开定位。如果图片已解锁，但总数没变，先重启游戏再检查。"
+    ],
+    "collectibles-compendium": [
+      "collectibles/compendium.html",
+      "后记 · 追加场景",
+      "回放结束后仍上锁？",
+      "先检查上一段有没有播放到结尾。中途点 End Replay 会提前退出，再次查看前也可以先重启游戏。"
+    ],
+    "mechanics-affection-differences": [
+      "mechanics/affection-differences.html",
+      "攻略速查",
+      "想看同一段对话的另一种反应？",
+      "先按角色找前置互动，再回到互动前的存档比较。D19 的恋爱和友情结果也单独列出。"
+    ],
+    "en-collectibles-medals": [
+      "en/collectibles/medals.html",
+      "Compendium · LORE",
+      "What do the dates in Lore mean?",
+      "Some dates mark when you first see a medal, others when the game records it. Check what counts for that medal before choosing a save."
+    ],
+    "en-mechanics-medal-persistence": [
+      "en/mechanics/medal-persistence.html",
+      "Medal progress",
+      "Will I lose medals if I load an earlier save?",
+      "The game keeps medals it has recorded across saves. If Lore still shows a question mark for a new medal, restart the game and check again."
+    ],
+    "en-mechanics-affection": [
+      "en/mechanics/affection.html",
+      "Quick reference",
+      "Where is the affection score?",
+      "There’s no visible total. Find the earlier choice by character and day, then compare the scene from a save before it."
+    ],
+    "en-guide-path-system": [
+      "en/guide/path-system.html",
+      "Quick reference",
+      "Character route or lettered path?",
+      "Your Day 4 partner sets your character route. For a lettered path, look at the Day 8 choice and later password checks."
+    ],
+    "en-guide-password-hints": [
+      "en/guide/password-hints.html",
+      "Quick reference",
+      "Want a small hint?",
+      "Find the check by day and open the first hint. You can stop as soon as you have a lead."
+    ],
+    "en-mechanics-medal-persistence-2": [
+      "en/mechanics/medal-persistence.html",
+      "Medal progress",
+      "Found it, but it still looks locked?",
+      "Aquarius and Taurus appear on D4 and D7. They register at the D16 review on Path A or B. There’s no need to replay the discovery days."
+    ],
+    "en-collectibles-gallery": [
+      "en/collectibles/gallery.html",
+      "Gallery · CG",
+      "Note the tab, row and column",
+      "Memories and Trauma have separate grids. If the image unlocked but the total stayed the same, restart the game before replaying."
+    ],
+    "en-collectibles-compendium": [
+      "en/collectibles/compendium.html",
+      "Compendium · Extra scenes",
+      "Still locked after a replay?",
+      "Let the previous replay finish. End Replay exits early. Restart the game before checking the entry again."
+    ],
+    "en-mechanics-affection-differences": [
+      "en/mechanics/affection-differences.html",
+      "Quick reference",
+      "Looking for a different reaction?",
+      "Find the earlier interaction for that character and reload before it. You can also compare the Day 19 friendship and romance outcomes."
+    ]
+  },
+  "pages": {
+    "collectibles/compendium.html": [
+      [
+        "背景资料",
+        "十二枚奖牌收集指南",
+        "collectibles-medals"
+      ],
+      [
+        "背景资料",
+        "奖牌持久化与最终检定",
+        "mechanics-medal-persistence"
+      ]
+    ],
+    "collectibles/gallery.html": [
+      [
+        "相关页面",
+        "好感度与角色选择指南",
+        "mechanics-affection"
+      ],
+      [
+        "相关页面",
+        "字母线系统",
+        "guide-path-system"
+      ]
+    ],
+    "collectibles/medals.html": [
+      [
+        "为什么十二枚奖牌没有触发-path-p",
+        "奖牌持久化与最终检定",
+        "mechanics-medal-persistence"
+      ],
+      [
+        "相关页面",
+        "奖牌持久化与最终检定",
+        "mechanics-medal-persistence"
+      ],
+      [
+        "相关页面",
+        "密码分级提示",
+        "guide-password-hints"
+      ]
+    ],
+    "guide/faq.html": [
+      [
+        "角色线和字母线是同一回事吗",
+        "字母线系统",
+        "guide-path-system"
+      ],
+      [
+        "如何进入-path-p",
+        "十二枚奖牌收集指南",
+        "collectibles-medals"
+      ],
+      [
+        "为什么存档显示的字母线与我的选择不一致",
+        "字母线系统",
+        "guide-path-system"
+      ],
+      [
+        "金库密码有什么输入格式要求",
+        "密码分级提示",
+        "guide-password-hints"
+      ],
+      [
+        "十二枚奖牌必须在同一个周目中收齐吗",
+        "十二枚奖牌收集指南",
+        "collectibles-medals"
+      ],
+      [
+        "为什么剧情中已经发现奖牌收集状态仍然显示缺失",
+        "奖牌持久化与最终检定",
+        "mechanics-medal-persistence-2"
+      ],
+      [
+        "删除普通存档会清除奖牌吗",
+        "奖牌持久化与最终检定",
+        "mechanics-medal-persistence"
+      ],
+      [
+        "如何定位画廊中缺失的-cg",
+        "CG 画廊查漏索引",
+        "collectibles-gallery"
+      ],
+      [
+        "好感度会决定能否通关吗",
+        "好感度与角色选择指南",
+        "mechanics-affection"
+      ],
+      [
+        "为什么后记条目仍然锁定",
+        "后记解锁索引",
+        "collectibles-compendium"
+      ]
+    ],
+    "guide/password-hints.html": [
+      [
+        "tyson-线的特殊情况",
+        "字母线系统",
+        "guide-path-system"
+      ]
+    ],
+    "guide/path-system.html": [
+      [
+        "path-p",
+        "十二枚奖牌收集指南",
+        "collectibles-medals"
+      ],
+      [
+        "相关页面",
+        "密码分级提示",
+        "guide-password-hints"
+      ],
+      [
+        "相关页面",
+        "十二枚奖牌收集指南",
+        "collectibles-medals"
+      ]
+    ],
+    "guide/route-overview.html": [
+      [
+        "b0.85-角色线与字母线总图",
+        "字母线系统",
+        "guide-path-system"
+      ],
+      [
+        "字母线",
+        "字母线系统",
+        "guide-path-system"
+      ],
+      [
+        "相关内容",
+        "密码分级提示",
+        "guide-password-hints"
+      ]
+    ],
+    "mechanics/affection-differences.html": [
+      [
+        "两张亲吻-cg-的关系",
+        "CG 画廊查漏索引",
+        "collectibles-gallery"
+      ],
+      [
+        "相关页面",
+        "好感度与角色选择指南",
+        "mechanics-affection"
+      ],
+      [
+        "相关页面",
+        "CG 画廊查漏索引",
+        "collectibles-gallery"
+      ]
+    ],
+    "mechanics/affection.html": [
+      [
+        "path-c-会把-sal-好感度重置为-0",
+        "字母线系统",
+        "guide-path-system"
+      ],
+      [
+        "相关页面",
+        "好感度与剧情差分",
+        "mechanics-affection-differences"
+      ],
+      [
+        "相关页面",
+        "CG 画廊查漏索引",
+        "collectibles-gallery"
+      ]
+    ],
+    "mechanics/medal-persistence.html": [
+      [
+        "找到奖牌不一定已经完成解锁",
+        "十二枚奖牌收集指南",
+        "collectibles-medals"
+      ],
+      [
+        "后记与奖牌进度",
+        "后记解锁索引",
+        "collectibles-compendium"
+      ],
+      [
+        "奖牌进度排错",
+        "十二枚奖牌收集指南",
+        "collectibles-medals"
+      ],
+      [
+        "相关页面",
+        "后记解锁索引",
+        "collectibles-compendium"
+      ]
+    ],
+    "mechanics/password-checks.html": [
+      [
+        "",
+        "密码分级提示",
+        "guide-password-hints"
+      ],
+      [
+        "日期与失败结果",
+        "字母线系统",
+        "guide-path-system"
+      ],
+      [
+        "sal-与-tyson避开后果不等于检定成功",
+        "字母线系统",
+        "guide-path-system"
+      ],
+      [
+        "相关页面",
+        "密码分级提示",
+        "guide-password-hints"
+      ]
+    ],
+    "en/collectibles/compendium.html": [
+      [
+        "lore",
+        "Twelve-Medal Collection Guide",
+        "en-collectibles-medals"
+      ],
+      [
+        "lore",
+        "Medal Persistence and Final Check",
+        "en-mechanics-medal-persistence"
+      ]
+    ],
+    "en/collectibles/gallery.html": [
+      [
+        "related-guides",
+        "Affection and Character Choice Guide",
+        "en-mechanics-affection"
+      ],
+      [
+        "related-guides",
+        "Lettered Path System",
+        "en-guide-path-system"
+      ]
+    ],
+    "en/collectibles/medals.html": [
+      [
+        "why-twelve-medals-may-not-trigger-path-p",
+        "Medal Persistence and Final Check",
+        "en-mechanics-medal-persistence"
+      ],
+      [
+        "related-guides",
+        "Medal Persistence and Final Check",
+        "en-mechanics-medal-persistence"
+      ],
+      [
+        "related-guides",
+        "Tiered Password Hints",
+        "en-guide-password-hints"
+      ]
+    ],
+    "en/guide/faq.html": [
+      [
+        "are-character-routes-and-lettered-paths-the-same-thing",
+        "Lettered Path System",
+        "en-guide-path-system"
+      ],
+      [
+        "how-do-i-reach-path-p",
+        "Twelve-Medal Collection Guide",
+        "en-collectibles-medals"
+      ],
+      [
+        "why-does-my-save-display-a-different-path-from-the-choice-i-made",
+        "Lettered Path System",
+        "en-guide-path-system"
+      ],
+      [
+        "what-format-do-vault-passwords-use",
+        "Tiered Password Hints",
+        "en-guide-password-hints"
+      ],
+      [
+        "do-i-need-to-collect-all-twelve-medals-in-one-playthrough",
+        "Twelve-Medal Collection Guide",
+        "en-collectibles-medals"
+      ],
+      [
+        "why-did-i-find-a-medal-in-the-story-but-it-still-appears-missing",
+        "Medal Persistence and Final Check",
+        "en-mechanics-medal-persistence-2"
+      ],
+      [
+        "will-deleting-normal-save-slots-remove-my-medals",
+        "Medal Persistence and Final Check",
+        "en-mechanics-medal-persistence"
+      ],
+      [
+        "how-do-i-locate-a-missing-gallery-cg",
+        "CG Gallery Completion Index",
+        "en-collectibles-gallery"
+      ],
+      [
+        "does-affection-determine-whether-i-can-complete-the-game",
+        "Affection and Character Choice Guide",
+        "en-mechanics-affection"
+      ],
+      [
+        "why-is-a-compendium-entry-still-locked",
+        "Compendium Unlock Index",
+        "en-collectibles-compendium"
+      ]
+    ],
+    "en/guide/password-hints.html": [
+      [
+        "tyson-route-exception",
+        "Lettered Path System",
+        "en-guide-path-system"
+      ]
+    ],
+    "en/guide/path-system.html": [
+      [
+        "path-p",
+        "Twelve-Medal Collection Guide",
+        "en-collectibles-medals"
+      ],
+      [
+        "related-guides",
+        "Tiered Password Hints",
+        "en-guide-password-hints"
+      ],
+      [
+        "related-guides",
+        "Twelve-Medal Collection Guide",
+        "en-collectibles-medals"
+      ]
+    ],
+    "en/guide/route-overview.html": [
+      [
+        "b0.85-route-map",
+        "Lettered Path System",
+        "en-guide-path-system"
+      ],
+      [
+        "lettered-paths",
+        "Lettered Path System",
+        "en-guide-path-system"
+      ],
+      [
+        "related-guides",
+        "Tiered Password Hints",
+        "en-guide-password-hints"
+      ]
+    ],
+    "en/mechanics/affection-differences.html": [
+      [
+        "kiss-cg-relationship",
+        "CG Gallery Completion Index",
+        "en-collectibles-gallery"
+      ],
+      [
+        "related-guides",
+        "Affection and Character Choice Guide",
+        "en-mechanics-affection"
+      ],
+      [
+        "related-guides",
+        "CG Gallery Completion Index",
+        "en-collectibles-gallery"
+      ]
+    ],
+    "en/mechanics/affection.html": [
+      [
+        "path-c-resets-sals-value",
+        "lettered Path guide",
+        "en-guide-path-system"
+      ],
+      [
+        "related-guides",
+        "Affection and Story Variations",
+        "en-mechanics-affection-differences"
+      ],
+      [
+        "related-guides",
+        "CG Gallery Completion Index",
+        "en-collectibles-gallery"
+      ]
+    ],
+    "en/mechanics/medal-persistence.html": [
+      [
+        "finding-a-medal-is-not-always-enough",
+        "Twelve-Medal Collection Guide",
+        "en-collectibles-medals"
+      ],
+      [
+        "compendium-and-medal-progress",
+        "Compendium Unlock Index",
+        "en-collectibles-compendium"
+      ],
+      [
+        "troubleshooting-medal-progress",
+        "Twelve-Medal Collection Guide",
+        "en-collectibles-medals"
+      ],
+      [
+        "related-guides",
+        "Compendium Unlock Index",
+        "en-collectibles-compendium"
+      ]
+    ],
+    "en/mechanics/password-checks.html": [
+      [
+        "",
+        "Tiered Password Hints",
+        "en-guide-password-hints"
+      ],
+      [
+        "day-checks-and-failure-results",
+        "Lettered Path System",
+        "en-guide-path-system"
+      ],
+      [
+        "sal-and-tyson-avoiding-the-consequence-is-not-a-pass",
+        "Lettered Path System",
+        "en-guide-path-system"
+      ],
+      [
+        "related-guides",
+        "Tiered Password Hints",
+        "en-guide-password-hints"
+      ]
+    ]
+  }
+}
