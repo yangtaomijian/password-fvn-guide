@@ -10,7 +10,7 @@
       if (!raw) return null;
       const saved = JSON.parse(raw);
       if (typeof saved?.body === 'string' && Number.isFinite(saved.expires) &&
-          saved.expires > Date.now()) return {body:(typeof saved.localText==="string" && Array.isArray(saved.ranges) ? saved.localText : saved.body),ranges:saved.ranges};
+          saved.expires > Date.now()) return {body:(typeof saved.localText==="string" && Array.isArray(saved.ranges) ? saved.localText : saved.body),ranges:saved.ranges, sourceHash:saved.sourceHash};
       localStorage.removeItem(key);
     } catch { /* Storage can be disabled or contain an unreadable record. */ }
     return null;
@@ -67,8 +67,8 @@
       info.textContent = '';
       label(state.opener, state.activeTarget, false);
     }
-    // Only edits to the body extend its lifetime. Keep identity and email in memory.
-    bodyInput.addEventListener('input', () => {
+    // Only edits to the body or section extend the draft’s lifetime. Keep identity and email in memory.
+    function save() {
       if (!state.activeTarget || state.posting) return;
       fieldError(bodyInput, bodyError, '');
       const body = bodyInput.value;
@@ -78,14 +78,15 @@
           localStorage.removeItem(state.draftKey);
           info.textContent = '';
         } else {
-          localStorage.setItem(state.draftKey, JSON.stringify({...bodyInput.fx.pack(), expires:Date.now() + week}));
+          localStorage.setItem(state.draftKey, JSON.stringify({...bodyInput.fx.pack(), sourceHash:state.activeTarget === 'root' ? state.sourceHash : undefined, expires:Date.now() + week}));
           info.textContent = en ? 'Draft text and formatting stay on this device for 7 days.' : '草稿文字和格式在本机保留 7 天。';
         }
         label(state.opener, state.activeTarget, !discard.hidden);
       } catch {
         info.textContent = en ? 'Storage unavailable. Copy your text before leaving.' : '无法在本机保存，离开前请复制正文。';
       }
-    });
+    }
+    bodyInput.addEventListener('input', save);
 
     const groups = [
       ['Emoji', ['🙂','😂','🥹','😭','🥰','🤔','😳','🙏','❤️','👀','🐾','🐺','🤝','😅','🤗','😎','🎉','✨','👍','💡','🔑','🔒','🐱','🐶']],
@@ -152,7 +153,7 @@
       discard.disabled = toggle.disabled = bodyInput.readOnly = locked;
       if (locked) close();
     }
-    return {describe, restore, forget, close, lock};
+    return {describe, restore, forget, close, lock, save};
   }
   window.__pwComposer = Object.freeze({create});
 })();

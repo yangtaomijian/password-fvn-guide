@@ -4,7 +4,7 @@ description: "The Memories and Trauma grid order, earliest appearance dates, and
 toc: true
 ---
 
-Find the empty slot in the Password b0.85 Gallery and note its tab, row and column. Use those coordinates below to find the scene that unlocks it.
+Find a missing CG in the Password b0.85 Gallery by matching the pictures beside the empty slot, or look it up by row and column.
 
 The Gallery has two tabs.
 
@@ -12,6 +12,10 @@ The Gallery has two tabs.
 - **Trauma** contains 28 images of deaths and other traumatic events.
 
 The `Gallery Completion: seen / total` counter covers all 100 images across both tabs.
+
+```{=html}
+<details id="pw-gallery-gaps" hidden></details>
+```
 
 ::: {.callout-important}
 ## How to use this page

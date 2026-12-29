@@ -8,6 +8,10 @@ toc: true
 
 后记里的日期可以当作线索，有的指第一次发现奖牌的日子，有的指认出星座或游戏记下奖牌的日子。
 
+```{=html}
+<div id="pw-medal-finder" hidden></div>
+```
+
 ::: {.callout-warning}
 ## 剧透预警
 

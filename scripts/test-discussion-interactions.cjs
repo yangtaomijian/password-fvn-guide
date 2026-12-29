@@ -175,7 +175,9 @@ async function run(name, type, options) {
         await page.locator(sel('submit')).click();
         await page.locator(sel('confirm-unposted')).waitFor();
         assert(await page.locator(sel('submit')).isDisabled());
-        assert((await page.locator(sel('form-status')).innerText()).includes(locale === 'en' ? 'uncertain' : '不确定'));
+        assert.equal(await page.locator(sel('form-status')).innerText(), locale === 'en'
+          ? 'Your comment may have gone through. Your draft is still here. Refresh and check before posting again.'
+          : '评论可能已经发出，草稿还在。请先刷新，确认没发出去再重试。');
         assert.equal(await page.locator(`#${prefix}-discussion-new-body`).inputValue(), reply ? 'Reply draft' : 'Root draft');
         await page.locator(sel('refresh')).click(); await settled(page);
         assert(await page.locator(sel('submit')).isDisabled());
@@ -207,8 +209,14 @@ async function run(name, type, options) {
       for (const hash of [`#${encodeURIComponent(validHash)}`, `#${prefix}-comment-${id(1)}`, `#${id(1)}`, '#pw-discussion-title', '#title-block-header', '#toc-title', '#qa-div', '#%invalid', '#not-an-anchor']) {
         await page.evaluate(hash => history.replaceState(null, '', location.pathname + hash), hash);
         await page.locator(sel('submit')).click(); await ready(page);
-        assert.equal(await page.evaluate(() => window.posts.at(-1).pageHash), hash === `#${encodeURIComponent(validHash)}` ? hash : '');
+        assert.equal(await page.evaluate(() => window.posts.at(-1).pageHash), '', 'No automatic link to a URL fragment');
       }
+      const source = page.locator('#pw-discussion-source');
+      await source.selectOption('#' + encodeURIComponent(validHash));
+      await page.locator(sel('submit')).click(); await ready(page);
+      assert.equal(await page.evaluate(() => window.posts.at(-1).pageHash), '#' + encodeURIComponent(validHash));
+      await page.locator('.discussion-source button').click();
+      assert.equal(await source.inputValue(), '');
       // Submitting locks out refresh, repeated submit, and version switches.
       await page.evaluate(prefix => { window.postHold = true; window.postMode = 'success'; window.startReads = window.reads.length; document.querySelector(`.${prefix}-discussion-composer`).requestSubmit(); }, prefix);
       await page.waitForFunction(() => typeof window.releasePost === 'function');

@@ -11,6 +11,10 @@ b0.7 和 b0.85 的差异见[版本档案](versions/b085-changes.md)。
 
 ## 讨论区 {#discussion-updates .update-group}
 
+### <time datetime="2026-12-30">2026 年 12 月 30 日</time> {#discussion-source}
+
+- 发表新留言时，可以在「**关联**」里选择一个小节，方便其他人直接跳到你提到的地方。想聊整页攻略，保留「本页」即可。
+
 ### <time datetime="2026-12-29">2026 年 12 月 29 日</time> {#discussion-search}
 
 - **全站讨论**　搜索评论和回复时，可以按昵称、攻略页或日期筛选。标有剧透的发言默认折叠，也可以从结果中排除。
@@ -29,6 +33,11 @@ b0.7 和 b0.85 的差异见[版本档案](versions/b085-changes.md)。
 - **分享**　可以分享整页、带分享按钮的小节或单条发言的链接。点开评论或回复的链接就能回到原文。密码提示仍需手动展开。
 
 ## 界面与排版 {#layout-updates .update-group}
+
+### <time datetime="2026-12-30">2026 年 12 月 30 日</time> {#collection-checks}
+
+- 在[画廊](collectibles/gallery.md)里可以一次选中多个空格，按剧情日期查看获取条件。记不清空格的位置时，勾选「显示场景名和获取条件（含剧透）」，搜一下相邻场景的角色名或关键词，就能对照找到空格。
+- 在[奖牌页](collectibles/medals.md)选出缺少的几枚奖牌，就能看到哪些可以一起补、哪些要分开走不同的角色线。
 
 ### <time datetime="2026-12-29">2026 年 12 月 29 日</time> {#reader-tools}
 

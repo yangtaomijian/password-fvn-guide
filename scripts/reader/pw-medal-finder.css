@@ -1,0 +1,62 @@
+#pw-medal-finder {
+  margin: 1.25rem 0;
+  scroll-margin-top: max(8rem, 135px);
+  padding: .7rem 1rem .5rem;
+  background: var(--pw-surface-soft);
+  color: var(--pw-text);
+  border: 1px solid var(--pw-border);
+  border-radius: .8rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+#pw-medal-finder .pm-line {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1rem}
+#pw-medal-finder .pm-title {color:var(--pw-heading);font-weight:650;margin:0 auto 0 0}
+#pw-medal-finder .pm-picker {
+  min-height:44px;max-width:100%;padding:.35rem .55rem;
+  color:var(--pw-text);background:var(--pw-surface);font:inherit;cursor:pointer;
+  border:1px solid var(--pw-border-strong);border-radius:.45rem;
+}
+#pw-medal-finder .pm-help {background:none;border:none;padding:0;margin:.22rem 0 0;font-size:.9em}
+#pw-medal-finder .pm-help summary {background:none;border:none;padding:.25rem 0;margin-inline:0;color:var(--pw-primary-hover);cursor:pointer;font:inherit}
+#pw-medal-finder .pm-help summary {display:flex;gap:.45em;align-items:center;min-height:36px}
+#pw-medal-finder .pm-help summary::before {content:"";width:.48em;height:.48em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+#pw-medal-finder .pm-help[open] summary::before {transform:rotate(45deg)}
+#pw-medal-finder .pm-hint,#pw-medal-finder .pm-note {color:var(--pw-text-soft)}
+#pw-medal-finder .pm-close {color:var(--pw-primary-hover);font:inherit;margin-left:auto;cursor:pointer;border:0;background:transparent;padding:.4em}
+@container (max-width:26rem) { #pw-medal-finder .pm-picker {width:100%} }
+#pw-medal-finder :focus-visible { outline: 2px solid var(--pw-focus); outline-offset: 2px; }
+#pw-medal-finder .pm-answer:not(:empty) { padding: .8em .95em; margin-top: .9rem; background: var(--pw-surface); border-inline-start: 3px solid var(--pw-primary); }
+#pw-medal-finder .pm-result { display: block; margin-bottom: .2em; }
+#pw-medal-finder .pm-note { margin-top: .2em; font-size: .92em; }
+#pw-medal-finder .pm-actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3em 1em; margin-top: .7em; font-size: .9em; }
+
+#pw-medal-finder .pm-link { color: var(--pw-primary-hover); text-decoration: underline; text-underline-offset: .16em; }
+@media print { #pw-medal-finder { display:none; } }
+/* Keep the selected scene title below the fixed navigation. */
+body:has(#pw-medal-finder) details[id^="medal-"] { scroll-margin-top: 8rem; }
+#pw-medal-finder .pm-hint {padding:.35rem .48rem .5rem}
+#pw-medal-finder .pm-link {display:inline-block;max-width:100%;text-underline-offset:.24em;text-decoration-thickness:1px;border-radius:.12rem}
+#pw-medal-finder .pm-hint .pm-link {display:block;width:fit-content;margin:.55rem 0 0;padding:.12em .15em .2em}
+#pw-medal-finder .pm-picker {height:auto;font-size:.94em;padding:.48em .9em}
+#pw-medal-finder .pm-picker::after {content:"▾";margin-inline-start:.6em}
+#pw-medal-finder .pm-picker[aria-expanded=true]::after {content:"▴"}
+#pw-medal-finder .pm-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin:.8rem 0}
+#pw-medal-finder .pm-slot {display:flex;align-items:center;gap:.4em;padding:.4em .6em;margin:0;min-height:44px;cursor:pointer;border:1px solid var(--pw-border-strong);background:var(--pw-surface);border-radius:.45rem;color:var(--pw-text);font-size:.92em}
+#pw-medal-finder .pm-number {font-size:.89em;color:var(--pw-text-soft);font-variant-numeric:tabular-nums}
+#pw-medal-finder .pm-slot input {appearance:auto;margin:0;flex:none;width:1rem;height:1rem;accent-color:var(--pw-primary)}
+#pw-medal-finder .pm-slot:has(:checked) {border-color:var(--pw-primary);box-shadow:inset 0 0 0 1px var(--pw-primary);font-weight:600}
+#pw-medal-finder .pm-controls {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.5em}
+#pw-medal-finder :is(.pm-clear,.pm-done,.pm-close) {font:inherit;font-size:.92em;min-height:42px;padding:.4em .65em;border:0;border-radius:.4rem;background:transparent;color:var(--pw-primary-hover);cursor:pointer}
+#pw-medal-finder .pm-done {background:var(--pw-primary);color:var(--pw-on-primary);font-weight:650}
+#pw-medal-finder button:disabled {opacity:.6;cursor:default}
+#pw-medal-finder .pm-group {border-bottom:1px solid var(--pw-border);padding:.6em 0}
+#pw-medal-finder .pm-group:first-child {padding-top:0}
+#pw-medal-finder .pm-folded > :not(.pm-actions){display:none}
+@container (max-width:43rem){#pw-medal-finder .pm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:33rem){#pw-medal-finder .pm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:21rem){
+  #pw-medal-finder .pm-slot {font-size:.86em;gap:.27em;padding:.4em}
+  #pw-medal-finder:lang(en) .pm-slot {display:grid;grid-template-columns:auto 1fr;gap:.1em .45em}
+  #pw-medal-finder:lang(en) .pm-name {grid-column:1/-1}
+}

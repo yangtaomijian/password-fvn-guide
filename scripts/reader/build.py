@@ -78,6 +78,10 @@ for page in ROOT.rglob('*.html'):
     else:
         head += f'<script defer src="{appearance_js}"></script>'
     tail = (navigation if routes else '') + (library if article else '') + locate
+    if rel.parent.name == 'collectibles' and page.stem in ('gallery', 'medals'):
+        tool = 'pw-gallery-gaps' if page.stem == 'gallery' else 'pw-medal-finder'
+        head += style(tool + '.css')
+        tail += script(tool + '.js')
     text = text.replace('</head>', head + '</head>', 1).replace('</body>', tail + '</body>', 1)
     if head not in text or tail not in text or (routes and routes not in text):
         raise ValueError(f'Missing page structure in {rel}')

@@ -42,8 +42,7 @@
 
   // Only existing anchors in guide prose can become a new comment's section link.
   // Discussion links and shell controls must never be stored as pageHash.
-  function getCommentPageHash() {
-    const hash = location.hash;
+  function getCommentPageHash(hash = location.hash) {
     if (!hash || Array.from(hash).length > 256 || /[?#]/.test(hash.slice(1))) return '';
     let id;
     try { id = decodeURIComponent(hash.slice(1)); } catch { return ''; }

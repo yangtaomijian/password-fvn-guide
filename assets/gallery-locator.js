@@ -166,6 +166,51 @@
       returnToken += 1;
       removeSpacer();
     });
+    // Links to character headings must not reveal the folded index without consent.
+    let pendingGroup = null;
+    const followGroup = async () => {
+      let target;
+      try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); }
+      catch { target = null; }
+      if (!target?.matches(".gallery-trigger-group") || !body.contains(target)) {
+        if (pendingGroup && !body.classList.contains("show")) setExpanded(false);
+        pendingGroup = null;
+        return;
+      }
+      pendingGroup = target;
+      if (body.classList.contains("collapsing")) return;
+
+      const expanded = body.classList.contains("show");
+      if (!expanded) {
+        title.textContent = "关联的索引（含剧透）";
+        action.textContent = "展开并定位";
+        header.setAttribute("aria-label", "展开并定位到关联段落（含剧透）");
+      }
+      await nextFrame();
+      await nextFrame();
+      if (pendingGroup !== target || body.classList.contains("collapsing")) return;
+      const anchor = expanded ? target : header;
+      const align = () => {
+        // Scrolling back up can bring the mobile navigation bar into view.
+        const top = Math.max(updateOffset(), navigation?.offsetHeight || 0);
+        const offset = top + (expanded ? header.getBoundingClientRect().height : 0);
+        window.scrollTo({top: window.scrollY + anchor.getBoundingClientRect().top - offset - 12, behavior: "instant"});
+      };
+      align();
+      await afterHeaderSettles();
+      if (pendingGroup !== target || body.classList.contains("collapsing")) return;
+      align();
+      if (expanded) pendingGroup = null;
+      else header.focus({preventScroll: true});
+    };
+    body.addEventListener("shown.bs.collapse", () => { if (pendingGroup) followGroup(); });
+    window.addEventListener("hashchange", followGroup);
+    window.addEventListener("pageshow", event => { if (!event.persisted) followGroup(); });
+    document.addEventListener("click", event => {
+      const link = event.target.closest("a.pw-discussion-fragment");
+      if (link && link.hash && link.href === location.href && !event.defaultPrevented &&
+          !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) followGroup();
+    });
     setExpanded(body.classList.contains("show"));
   };
   setupIndexToggle();
@@ -392,9 +437,9 @@
           throw new Error(`${category} 触发索引显示位置与链接不一致 ${key}`);
         }
 
-        const triggerText = normalizeText(
-          cells[2].innerText || cells[2].textContent || ""
-        );
+        const trigger = cells[2].cloneNode(true);
+        trigger.querySelectorAll("br").forEach(br => br.replaceWith(" · "));
+        const triggerText = normalizeText(trigger.textContent);
         const context = normalizeText(
           cells[3].innerText || cells[3].textContent || ""
         );
@@ -434,9 +479,9 @@
           cells[0].querySelector(".gallery-scene-label")?.textContent || ""
         );
         const galleryFlag = normalizeGalleryFlag(cells[1].textContent || "");
-        const triggerText = normalizeText(
-          cells[2].innerText || cells[2].textContent || ""
-        );
+        const trigger = cells[2].cloneNode(true);
+        trigger.querySelectorAll("br").forEach(br => br.replaceWith(" · "));
+        const triggerText = normalizeText(trigger.textContent);
         const context = normalizeText(
           cells[3].innerText || cells[3].textContent || ""
         );

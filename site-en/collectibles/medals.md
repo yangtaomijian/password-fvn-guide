@@ -8,6 +8,10 @@ The twelve zodiac medals carry over between saves and playthroughs. Keep reading
 
 A Compendium date can mark the day someone found the medal, the day someone identified its sign, or the day the game recorded it.
 
+```{=html}
+<div id="pw-medal-finder" hidden></div>
+```
+
 ::: {.callout-warning}
 ## Spoilers
 

@@ -4,7 +4,7 @@ description: "Password b0.85 回忆与创伤画廊的网格顺序、最早出现
 toc: true
 ---
 
-在《Password》b0.85 的画廊里找到空格后，记下它所在的页签、行和列，就能在下方查到对应的 CG 和解锁场景。
+想知道《Password》b0.85 画廊里还缺哪些 CG，可以对照空格旁边的画面查找，也可以直接按行列查询。
 
 画廊分为两个页签。
 
@@ -12,6 +12,10 @@ toc: true
 - **Trauma（创伤）** 收录 28 张死亡与创伤 CG。
 
 两个页签合计 100 张，画廊里的 `Gallery Completion: seen / total`（画廊完成度：已看／总数）统计的就是这些图片。
+
+```{=html}
+<details id="pw-gallery-gaps" hidden></details>
+```
 
 ::: {.callout-important}
 ## 使用方法

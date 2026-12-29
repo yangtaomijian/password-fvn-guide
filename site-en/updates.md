@@ -11,6 +11,10 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 ## Discussions {#discussion-updates .update-group}
 
+### <time datetime="2026-12-30">30 December 2026</time> {#discussion-source}
+
+- When you start a discussion, choose a **Section** so readers can jump straight to the passage you mean. Leave **This page** selected if your comment is about the whole guide page.
+
 ### <time datetime="2026-12-29">29 December 2026</time> {#discussion-search}
 
 - **Discussion search** lets you find comments and replies by keyword and filter them by nickname, guide page or date. Posts marked as spoilers are collapsed by default, and you can exclude them from the results.
@@ -29,6 +33,11 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 - You can **share a link** to a page, a section with a share button or a single comment or reply. Links to individual posts take readers straight to them. Password hints stay closed until readers open them.
 
 ## Layout and navigation {#layout-updates .update-group}
+
+### <time datetime="2026-12-30">30 December 2026</time> {#collection-checks}
+
+- In the [Gallery](collectibles/gallery.md), select several gaps to see how to unlock each scene by story day. If you’re unsure which slot is missing, turn on **Show scene names and unlock requirements (spoilers)** and search for a scene next to it.
+- Select your missing [medals](collectibles/medals.md) to see which ones you can pick up together and which require separate character routes.
 
 ### <time datetime="2026-12-29">29 December 2026</time> {#reader-tools}
 
