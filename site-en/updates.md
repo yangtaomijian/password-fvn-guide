@@ -72,6 +72,14 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 ## Guide releases {#guide-versions .update-group .major-update}
 
+### b0.85 · Release differences and guide corrections {#corrections-b085}
+
+<time datetime="2026-12-31">31 December 2026</time>
+
+- The English guide follows the itch.io release. The Chinese guide follows PrPr’s January 27, 2025 release. The [Version Archives](versions/b085-changes.md#b085-editions) compare the two Galleries, Epilogue requirements and the replay of the conversation in the woods.
+- The [Gallery index](collectibles/gallery.md) now supports both 101 and 100 images and explains how Dean’s kiss affects the last Trauma slot.
+- Corrected when the game records several [Medals](collectibles/medals.md) and what unlocks certain [Paths](guide/path-system.md) and [Additional Scenes](collectibles/compendium.md).
+
 ### b0.85 · First guide edition {#first-edition}
 
 - **29 July 2026:** The Chinese guide went live with character Routes, lettered Paths, password hints, Medals, the Gallery and the Compendium.

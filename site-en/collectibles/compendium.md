@@ -17,7 +17,7 @@ The b0.85 Compendium contains three fixed sections:
 
 :::
 
-Finish Path A or reach one of the qualifying Bad Endings to unlock the Compendium on the **main menu**. The regular endings for Paths B through G don’t unlock it on their own. You won’t find the button in the in-game menu.
+The Compendium appears on the **main menu** once you finish Path A or get a `BAD END`, such as Roswell on D5 or Dominic on D21. The regular endings for Paths B through G won’t unlock it on their own. You won’t find the button in the in-game menu.
 
 On Path A, keep reading past `PATH A: END` until the medal count is over. If you return to the main menu too soon, the Compendium button may temporarily disappear.
 
@@ -93,7 +93,7 @@ If you’re already on Sal’s Route and missed the D10 check, you can keep play
 
 The first Thanatos file unlocks during the time loop late in Path A. You can also get it at the final check if you’re missing a medal. If `Roswell's Attempt` is already available in the Compendium, replay it and restart the game to see the file. You don’t need to leave a medal uncollected.
 
-Finish Path P to unlock `Thanatos - Part 2`.
+On Path P, `Thanatos - Part 2` unlocks when `THE END` appears. Keep going for the conversation between Dave and Orlando if you still need the last image in Memories.
 
 ### Dominic and Jack
 
@@ -118,14 +118,16 @@ Oswin isn’t among the 16 characters with Cast Files in b0.85.
 
 ## Additional Scenes
 
-### Fixed order and requirements
+### Additional Scenes in menu order {#fixed-order-and-requirements}
+
+These requirements apply to the **itch.io release**. [PrPr’s January 2025 release](#epilogue-dependency-chain) lets you watch the Epilogues in any order after Path P.
 
 ::: {.additional-scenes-table .table-responsive .table-scroll-compact}
 
 | Order | Additional Scene | Unlock requirement |
 |---:|---|---|
-| 1 | Dave's Demise | Unlocks with `Roswell's Attempt` once you’ve seen both Dave’s and Roswell’s scenes on your first run through late Path A |
-| 2 | Roswell's Attempt | Unlocks with `Dave's Demise` once you’ve seen both Dave’s and Roswell’s scenes on your first run through late Path A |
+| 1 | Dave's Demise | Unlocks with `Roswell's Attempt` after the short conversation following Roswell’s scene on your first run through Path A |
+| 2 | Roswell's Attempt | Unlocks with `Dave's Demise` after the short conversation following Roswell’s scene on your first run through Path A |
 | 3 | Tyson Epilogue | Complete Path P and unlock Tyson's Cast File |
 | 4 | Dean Epilogue | Complete Tyson Epilogue and unlock Dean's Cast File |
 | 5 | Orlando Epilogue | Complete Dean Epilogue and unlock Orlando's Cast File |
@@ -138,53 +140,23 @@ Oswin isn’t among the 16 characters with Cast Files in b0.85.
 
 ### Dave's Demise and Roswell's Attempt
 
-Once you’ve played through both Dave’s and Roswell’s scenes late in Path A for the first time, you can replay either one separately in the Compendium.
+The first time through Path A, keep reading after Roswell’s scene. Both replays unlock at the next day transition, after a short conversation. If you still don’t have the Compendium on the main menu, finish Path A.
 
-### Epilogue dependency chain
+In the itch.io replay of `Dave's Demise`, the D24 conversation in the woods ends when Dave loses sight of his father. PrPr’s January 2025 release plays more of their conversation. To hear the version you got on your first run through Path A, load a save from just before the woods.
 
-The seven Epilogues unlock in one fixed sequence:
+### Do I have to watch the Epilogues in order? {#epilogue-dependency-chain}
 
-```text
-Tyson
-→ Dean
-→ Orlando
-→ Sal
-→ Hoss
-→ Dave
-→ Roswell
-```
+In the **itch.io release**, only Tyson’s Epilogue checks for the Path P ending. Each later Epilogue requires you to finish the previous one.
 
-You need the matching Cast File for each of the first five Epilogues, but neither of the last two requires one.
+Tyson → Dean → Orlando → Sal → Hoss → Dave → Roswell
 
-| Epilogue | Cast File required |
-|---|---|
-| Tyson Epilogue | Tyson |
-| Dean Epilogue | Dean |
-| Orlando Epilogue | Orlando |
-| Sal Epilogue | Sal |
-| Hoss Epilogue | Hoss |
-| Dave Epilogue | None |
-| Roswell Epilogue | None |
+In **PrPr’s January 27, 2025 release**, you can watch them in any order after Path P. Both releases require the matching Cast File for each of the first five. A Gallery with 100 images can still have the original unlock order.
 
-Only Tyson’s Epilogue checks whether you’ve finished Path P. From Dean onward, you need to finish the previous Epilogue to unlock the next one.
+### Why does the next Epilogue still show `?????`? {#play-each-epilogue-almost-to-the-end}
 
-### Watch each Epilogue to the end {#play-each-epilogue-almost-to-the-end}
+Restart the game to refresh the Compendium, then check the Cast File listed above. In the itch.io release, the game records completion near the end of each Epilogue. If you chose **End Replay** early, let the previous Epilogue run to the end and restart the game.
 
-The game records completion near the end of each Epilogue, so choosing **End Replay** too early leaves the next scene locked.
-
-If you watched to the end and the next entry still shows `?????`, restart the game. If it’s still locked, check which Cast File the next Epilogue needs before replaying the previous one.
-
-::: {.callout-warning}
-## Epilogue chain stuck on `?????`
-
-Check these points in order:
-
-1. Did you watch the previous Epilogue to the end or choose **End Replay** early?
-2. For Dean through Hoss, is the corresponding Cast File unlocked?
-3. Did you finish Path P and unlock Tyson’s file to get his Epilogue?
-4. Have you restarted the game since you last unlocked an entry or finished an Epilogue?
-5. Resetting your endings on D1 locks `Thanatos - Part 2` and the Tyson Epilogue again. Epilogues you’ve finished still count. If you switched devices or came from an older version, check that your shared progress carried over.
-:::
+Resetting your endings on D1 locks `Thanatos - Part 2` and Tyson’s Epilogue again. Epilogues you’ve finished still count. If you switched devices, check that your shared progress came over with your saves.
 
 ## Lore
 

@@ -49,7 +49,7 @@ Affection has no direct effect on your Path, Vault checks, who survives, medals 
 
 ::: {.pw-key-rule}
 
-A single kiss or hug won’t tell you whether you’re headed for romance. Follow your character’s plan, then check what Dave says or which options appear on D19.
+A single kiss or hug won’t tell you whether you’re headed for romance. Even if you gave up on the D17 password, you can still tell from Dave’s response or the choices you get on D19. The relationship scene comes before any disaster that night.
 
 :::
 

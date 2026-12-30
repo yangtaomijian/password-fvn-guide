@@ -21,7 +21,9 @@ css: assets/home-scene/scene.css
 
 ## 关于本站
 
-《Password》是 Grizz 创作的 FVN（兽人视觉小说）。这份非官方攻略以公开版 **b0.85** 为准，介绍角色线与字母线、各个结局和 Path P，也提供密码提示、收集方法与解锁条件，不收录 Patreon 专属或未公开的内容。
+《Password》是 Grizz 创作的兽人视觉小说。这份非官方中文攻略以 **PrPr 汉化组 2025 年 1 月 27 日发布的 b0.85 整合版**为准，涵盖角色线、字母线、结局、密码和收集，不收录 Patreon 专属或未公开的内容。
+
+玩的是 itch.io 官方原版？[画廊格数、后日谈和回放有几处不同](versions/b085-changes.md#b085-editions)。
 
 ## [全部攻略]{#home-directory-heading tabindex="-1"} {#浏览资料库}
 
@@ -43,7 +45,7 @@ css: assets/home-scene/scene.css
 
 - [十二枚奖牌收集指南](collectibles/medals.md){#十二枚奖牌收集指南} — 收齐奖牌与进入 Path P
 - [后记解锁索引](collectibles/compendium.md) — 查找尚未解锁的条目
-- [CG 画廊查漏索引](collectibles/gallery.md) — 核对画廊中的 100 张图片
+- [CG 画廊查漏索引](collectibles/gallery.md) — 按 100 格或 101 格查找缺少的图片
 :::
 
 ::: {.pw-home-directory-group}

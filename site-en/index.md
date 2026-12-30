@@ -21,7 +21,9 @@ css: assets/home-scene/scene.css
 
 ## About this guide
 
-*Password* is a furry visual novel (FVN) by Grizz. This unofficial guide covers character Routes, lettered Paths, endings and Path P in the public **b0.85** build, with hints for the passwords and help tracking down collectibles and unlocks. It excludes Patreon-only and unreleased content.
+*Password* is a furry visual novel (FVN) by Grizz. This unofficial guide covers character Routes, lettered Paths, endings, passwords and collectibles in the **public b0.85 release on itch.io**. It excludes Patreon-only and unreleased content.
+
+Playing PrPr’s Chinese release? [The Gallery, Epilogues and one replay work differently](versions/b085-changes.md#b085-editions).
 
 ## [All guides]{#home-directory-heading tabindex="-1"} {#browse-the-guide}
 
@@ -43,7 +45,7 @@ css: assets/home-scene/scene.css
 
 - [Twelve-Medal Collection Guide](collectibles/medals.md){#twelve-medal-collection-guide} — Collect every medal and reach Path P
 - [Compendium Unlock Index](collectibles/compendium.md) — Find entries you have not unlocked
-- [CG Gallery Completion Index](collectibles/gallery.md) — Check all 100 Gallery images
+- [CG Gallery Completion Index](collectibles/gallery.md) — Find missing images in either the 100- or 101-slot Gallery
 :::
 
 ::: {.pw-home-directory-group}

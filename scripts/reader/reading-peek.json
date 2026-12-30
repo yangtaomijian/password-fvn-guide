@@ -39,14 +39,14 @@
     "collectibles-gallery": [
       "collectibles/gallery.html",
       "画廊 · CG",
-      "先记页签，再看行列",
-      "Memories 和 Trauma 分开定位。如果图片已解锁，但总数没变，先重启游戏再检查。"
+      "同一格为什么是另一张图？",
+      "100 格和 101 格的画廊从 Memories 第 6 行第 3 列开始错开一格，Trauma 的位置不变。"
     ],
     "collectibles-compendium": [
       "collectibles/compendium.html",
       "后记 · 追加场景",
       "回放结束后仍上锁？",
-      "先检查上一段有没有播放到结尾。中途点 End Replay 会提前退出，再次查看前也可以先重启游戏。"
+      "PrPr 2025 年 1 月整合版通关 Path P 后就能跳着看后日谈，前五段还要有对应的角色档案。itch.io 原版要从 Tyson 开始依次看完。"
     ],
     "mechanics-affection-differences": [
       "mechanics/affection-differences.html",
@@ -93,14 +93,14 @@
     "en-collectibles-gallery": [
       "en/collectibles/gallery.html",
       "Gallery · CG",
-      "Note the tab, row and column",
-      "Memories and Trauma have separate grids. If the image unlocked but the total stayed the same, restart the game before replaying."
+      "Why is a different image in this slot?",
+      "The 101-image Gallery has an extra image in Memories at row 6, column 3. Later Memories move forward one slot. Trauma stays the same."
     ],
     "en-collectibles-compendium": [
       "en/collectibles/compendium.html",
       "Compendium · Extra scenes",
       "Still locked after a replay?",
-      "Let the previous replay finish. End Replay exits early. Restart the game before checking the entry again."
+      "On itch.io, let the previous Epilogue play to the end. PrPr’s January 2025 release skips that requirement. Both releases need the matching Cast Files for the first five Epilogues."
     ],
     "en-mechanics-affection-differences": [
       "en/mechanics/affection-differences.html",

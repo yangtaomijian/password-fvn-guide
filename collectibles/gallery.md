@@ -4,34 +4,26 @@ description: "Password b0.85 回忆与创伤画廊的网格顺序、最早出现
 toc: true
 ---
 
-《Password》b0.85 的画廊分为两个页签，缺图时可以按行列定位，也可以对照空格旁边的画面。
+**PrPr 汉化整合版（2025 年 1 月 27 日）**共 100 张，Memories（回忆）72 张，Trauma（创伤）28 张。itch.io 官方原版的 Memories 多一张 Dean 的图，共 101 张。
 
-- **Memories（回忆）** 收录 72 张角色与剧情 CG。
-- **Trauma（创伤）** 收录 28 张死亡与创伤 CG。
-
-两个页签合计 100 张，画廊里的 `Gallery Completion: seen / total`（画廊完成度：已看／总数）统计的就是这些图片。
+如果装的是其他汉化补丁，以游戏里 `Gallery Completion` 斜线后的总数为准。
 
 ```{=html}
+<noscript>下表按 100 格排列。</noscript>
 <details id="pw-gallery-gaps" hidden></details>
 ```
 
 ::: {.callout-important}
-## 使用方法
+## 两种画廊的格子怎么对照
 
-每行有四个格子，按**从左到右，再从上到下**的顺序数。
+每行四格，从左往右数。两版的 Memories 前 22 格相同，第 6 行第 2 列都是 D19 Dean 约会的最后一张图。
 
-例如：
-
-- Memories 第 6 行第 4 列是 Hoss 隐藏图书馆亲吻；
-- Memories 第 12 行第 1 列是 Dave 给 Tyson 梳毛；
-- Trauma 第 4 行第 3 列是 D11 折叠纸条线索。
-
-坐标表列出场景名，触发索引则列出对应的日期、路线和附近的对白。
+**100 格**的第 6 行第 3 列是 Hoss 的泳池场景。**101 格**的这个位置是 Dean 在 D19 约会后的接吻图，Hoss 的泳池场景移到第 4 列，之后的图片也都往后移一格。Trauma 的位置不变。
 :::
 
 ## 解锁机制
 
-大多数 CG 在剧情中出现后就能从画廊打开，只有 Trauma 最后一格还要求集齐 Memories 的前 47 张图。游戏单独记录看过的图片，读回旧档或删除普通剧情存档都不会清掉这份记录。
+大多数 CG 在剧情中出现后就能从画廊打开，Trauma 最后一格还要求集齐 Memories 开头的一组图片，详见页末。游戏单独记录看过的图片，读回旧档或删除普通剧情存档都不会清掉这份记录。
 
 D1 在金库重置结局记录也不会清空画廊。想补看错过的场景，无须重置结局。
 
@@ -101,6 +93,8 @@ D1 在金库重置结局记录也不会清空画廊。想补看错过的场景�
 ## 展开按角色分类的触发索引
 
 D6 早晨，除 Roswell 线外都可以选 `Visit the Vault.`。输入哪位角色的 D6 密码，就会看到那位角色的幻象，不必先选他当搭档。要救当前搭档，则必须输入他的密码，有些路线之后还要做对选择。
+
+要走 D8 的 **Reveal Oz** 或 **Support Benson** 分支，D7 必须通过金库检定。若 D8 和 **Reveal Oz** 一起出现的是 **Stay Quiet**，说明已经进入失败分支，需要回到 D7。
 
 表里的 **D23 A Redux** 指 Roswell 视角的 D23（游戏中显示为 `23*`），**D24 A Redux** 指随后通往 Path A 结局的 D24。首次看完 Dave 和 Roswell 的两段剧情后，再走 Path A 就会跳过这两段。想补看信封照片或 Dave 的濒死场景，可以在后记的追加场景里回放 **Dave's Demise**。要找 Oswin 拥抱 Roswell 的画面，则回放 **Roswell's Attempt**。
 
@@ -247,7 +241,7 @@ D6 早晨，除 Roswell 线外都可以选 `Visit the Vault.`。输入哪位角�
 | <a href="#gallery-trauma-r7-c1">Dave 死亡后续 3</a><br><small>Trauma · 第 7 行第 1 列</small> | 是 | D24 A<br>首次走到 Dave 视角的 D24，后记可回放 Dave's Demise | Orlando "Is it Dean? Tyson?" / Sal "I'm not... Oh... Oh no..." |
 | <a href="#gallery-trauma-r7-c2">D23F Thanatos 对话 1</a><br><small>Trauma · 第 7 行第 2 列</small> | 是 | D23F<br>D24 也能看到这张图，Path A 仅限首次经过这段剧情，Path B 没有此限制 | "I almost jumped upon hearing Thanatos speak, though I couldn't see him." / Thanatos "WELL... NOT AS IF SLEEPING IS A GOOD OPTION THESE DAYS, HUH? " |
 | <a href="#gallery-trauma-r7-c3">D23F Thanatos 对话 2</a><br><small>Trauma · 第 7 行第 3 列</small> | 是 | D23F<br>D24 也能看到这张图，Path A 仅限首次经过这段剧情，Path B 没有此限制 | "He climbed up into view by the window, looking to the outside world and waving me off over his shoulder." / Thanatos "REALLY MESSED UP THING TO DO, DAVE." |
-| <a href="#gallery-trauma-r7-c4">D24 Dave 与 Thanatos 对话</a><br><small>Trauma · 第 7 行第 4 列</small> | 是 | D24 A<br>首次走到 Dave 视角的 D24，或在后记回放 Dave's Demise。解锁按钮还需集齐 Memories 前 47 张图 | Thanatos "...SORRY. " / Thanatos "IS THAT OKAY? MASTER?" |
+| <a href="#gallery-trauma-r7-c4">D24 Dave 与 Thanatos 对话</a><br><small>Trauma · 第 7 行第 4 列</small> | 是 | D24 A<br>首次走到 Dave 视角的 D24，或在后记回放 Dave's Demise。还须集齐 Memories 从第一格到 D19 Tyson 亲吻的所有图片（总数 100 时为前 47 张，总数 101 时为前 48 张） | Thanatos "...SORRY. " / Thanatos "IS THAT OKAY? MASTER?" |
 
 :::
 
@@ -289,14 +283,14 @@ D6 早晨，除 Roswell 线外都可以选 `Visit the Vault.`。输入哪位角�
 
 ## 不在画廊中的图片
 
-以下三张图片也会在剧情中出现，但不计入 b0.85 画廊的 100 张 CG。
+以下三张图会在剧情中出现，但两种画廊都不收录。
 
 ::: {#gallery-non-gallery-index .gallery-non-gallery-index}
 
 | 场景 | 画廊条目 | 最早出现 | 剧情线索 |
 |---|---|---|---|
 | <span class="gallery-scene-label">D23 信封里的白毛男子照片</span> | 否 | D23 A<br>首次走到 Dave 视角的 D23，后记可回放 Dave's Demise | "Carefully I looked at the man's features. He looked like a magician, or maybe it was just the fancy cut of his coat. His white fur did remind me a little of the Easter Bunny though. " / "Oswin said it'd be fine if I read the note, so long as Roswell got it too. Though I wasn't sure if the rules still applied given the assumption was that I'd be the one getting back." |
-| <span class="gallery-scene-label">D22 Hammond 家庭照片补充画面</span> | 否 | D22 A<br>Oswin 仍在世时才会出现。右栏引文来自同一处的另一条分支 | "I breathed out, shaking my head." / Dave "But now Oswin is dead, and wondering about that probably doesn't matter." |
+| <span class="gallery-scene-label">D22 Hammond 家庭照片补充画面</span> | 否 | D22 A<br>Oswin 仍在世时，Dave 会翻到照片背面 | Dave "Flora... Huh." / Thanatos "THAT'D BE FLORENCIA. OR AT LEAST WHAT OSWIN AND REGINALD CALLED HER." |
 | <span class="gallery-scene-label">Roswell 后日谈画面</span> | 否 | Roswell 后日谈 | Thanatos "I understand. " / Roswell "No, you're an assistant for work. " |
 
 :::
@@ -304,7 +298,12 @@ D6 早晨，除 Roswell 线外都可以选 `Visit the Vault.`。输入哪位角�
 ::: {.callout-warning}
 ## 如果 Trauma 第 7 行第 4 列仍未解锁
 
-在 b0.85 中，解锁这一格既要看过 D24 的这张图，也要集齐 **Memories 从第一格到第 12 行第 3 列的 47 张图**。如果记得已经看过这段对话，先检查这 47 格有没有遗漏，最后一张是 D19 Tyson 亲吻。
+这格要同时满足两个条件：看过 D24 的对话 CG，集齐 Memories 从第一格到 **D19 Tyson 亲吻** 的全部图片。
+
+- **总数 100** 时，亲吻在第 12 行第 3 列，从第一格算到这里共 47 张。
+- **总数 101** 时，亲吻在第 12 行第 4 列，共 48 张，其中包括第 6 行第 3 列的 Dean 接吻图。b0.85 的普通剧情里还没找到这张图的解锁途径。如果只缺它，即使显示 **100/101**，Trauma 最后一格也会锁着。
+
+在 b0.7 走 Dean 线时，D19 约会后的剧情会显示这张接吻图。沿用旧版的画廊记录时，这一格可能已经打开，只转移普通剧情存档则未必能保留。
 
 这张图出现在 Path A 首次走到 D24 时 Dave 和 Thanatos 的对话末尾，之后重走 Path A 会跳过这段剧情。若还没看过，可以在后记里回放 **Dave's Demise**，一直看到回放自行结束。如果按钮已经能打开，只有已看数量没变，重启游戏即可刷新计数。
 :::

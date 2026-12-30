@@ -2,9 +2,9 @@
 
 [阅读中文攻略](https://password.carambi.com/) · [Read the English guide](https://password.carambi.com/en/)
 
-《Password》是 **Grizz** 创作的一部 **FVN（Furry Visual Novel，兽人视觉小说）**。玩家会遇到不同角色路线、剧情分支和密码谜题。本项目是面向 **游戏 b0.85 版本**的非官方中英双语攻略与机制资料库，帮助你在卡关时找到线索、理解路线与结局条件，或补齐收集内容。
+《Password》是 Grizz 创作的兽人视觉小说。这份非官方攻略涵盖 b0.85 的路线、密码、结局和收集。中文以 PrPr 汉化组 2025 年 1 月 27 日发布的整合版为准，英文以 itch.io 官方原版为准。
 
-*Password* is a **furry visual novel (FVN) by Grizz**, featuring character routes, branching story paths, and password puzzles. This unofficial Chinese and English guide and walkthrough reference currently covers **Password b0.85**, helping players find clues, understand routes and ending requirements, and complete their collections.
+This unofficial guide to Grizz’s furry visual novel *Password* covers routes, passwords, endings and collectibles in b0.85. The English guide follows the itch.io release. The Chinese guide follows PrPr’s January 27, 2025 release.
 
 ## 从哪里开始 / Where to start
 
@@ -24,7 +24,7 @@
 | --- | --- |
 | 角色路线、字母线、结局与 Path P | Character Routes, lettered Paths, endings, and Path P |
 | 四次主要密码检定的逐级提示 | Progressive hints for the four main password checks |
-| 十二枚奖牌、100 格 CG 画廊与后记解锁条件 | All twelve medals, the 100-slot Gallery, and Compendium unlocks |
+| 十二枚奖牌、两种 CG 画廊布局与后记解锁条件 | All twelve medals, both Gallery layouts, and Compendium unlocks |
 | 角色选择、恋爱与友情结果、剧情差分 | Character choices, romance and friendship outcomes, and story variations |
 | 密码输入规则、奖牌持久记录与彩蛋 | Vault input rules, persistent medal progress, and Easter eggs |
 | b0.7 与 b0.85 的版本差异及旧版内容档案 | Differences between b0.7 and b0.85, with legacy content archives |

@@ -4,13 +4,23 @@ description: "Feature, story-interaction, password, Gallery, and CG changes betw
 toc: true
 ---
 
-If you’re following an older guide in b0.85 and can’t find a choice or a Gallery slot, check the table below. The legacy archives cover old passwords, mechanics, and routes in more detail.
+## Which b0.85 release do I have? {#b085-editions}
 
-::: {.callout-important}
-## Comparison scope
+The English guide follows the **itch.io release** for PC, Mac, Linux and Android. The Chinese guide follows **PrPr’s January 27, 2025 release**. If you installed a translation patch separately, your game may still use the original rules.
 
-This comparison covers **b0.7 and b0.85** only. Earlier builds may have different scenes, choices, passwords, and unlock requirements.
+::: {.table-responsive}
+| Feature | itch.io | PrPr, January 27, 2025 |
+|---|---|---|
+| [Gallery](../collectibles/gallery.md) | 101 images. Dean is in Memories row 6, column 3, followed by Hoss at the pool in column 4. | 100 images. Hoss is in row 6, column 3. |
+| [Seven Epilogues](../collectibles/compendium.md#epilogue-dependency-chain) | Finish Path P, then watch them in order, starting with Tyson. | Watch them in any order after Path P. |
+| `Dave's Demise` replay | The D24 conversation in the woods ends when Dave loses sight of his father. | You can hear more of their conversation after they lose sight of each other. |
 :::
+
+Both releases require the matching Cast File for each of the first five Epilogues. Some 100-image builds still unlock Epilogues in order, so the Gallery total alone won’t tell you which rules apply.
+
+<span id="comparison-scope"></span>
+
+The tables below compare b0.7 with b0.85. Earlier builds may have different scenes, choices, passwords and unlock requirements.
 
 ## Changes at a glance
 
@@ -18,14 +28,14 @@ This comparison covers **b0.7 and b0.85** only. Earlier builds may have differen
 | Area | Main b0.85 change |
 |---|---|
 | Compendium | Adds Cast Files, Additional Scenes, and Lore |
-| Additional content | Adds seven Epilogues that unlock in order |
+| Additional content | Adds seven Epilogues, which unlock in order on itch.io |
 | Legacy branches | Removes the D6 mansion-departure Bad Ending |
 | Password systems | Drops two D7 alternatives and the optional D11 Vault visit |
 | D8 interaction | Replaces Oswin's free-text question system with scripted dialogue |
 | Dean-related scenes | Converts several choice-driven scenes into fixed sequences |
 | Dean relationship | Removes the accept/reject romance menu after the D19 date |
 | Path P | Adds a required final input and tracks the true ending across saves |
-| Gallery | Reduces the number of slots from 104 to 100 |
+| Gallery | 104 slots in b0.7, 100 or 101 in b0.85 |
 | CGs | Redraws two Tyson CGs and stops showing four older Dean adult CGs in the story |
 :::
 
@@ -58,11 +68,9 @@ See [Legacy Mechanics Archive](legacy-mechanics.md) for where each replay starts
 
 ## Seven Epilogues
 
-Open the seven new b0.85 Epilogues one at a time from Additional Scenes in the Compendium.
+In the itch.io release, finish Path P and unlock Tyson’s Cast File to open his Epilogue under Additional Scenes in the Compendium. Watch each Epilogue to the end to unlock the next. You’ll need the matching Cast Files through Hoss. Dave and Roswell don’t need one.
 
-Finish the true ending and unlock Tyson’s Cast File to see the first Epilogue. From then on, each Epilogue requires you to finish the previous one. You’ll also need the matching Cast File for each of the first five, but the last two have no such requirement.
-
-For the current order and unlock requirements, see [Compendium Unlock Index](../collectibles/compendium.md).
+In PrPr’s January 2025 release, you can go straight to Dave or Roswell after Path P. See the [Compendium Unlock Index](../collectibles/compendium.md) for the full list.
 
 ## Removed or replaced legacy systems
 
@@ -176,25 +184,11 @@ Near the end of Path P, b0.85 records the true ending across saves. You need thi
 
 The game never displays `PATH P: END` as a heading or spells out what `P` stands for. The phrase “prime timeline” suggests `P = Prime`, but that’s an interpretation.
 
-## Gallery slots: 104 to 100
+## Gallery slots in b0.85 {#gallery-slots-104-to-100}
 
-The Gallery shrank from 104 slots in b0.7 to 100 in b0.85, with duplicates accounting for three of the four removed slots.
+The b0.7 Gallery had 104 images because Dave’s three D24 flashlight pictures appeared under both Dave and Misc. In b0.85 they appear only under Misc, bringing the itch.io total to 101.
 
-::: {.gallery-registration-change-table .table-responsive .table-scroll-compact}
-| Gallery change | Slot difference |
-|---|---:|
-| One older Dean Gallery image removed from the Dean category | −1 |
-| D24 Dave searching in the dark image 1 removed from Dave but retained under Misc | −1 duplicate |
-| D24 Dave searching in the dark image 2 removed from Dave but retained under Misc | −1 duplicate |
-| D24 Dave searching in the dark image 3 removed from Dave but retained under Misc | −1 duplicate |
-| **Total** | **−4** |
-:::
-
-All three flashlight images remain under Misc, but their duplicate buttons under Dave are gone.
-
-The missing Dean image is gone from both the b0.85 Gallery and the main story.
-
-For the current 100-slot structure, see [CG Gallery Completion Index](../collectibles/gallery.md).
+PrPr’s January 2025 release also omits the kiss after Dean’s D19 date, leaving 100 images. The itch.io release still has a slot for it in Memories at row 6, column 3, but there’s no known way to unlock it in normal play in b0.85. Check the total in your [Gallery](../collectibles/gallery.md) before looking up a slot.
 
 ## CG changes
 
@@ -210,7 +204,7 @@ You can see the driving CG in the aftermath of several D5/D6 Bad Endings and the
 
 Four older Dean adult CGs appeared in the D7 and D9 scenes in b0.7. Those scenes no longer show them in b0.85.
 
-Neither build counted these images toward the Gallery total, so they don’t account for the four missing slots.
+Neither build counted these images toward the Gallery total, so they don’t account for the change in slot count.
 
 ## Save interface
 

@@ -17,7 +17,7 @@ toc: true
 
 :::
 
-完成 Path A 或达成某些坏结局后，回到**主菜单**就能打开后记，游戏过程中的导航菜单里没有这个按钮。只走完 Path B 到 G 的常规结局不会解锁后记。
+后记入口在**主菜单**，游戏中途的菜单里找不到。走完 Path A，或看到 `BAD END` 字样的坏结局（例如 D5 的 Roswell、D21 的 Dominic），就能打开后记。单独走完 Path B 到 G 的常规结局不会解锁这个入口。
 
 走 Path A 时，看到 `PATH A: END` 后先读完盘点奖牌的对话，过早返回主菜单可能会暂时看不到后记按钮。
 
@@ -93,7 +93,7 @@ D14 A/B 回忆 Dave 父亲时，先解锁 Hoyt 的档案，接着解锁 Dave 和
 
 第一份 Thanatos 档案会在 Path A 后期的时间循环中解锁，最终检定时没集齐十二枚奖牌也能补上。如果后记里已经有了 `Roswell's Attempt`，可以直接回放这段剧情，退出并重启游戏后再查档案，不用特意留一枚奖牌不拿。
 
-走完 Path P 才能解锁 `Thanatos - Part 2`。
+Path P 出现 `THE END` 字样时，游戏就已记下 `Thanatos - Part 2`。之后还有 Dave 和 Orlando 的对话，想补 Memories 最后一张图，记得继续往下看。
 
 ### Dominic 与 Jack
 
@@ -118,73 +118,47 @@ b0.85 共收录 16 份角色档案，其中没有 Oswin。
 
 ## 追加场景
 
-### 固定顺序与解锁条件
+### 追加场景在菜单里的顺序 {#固定顺序与解锁条件}
+
+下表按 **PrPr 汉化整合版（2025 年 1 月 27 日）** 列出解锁条件。itch.io 原版的后日谈要[按顺序看](#后日谈的固定依赖链)。
 
 ::: {.additional-scenes-table .table-responsive .table-scroll-compact}
 
 | 顺序 | 追加场景 | 解锁条件 |
 |---:|---|---|
-| 1 | Dave's Demise | 看完 Path A 后期仅首次出现的 Dave 和 Roswell 两段剧情，和 `Roswell's Attempt` 一起解锁 |
-| 2 | Roswell's Attempt | 看完 Path A 后期仅首次出现的 Dave 和 Roswell 两段剧情，和 `Dave's Demise` 一起解锁 |
+| 1 | Dave's Demise | 首次走 Path A，读完 Roswell 视角后的短对话，和 `Roswell's Attempt` 一起解锁 |
+| 2 | Roswell's Attempt | 首次走 Path A，读完 Roswell 视角后的短对话，和 `Dave's Demise` 一起解锁 |
 | 3 | Tyson Epilogue（后日谈） | 完成 Path P，并解锁 Tyson 的角色档案 |
-| 4 | Dean Epilogue（后日谈） | 完成 Tyson 后日谈，并解锁 Dean 的角色档案 |
-| 5 | Orlando Epilogue（后日谈） | 完成 Dean 后日谈，并解锁 Orlando 的角色档案 |
-| 6 | Sal Epilogue（后日谈） | 完成 Orlando 后日谈，并解锁 Sal 的角色档案 |
-| 7 | Hoss Epilogue（后日谈） | 完成 Sal 后日谈，并解锁 Hoss 的角色档案 |
-| 8 | Dave Epilogue（后日谈） | 完成 Hoss 后日谈 |
-| 9 | Roswell Epilogue（后日谈） | 完成 Dave 后日谈 |
+| 4 | Dean Epilogue（后日谈） | 完成 Path P，并解锁 Dean 的角色档案 |
+| 5 | Orlando Epilogue（后日谈） | 完成 Path P，并解锁 Orlando 的角色档案 |
+| 6 | Sal Epilogue（后日谈） | 完成 Path P，并解锁 Sal 的角色档案 |
+| 7 | Hoss Epilogue（后日谈） | 完成 Path P，并解锁 Hoss 的角色档案 |
+| 8 | Dave Epilogue（后日谈） | 完成 Path P |
+| 9 | Roswell Epilogue（后日谈） | 完成 Path P |
 
 :::
 
 ### Dave's Demise 与 Roswell's Attempt
 
-在 Path A 后期首次看完 Dave 和 Roswell 的两段剧情后，后记就会同时解锁这两个场景，之后可以分别回放。
+首次走 Path A 时，Roswell 视角的剧情结束后还有一段短对话，读到下一次日期切换才会同时解锁这两个场景。如果此时主菜单还没有后记入口，继续走完 Path A 即可。
 
-### 后日谈的固定依赖链
+在 PrPr 整合版里回放 `Dave's Demise`，D24 林中父子俩走散后还能听到后续对话。itch.io 原版的回放只保留了走散前的对话。想重看自己当时走出的分支，可以读回首次走 Path A 时进树林前的存档。
 
-七段后日谈只能按如下固定顺序解锁：
+### 后日谈要按顺序看吗？ {#后日谈的固定依赖链}
 
-```text
-Tyson
-→ Dean
-→ Orlando
-→ Sal
-→ Hoss
-→ Dave
-→ Roswell
-```
+**PrPr 整合版**通关 Path P 后可以跳着看。即使没拿到 Tyson 的角色档案，也能先看 Dave 或 Roswell 的后日谈。
 
-前五段后日谈还需要对应的角色档案，最后两段没有这项要求。
+**itch.io 原版**要先通关 Path P 并拿到 Tyson 的角色档案，再按下面的顺序看完每一段。前五段还需要各自的角色档案。
 
-| 后日谈 | 需要的角色档案 |
-|---|---|
-| Tyson 后日谈 | Tyson |
-| Dean 后日谈 | Dean |
-| Orlando 后日谈 | Orlando |
-| Sal 后日谈 | Sal |
-| Hoss 后日谈 | Hoss |
-| Dave 后日谈 | 无 |
-| Roswell 后日谈 | 无 |
+Tyson → Dean → Orlando → Sal → Hoss → Dave → Roswell
 
-只有第一段 Tyson 后日谈直接要求完成 Path P，从 Dean 开始，每一段都要先看完上一段才能解锁。
+### 为什么下一段还显示 `?????`？ {#每段后日谈都必须接近播放完毕}
 
-### 后日谈要看到结尾 {#每段后日谈都必须接近播放完毕}
+刚通关或刚拿到角色档案时，退出游戏再启动，后记才会刷新。重启后如果只有个别角色的后日谈还锁着，对照上表查一下他们的档案。
 
-游戏在每段后日谈接近结尾时才记下进度。在此之前按 **End Replay（结束回放）** 退出，下一段就不会解锁。
+itch.io 原版要到每段后日谈接近结尾时才会记下进度，早期汉化版也可能沿用这个规则。如果提前按了 **End Replay（结束回放）**，重新播放上一段，等回放自行结束后再重启游戏。
 
-如果已经看到结尾，下一段却仍显示 `?????`，先重启游戏。若还没解锁，对照上表核对下一段所需的角色档案，再决定是否要重播上一段。
-
-::: {.callout-warning}
-## 后日谈解锁链卡在 `?????`
-
-请依次检查：
-
-1. 上一段是否看到了结尾，有没有提前按 **End Replay** 退出？
-2. 如果卡在 Dean 到 Hoss 之间，对应角色的档案解锁了吗？
-3. 是否已经完成 Path P 并取得 Tyson 档案，解锁了第一段后日谈？
-4. 上次解锁新条目或看完后日谈后，重启过游戏吗？
-5. 在 D1 重置过结局记录后，`Thanatos - Part 2` 和 Tyson 后日谈会重新锁定，已经看完的后日谈仍算完成。如果换过设备或沿用旧版进度，也要确认跨存档记录是否一并转移。
-:::
+在 D1 重置结局记录后，`Thanatos - Part 2` 和 Tyson 后日谈会重新锁定，已经看完的后日谈仍算完成。如果换过设备，还要确认跨存档记录有没有一起转过去。
 
 ## 背景资料
 

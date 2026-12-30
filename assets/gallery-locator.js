@@ -215,8 +215,12 @@
   };
   setupIndexToggle();
 
+  const layout = document.querySelector('#pw-gallery-gaps');
+  function loadGallery() {
+  const total = layout?.dataset.total === '101' ? 101 : 100;
+
   const EXPECTED_COUNTS = {
-    Memories: 72,
+    Memories: total - 28,
     Trauma: 28
   };
   const DEBOUNCE_DELAY = 150;
@@ -283,7 +287,7 @@
         throw new Error(`${tab} 画廊存在无法读取的行号`);
       }
 
-      if (cells.length !== 5) {
+      if (cells.length !== (total === 101 && tab === 'Memories' && row === 19 ? 2 : 5)) {
         throw new Error(`${tab} 行不是四列场景数据 ${row}`);
       }
 
@@ -367,11 +371,11 @@
   if (
     counts.Memories !== EXPECTED_COUNTS.Memories ||
     counts.Trauma !== EXPECTED_COUNTS.Trauma ||
-    records.length !== 100
+    records.length !== total
   ) {
     showReadError(
       new Error(
-        `预期 Memories 72、Trauma 28、合计 100；实际 ` +
+        `预期 Memories ${total - 28}、Trauma 28、合计 ${total}；实际 ` +
         `Memories ${counts.Memories}、Trauma ${counts.Trauma}、` +
         `合计 ${records.length}`
       )
@@ -568,8 +572,8 @@
       .map((detail) => detail.key);
 
     if (
-      details.length !== 100 ||
-      detailsByPosition.size !== 100 ||
+      details.length !== total ||
+      detailsByPosition.size !== total ||
       missingPositions.length > 0 ||
       extraPositions.length > 0
     ) {
@@ -596,6 +600,7 @@
       record.inGallery = true;
       record.searchText = [
         record.sceneLabel,
+        record.cellElement.dataset.scene === "deanlove" ? "deanlove" : "",
         record.metadata,
         record.date,
         pathSearchTerms(record.date),
@@ -635,7 +640,6 @@
 
     ensureTriggerTableScrollers();
     ensureNonGalleryTableScroller();
-    console.info("Gallery locator data linked: 100 张画廊 CG + 3 条非画廊记录");
   } catch (error) {
     showReadError(error, "画廊数据连接异常");
     return;
@@ -646,7 +650,7 @@
       <header class="gallery-locator-header">
         <h2 id="gallery-locator-title">CG 画廊定位器</h2>
         <p>可按游戏内页签和行列定位，也可搜索场景、日期、Path、剧情线索或角色分类。</p>
-        <p class="gallery-locator-count">已载入 100 张画廊 CG</p>
+        <p class="gallery-locator-count">已载入 ${total} 张画廊 CG</p>
       </header>
 
       <fieldset class="gallery-locator-section gallery-locator-exact">
@@ -833,6 +837,7 @@
   const replaceUrl = () => {
     const url = new URL(window.location.href);
     const params = url.searchParams;
+    params.set('slots', String(total));
     if (locationRecord) {
       params.set("tab", locationRecord.tab.toLowerCase());
       params.set("row", locationRecord.row);
@@ -1096,6 +1101,13 @@
     }
   });
 
+  const updateColumns = () => {
+    const last = tabSelect.value === 'Memories' && rowSelect.value === '19';
+    for (const opt of columnSelect.options) opt.disabled = last && opt.value !== '1';
+    if (last) columnSelect.value = '1';
+  };
+  rowSelect.addEventListener('change', updateColumns);
+  tabSelect.addEventListener('change', updateColumns);
   populateRows("Memories", 1);
 
   const parameters = new URLSearchParams(window.location.search);
@@ -1124,6 +1136,7 @@
   tabSelect.value = tab;
   populateRows(tab, row);
   columnSelect.value = String(column);
+  updateColumns();
 
   const initialRecord = hasValidLocationParameters
     ? recordsByPosition.get(
@@ -1146,6 +1159,7 @@
   if (initialRecord) locateRecord(initialRecord);
   if (initialQuery.trim()) restoreSearch(initialQuery);
 
+  if (document.readyState === 'complete') return;
   window.addEventListener("pageshow", () => {
     if (searchInput.value.trim()) {
       return;
@@ -1161,4 +1175,7 @@
       replaceUrl();
     }
   }, { once: true });
+  }
+  layout?.addEventListener('gallery-layout', loadGallery);
+  loadGallery();
 })();

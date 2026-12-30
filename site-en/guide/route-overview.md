@@ -50,7 +50,9 @@ You can identify the Route on the Save and Load screens by the slot’s backgrou
 | Hoss Route | purple |
 | Sal Route | bright green |
 
-The portrait and color identify your D4 partner, not your Path. A late Path A sequence temporarily replaces your partner’s portrait with Dave’s. Save again after that sequence to see your partner’s portrait return. There’s no need to replay D4.
+The portrait and color usually identify your D4 partner. On your first run through Path A, saves dated `23*` show Dave instead. Once the perspective switches back, new saves show your partner again.
+
+After `PATH A: END`, new saves show Dave both during the medal check and on Path P. You don’t need to go back to D4 to pick a partner again.
 
 ## Lettered Paths
 

@@ -4,34 +4,26 @@ description: "The Memories and Trauma grid order, earliest appearance dates, and
 toc: true
 ---
 
-In either tab of the Password b0.85 Gallery, you can identify a missing CG by its row and column or by the images next to the empty slot.
+The **itch.io release of b0.85** has 101 images, with 73 in Memories and 28 in Trauma. **PrPr’s January 27, 2025 release** has 100, with 72 in Memories and the same 28 in Trauma.
 
-- **Memories** contains 72 character and story CGs.
-- **Trauma** contains 28 images of deaths and other traumatic events.
-
-The `Gallery Completion: seen / total` counter covers all 100 images across both tabs.
+If you’re playing another build, use the number after the slash in `Gallery Completion`.
 
 ```{=html}
+<noscript>The table below uses the 100-slot order.</noscript>
 <details id="pw-gallery-gaps" hidden></details>
 ```
 
 ::: {.callout-important}
-## How to use this page
+## How the two layouts differ
 
-Count the four slots in each row **from left to right and then from top to bottom**.
+Read each row of four from left to right. The first 22 Memories slots are identical in both layouts, ending with the fourth image of Dean’s D19 date in row 6, column 2.
 
-For example:
-
-- Memories row 6, column 4 shows the kiss with Hoss in the hidden library.
-- Memories row 12, column 1 shows Dave brushing Tyson.
-- Trauma row 4, column 3 shows the folded note from D11.
-
-The grid lists scene names, while the trigger index gives the date, route and nearby dialogue for each scene.
+In the **101-image** Gallery, row 6, column 3 shows the kiss after Dean’s D19 date. Hoss’s pool scene follows in column 4. The **100-image** Gallery skips Dean’s kiss, moving Hoss to column 3 and every later Memories image back one slot. Trauma stays the same.
 :::
 
 ## Unlock mechanics
 
-Most Gallery buttons unlock as soon as you see the CG in the story. The last slot in Trauma also requires the first 47 images in Memories. The game keeps a separate record of the images you’ve seen, so you can load an earlier save or delete a story save without losing them.
+Most Gallery buttons unlock as soon as you see the CG in the story. The last slot in Trauma also checks a group of images at the start of Memories, as detailed at the bottom of this page. The game keeps a separate record of the images you’ve seen, so you can load an earlier save or delete a story save without losing them.
 
 The D1 Vault reset clears ending records but leaves the Gallery intact. You don’t need to reset your endings to fill a gap in the Gallery.
 
@@ -101,6 +93,8 @@ Look for the scene under the character’s name to check the day and the surroun
 ## Expand the trigger index by character
 
 On D6, you can choose `Visit the Vault.` on any route except Roswell’s. Each D6 password shows the vision for that character, whoever your partner is. To save your partner you need his own password, and on some routes your next choices matter too.
+
+To get the D8 choice between **Reveal Oz** and **Support Benson**, pass the D7 Vault check. If you see **Reveal Oz** and **Stay Quiet** instead, you’re on the failure branch. Go back to D7.
 
 **D23 A Redux** is Roswell’s view of D23, marked `23*` in the game. **D24 A Redux** leads to the Path A ending. After you’ve seen both Dave’s and Roswell’s sequences, later runs skip them. To revisit the envelope photos or Dave’s final moments, open Additional Scenes in the Compendium and replay **Dave's Demise**. For the scene where Oswin hugs Roswell, replay **Roswell's Attempt**.
 
@@ -247,7 +241,7 @@ On D6, you can choose `Visit the Vault.` on any route except Roswell’s. Each D
 | <a href="#gallery-trauma-r7-c1">Dave death aftermath 3</a><br><small>Trauma · row 7, column 1</small> | Yes | D24 A<br>During Dave’s first D24 sequence. Replay it in Dave's Demise. | Orlando "Is it Dean? Tyson?" / Sal "I'm not... Oh... Oh no..." |
 | <a href="#gallery-trauma-r7-c2">D23F Thanatos conversation 1</a><br><small>Trauma · row 7, column 2</small> | Yes | D23F<br>Also shown on D24 every time you take Path B, but only the first time through this scene on Path A. | "I almost jumped upon hearing Thanatos speak, though I couldn't see him." / Thanatos "WELL... NOT AS IF SLEEPING IS A GOOD OPTION THESE DAYS, HUH? " |
 | <a href="#gallery-trauma-r7-c3">D23F Thanatos conversation 2</a><br><small>Trauma · row 7, column 3</small> | Yes | D23F<br>Also shown on D24 every time you take Path B, but only the first time through this scene on Path A. | "He climbed up into view by the window, looking to the outside world and waving me off over his shoulder." / Thanatos "REALLY MESSED UP THING TO DO, DAVE." |
-| <a href="#gallery-trauma-r7-c4">D24 Dave and Thanatos conversation</a><br><small>Trauma · row 7, column 4</small> | Yes | D24 A<br>During Dave’s first D24 sequence or the Dave's Demise replay. The button also requires the first 47 CGs in Memories. | Thanatos "...SORRY. " / Thanatos "IS THAT OKAY? MASTER?" |
+| <a href="#gallery-trauma-r7-c4">D24 Dave and Thanatos conversation</a><br><small>Trauma · row 7, column 4</small> | Yes | D24 A<br>During Dave’s first D24 sequence or the Dave's Demise replay. You also need every image in Memories up to and including Tyson’s D19 kiss (the first 47 if the total is 100, or 48 if it’s 101). | Thanatos "...SORRY. " / Thanatos "IS THAT OKAY? MASTER?" |
 
 :::
 
@@ -289,14 +283,14 @@ On D6, you can choose `Visit the Vault.` on any route except Roswell’s. Each D
 
 ## Images outside the Gallery
 
-These three images appear in the story but don’t count toward the 100 CGs in the b0.85 Gallery.
+These three images appear in the story but don’t count toward either Gallery total.
 
 ::: {#gallery-non-gallery-index .gallery-non-gallery-index}
 
 | Scene | Gallery entry | Earliest appearance | Story clue |
 |---|---|---|---|
 | <span class="gallery-scene-label">D23 envelope photo of white-furred man</span> | No | D23 A<br>During Dave’s first D23 sequence. Replay it in Dave's Demise. | "Carefully I looked at the man's features. He looked like a magician, or maybe it was just the fancy cut of his coat. His white fur did remind me a little of the Easter Bunny though. " / "Oswin said it'd be fine if I read the note, so long as Roswell got it too. Though I wasn't sure if the rules still applied given the assumption was that I'd be the one getting back." |
-| <span class="gallery-scene-label">D22 additional Hammond family photo</span> | No | D22 A<br>Only if Oswin is alive. The quoted lines are from the other branch of this scene. | "I breathed out, shaking my head." / Dave "But now Oswin is dead, and wondering about that probably doesn't matter." |
+| <span class="gallery-scene-label">D22 additional Hammond family photo</span> | No | D22 A<br>Dave checks the back of the photo only if Oswin is alive. | Dave "Flora... Huh." / Thanatos "THAT'D BE FLORENCIA. OR AT LEAST WHAT OSWIN AND REGINALD CALLED HER." |
 | <span class="gallery-scene-label">Roswell Epilogue image</span> | No | Roswell Epilogue | Thanatos "I understand. " / Roswell "No, you're an assistant for work. " |
 
 :::
@@ -304,7 +298,12 @@ These three images appear in the story but don’t count toward the 100 CGs in t
 ::: {.callout-warning}
 ## If Trauma row 7, column 4 is still missing
 
-In b0.85, this button checks whether you’ve seen both the D24 CG and **all 47 CGs from the start of Memories through row 12, column 3** (Tyson’s D19 kiss). If you remember seeing the CG but the button is still locked, check those slots first.
+To open this slot, you need to see the D24 conversation CG and collect every image in Memories from the first slot through **Tyson’s D19 kiss**.
+
+- **101 images** — Tyson’s kiss is in row 12, column 4. The first 48 images include Dean’s kiss in row 6, column 3. There’s no known way to unlock Dean’s kiss in normal b0.85 play. If it’s the only image missing, the last Trauma slot stays locked even at **100/101**.
+- **100 images** — Tyson’s kiss is in row 12, column 3. You need the first 47 images, including the kiss.
+
+In b0.7, Dean’s kiss appeared after his D19 date. If your Gallery progress carried over from b0.7, you may already have the image. Copying a story save alone may leave it locked.
 
 The CG appears near the end of Dave’s conversation with Thanatos the first time you reach D24 on Path A. Later runs skip this scene. If you missed it, play **Dave's Demise** to the end in the Compendium. If the button opens but the count hasn’t changed, restart the game to refresh the total.
 :::

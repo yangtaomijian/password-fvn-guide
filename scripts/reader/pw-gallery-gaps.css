@@ -67,3 +67,6 @@
   #pw-gallery-gaps .pg-cell{font-size:.8rem;padding:.4rem .06rem;hyphens:auto}
 }
 @media print{#pw-gallery-gaps,#gallery-locator-root .pg-back{display:none}}
+.pg-layout{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-weight:600}
+.pg-layout button{background:transparent;color:inherit;font:inherit;border:1px solid var(--pw-border-strong);border-radius:.5rem;min-width:4rem;min-height:44px}
+.pg-layout button[aria-pressed=true]{background:var(--pw-primary);color:var(--pw-on-primary);box-shadow:inset 0 -3px currentColor}

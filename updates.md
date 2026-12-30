@@ -72,6 +72,14 @@ b0.7 和 b0.85 的差异见[版本档案](versions/b085-changes.md)。
 
 ## 版本更新 {#guide-versions .update-group .major-update}
 
+### b0.85 · 版本差异与攻略勘误 {#corrections-b085}
+
+<time datetime="2026-12-31">2026 年 12 月 31 日</time>
+
+- 中文攻略以 PrPr 汉化组 2025 年 1 月 27 日发布的整合版为准，英文攻略以 itch.io 官方原版为准。[版本档案](versions/b085-changes.md#b085-editions)列出了两版画廊、后日谈和林中对话回放的差异。
+- [画廊查漏](collectibles/gallery.md)支持 100 格和 101 格两种排列，补充了 Dean 的接吻图对 Trauma 最后一格的影响。
+- 修正了部分[奖牌](collectibles/medals.md)记入后记的时间、[路线分支](guide/path-system.md)和[追加场景](collectibles/compendium.md)的解锁条件。
+
 ### b0.85 · 攻略首版 {#first-edition}
 
 - **2026 年 7 月 29 日**，中文攻略首次上线，涵盖角色线与字母线、密码分级提示、奖牌、画廊和后记。

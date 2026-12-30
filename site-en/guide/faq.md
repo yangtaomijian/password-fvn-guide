@@ -70,9 +70,12 @@ You can still lose medals if you clear all game data or transfer only your regul
 
 ### How do I locate a missing Gallery CG?
 
-Open the [CG Gallery Completion Index](../collectibles/gallery.md) and look up the gap by tab, row and column. You can also search the 72 Memories and 28 Trauma entries by scene name, day, Path, story clue or character.
+Match the total after the slash in `Gallery Completion` to the [CG Gallery Completion Index](../collectibles/gallery.md). Both releases have 28 Trauma images. The last slot requires its own image and every Memories image up to and including Tyson’s D19 kiss.
 
-Some story images have no Gallery entry. If the total hasn’t updated, restart the game. If you’ve seen the image in Trauma row 7, column 4 but the slot is still locked, check that you’ve also seen the first 47 images in Memories, through row 12, column 3.
+- **itch.io (101 images)** requires the first 48 Memories images, through row 12, column 4. These include Dean’s kiss at row 6, column 3, which has no known unlock in normal b0.85 play. If that’s the only image missing, the last Trauma slot stays locked even at **100/101**.
+- **PrPr’s January 2025 release (100 images)** requires the first 47, through row 12, column 3.
+
+If only the count looks out of date, restart the game and check again.
 
 ### Does affection determine whether I can complete the game?
 
@@ -82,17 +85,21 @@ It changes dialogue, intimate options, some CGs, and the D19 relationship outcom
 
 ### Why is a Compendium entry still locked?
 
-Try restarting the game first so the Compendium can display any entries you just unlocked.
+Restart the game to refresh the Compendium. In the itch.io release, finish Path P and unlock Tyson’s Cast File, then watch the Epilogues in the order listed in the [Compendium Unlock Index](../collectibles/compendium.md). Choosing **End Replay** too early can leave the next one locked.
 
-If it’s still locked, check the [Compendium Unlock Index](../collectibles/compendium.md). Each of the first five Epilogues requires the matching Cast File. To unlock the first one, you’ll need Tyson’s Cast File and the Path P ending. From the second Epilogue onward, you also need to finish the previous one, so choosing **End Replay** too early can leave the next one locked.
+PrPr’s January 2025 release lets you watch them in any order after Path P. The first five still require their respective Cast Files.
+
+### Why is the conversation in the woods different when I replay Dave's Demise?
+
+On your first run through Path A, earlier choices affect how much Dave hears in the woods. In the itch.io replay, the conversation ends when Dave loses sight of his father. PrPr’s January 2025 release plays more of their conversation. To hear your own version again, load a save from just before the woods on your first run.
 
 ## Interface and Version
 
 ### Why does the character on the main menu change or disappear?
 
-The main menu uses your newest save. It shows Dave before you pick a partner and an empty background if the save is marked Path E. In one branch of Path D the ending is E but the save still says D, so your partner stays on the menu.
+The main menu uses your newest save. It shows Dave before you pick a partner and an empty background if the save is marked Path E. Saving Benson at the mill on Path D leads to the Path E ending, but the save still says D, so your partner stays on the menu.
 
-If a late Path A scene temporarily changes the menu character, continue the story and make a new save to restore the usual display.
+On your first run through Path A, a save dated `23*` puts Dave on the main menu. Save again once the perspective switches back to see your partner return. Saves made after `PATH A: END` show Dave again, including those on Path P.
 
 ### Why does my game not match this guide?
 
@@ -114,4 +121,4 @@ If you ask in the comments or contact me directly, please include the following 
 3. whether the relevant D10 or D17 check succeeded;
 4. the exact name of the missing medal, Cast File, Lore entry or Additional Scene. For a Gallery CG, give the Memories/Trauma tab, row and column, plus the scene name if you know it.
 
-Restart the game before reporting a Gallery or Compendium display problem. If a later Epilogue is still locked, also check that you watched the previous one to the end.
+If a Gallery or Compendium entry is still missing after a restart, include the release you’re playing and the total shown in your Gallery.

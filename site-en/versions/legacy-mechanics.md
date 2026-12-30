@@ -78,7 +78,7 @@ Each replay covers just one part of Path A.
 
 `Roswell's Attempt` picks up with Roswell and ends before the rest of Path A resumes.
 
-The game records the CGs you see and any cross-save progress you earn during a replay. Even after watching `Dave's Demise`, you still need the first 47 images in Memories to open the last slot in Trauma (row 7, column 4).
+Replay CGs and cross-save progress carry over. Even after watching `Dave's Demise`, the last Trauma slot also requires every Memories image through the D19 Tyson kiss. That’s 47 images in the 100-slot layout or 48 in the [101-slot layout](../collectibles/gallery.md), which includes a Dean image with no known story unlock.
 
 ## D8 Oswin free-text conversation
 

@@ -65,6 +65,8 @@ D8 的选择不会立即改变画面和存档里的字母线，要等相关事�
 
 同样是选 **Save Benson.**，Oswin 还活着时可以留在 Path C，Oswin 已死时则会走向全员死亡的 Path E 结局。
 
+Path C 和 D 结局的 **Resonate?** 可以回到 D10 金库。Path E 的三种结局都没有这个选项。如果在 D11 杀了 Sal，要读回泳池边动手前的存档。如果是从 Path D 在磨坊救下 Benson，读回救援前改选 **Save Sal.** 就能留在 D。
+
 Path A 和 Path B 则会继续推进到 D17 的密码检定。
 
 ::: {.d17-path-table .table-responsive}
@@ -82,7 +84,7 @@ Path A 和 Path B 则会继续推进到 D17 的密码检定。
 
 D19 的灾难会让剧情在 D20 转入 Path F 或 Path G，之后到 D21 就要在 **Stay.** 和 **Leave.** 之间选择。
 
-选 **Leave.**，Dave 会独自离开队伍，触发 `BAD END: DOMINIC`。常规 Path F 和 Path G 结局都可以选 **Resonate?**，这个坏结局则没有该选项。
+选 **Leave.**，Dave 会独自离开队伍，触发 `BAD END: DOMINIC`。想回到 D17 重试密码，要选 **Stay.** 并走完 Path F 或 G，结局才会出现 **Resonate?**。
 
 ### Tyson 线的特殊情况
 

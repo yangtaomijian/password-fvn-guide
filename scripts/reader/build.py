@@ -81,6 +81,8 @@ for page in ROOT.rglob('*.html'):
     if rel.parent.name == 'collectibles' and page.stem in ('gallery', 'medals'):
         tool = 'pw-gallery-gaps' if page.stem == 'gallery' else 'pw-medal-finder'
         head += style(tool + '.css')
+        if page.stem == 'gallery':
+            head += script('pw-gallery-layout.js')
         tail += script(tool + '.js')
     text = text.replace('</head>', head + '</head>', 1).replace('</body>', tail + '</body>', 1)
     if head not in text or tail not in text or (routes and routes not in text):

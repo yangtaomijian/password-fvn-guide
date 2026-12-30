@@ -66,6 +66,8 @@ Saving Sal on Path C leads to Benson’s death and Oswin’s suicide, which send
 
 If you choose **Save Benson.** while Oswin is alive, you stay on Path C. If Oswin is already dead, everyone dies despite the rescue and you get the Path E ending.
 
+At the end of Path C or D, **Resonate?** takes you back to the D10 Vault. None of the three Path E endings offers that choice. If you killed Sal on D11, load a save from before the decision at the pool. If you saved Benson at the mill on Path D, load a save from before the rescue and choose **Save Sal.** to stay on D.
+
 Path A and Path B instead continue to the D17 password check.
 
 ::: {.d17-path-table .table-responsive}
@@ -83,7 +85,7 @@ Outside Tyson’s Route, failing the D17 check leads to disaster on D19. On D20 
 
 If the D19 disaster sends you to Path F or Path G on D20, you’ll face a choice on D21 between **Stay.** and **Leave.**
 
-Choosing **Leave.** sends Dave off on his own and triggers `BAD END: DOMINIC`. This ending lacks the **Resonate?** prompt you get at the regular Path F and G endings.
+Choosing **Leave.** sends Dave off on his own and triggers `BAD END: DOMINIC`. To retry the D17 password via **Resonate?**, choose **Stay.** and finish Path F or G.
 
 ### Tyson Route exception
 

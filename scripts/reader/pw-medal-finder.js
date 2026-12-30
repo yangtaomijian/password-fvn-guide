@@ -144,7 +144,7 @@
       tip = tr('同一角色线的 D16 A/B 盘点也能补记，不必重走 D9。','It counts on D9. A save on the same route before the D16 medal review on Path A or B also works.');
 
     } else if (name==='Gemini') {
-      tip = tr('只见过半枚时不会记入后记，要等到 D25 两半自动合成才算拿到，不必重走 Tyson 线。','The medal counts once the two halves join automatically on D25, regardless of your partner.');
+      tip = tr('D25 B，Tyson 拿出半枚奖牌后，听他说完两半都找到了即可，不必重走 Tyson 线。','On D25 B, keep reading after Tyson shows you half the medal. It counts on any route.');
     } else if (name==='Scorpio') {
       tip = tr('即使当场没说出星座名称，也已经记录。','It counts even though the sign is not named in that scene.');
     } else if (ending) {

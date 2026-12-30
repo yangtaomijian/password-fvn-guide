@@ -49,7 +49,7 @@ For exact discovery and recording points, see [Twelve-Medal Collection Guide](..
 
 ## Why some medals are recorded more than once
 
-Some branches award the same medal, and an inventory scene can record one you’ve already found. For example, the D16 inventory on Path A or B can confirm Pisces, Cancer and Capricorn again after their D9 scenes.
+If you’re missing Pisces, Cancer or Capricorn, a save on the corresponding character’s route just before the D16 inventory on Path A or B lets you pick up the medal without going back to D9. For Libra, keep playing after the inventory until Hoss finds it in the hidden library.
 
 Finish Path A for Virgo or Path B for Sagittarius. You can earn either medal even if Dave stays single on D19.
 
@@ -71,7 +71,7 @@ After `PATH A: END`, the game counts the medals in your collection.
 
 Finding the twelfth medal on another Path won’t open Path P on the spot.
 
-If you’ve already finished Path A, collect the missing medals and finish Path A again so the game can check the full set.
+Keep a separate save just before `PATH A: END`. Once you have the missing medals, reload that save and play through the ending and the count. A save made halfway through the count may already have skipped a medal you were missing.
 :::
 
 ## Compendium and medal progress

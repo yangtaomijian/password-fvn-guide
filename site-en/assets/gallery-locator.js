@@ -221,8 +221,12 @@
   };
   setupIndexToggle();
 
+  const layout = document.querySelector('#pw-gallery-gaps');
+  function loadGallery() {
+  const total = layout?.dataset.total === '101' ? 101 : 100;
+
   const EXPECTED_COUNTS = {
-    Memories: 72,
+    Memories: total - 28,
     Trauma: 28
   };
   const DEBOUNCE_DELAY = 150;
@@ -282,7 +286,7 @@
         throw new Error(`${tab} Gallery contains an unreadable row number`);
       }
 
-      if (cells.length !== 5) {
+      if (cells.length !== (total === 101 && tab === 'Memories' && row === 19 ? 2 : 5)) {
         throw new Error(`${tab} row does not contain four scene cells ${row}`);
       }
 
@@ -366,11 +370,11 @@
   if (
     counts.Memories !== EXPECTED_COUNTS.Memories ||
     counts.Trauma !== EXPECTED_COUNTS.Trauma ||
-    records.length !== 100
+    records.length !== total
   ) {
     showReadError(
       new Error(
-        `Expected Memories 72, Trauma 28, total 100; found ` +
+        `Expected Memories ${total - 28}, Trauma 28, total ${total}; found ` +
         `Memories ${counts.Memories}, Trauma ${counts.Trauma}, ` +
         `total ${records.length}`
       )
@@ -567,8 +571,8 @@
       .map((detail) => detail.key);
 
     if (
-      details.length !== 100 ||
-      detailsByPosition.size !== 100 ||
+      details.length !== total ||
+      detailsByPosition.size !== total ||
       missingPositions.length > 0 ||
       extraPositions.length > 0
     ) {
@@ -595,6 +599,7 @@
       record.inGallery = true;
       record.searchText = [
         record.sceneLabel,
+        record.cellElement.dataset.scene === "deanlove" ? "deanlove" : "",
         record.metadata,
         record.date,
         pathSearchTerms(record.date),
@@ -636,7 +641,6 @@
 
     ensureTriggerTableScrollers();
     ensureNonGalleryTableScroller();
-    console.info("Gallery locator data linked: 100 Gallery + 3 non-Gallery");
   } catch (error) {
     showReadError(error, "Unable to link Gallery data");
     return;
@@ -647,7 +651,7 @@
       <header class="gallery-locator-header">
         <h2 id="gallery-locator-title">CG Gallery Locator</h2>
         <p>Locate a Gallery scene by tab and grid position, or search by scene, date, Path, story clue, or character category.</p>
-        <p class="gallery-locator-count">100 Gallery CGs loaded</p>
+        <p class="gallery-locator-count">${total} Gallery CGs loaded</p>
       </header>
 
       <fieldset class="gallery-locator-section gallery-locator-exact">
@@ -834,6 +838,7 @@
   const replaceUrl = () => {
     const url = new URL(window.location.href);
     const params = url.searchParams;
+    params.set('slots', String(total));
     if (locationRecord) {
       params.set("tab", locationRecord.tab.toLowerCase());
       params.set("row", locationRecord.row);
@@ -1100,6 +1105,13 @@
     }
   });
 
+  const updateColumns = () => {
+    const last = tabSelect.value === 'Memories' && rowSelect.value === '19';
+    for (const opt of columnSelect.options) opt.disabled = last && opt.value !== '1';
+    if (last) columnSelect.value = '1';
+  };
+  rowSelect.addEventListener('change', updateColumns);
+  tabSelect.addEventListener('change', updateColumns);
   populateRows("Memories", 1);
 
   const parameters = new URLSearchParams(window.location.search);
@@ -1128,6 +1140,7 @@
   tabSelect.value = tab;
   populateRows(tab, row);
   columnSelect.value = String(column);
+  updateColumns();
 
   const initialRecord = hasValidLocationParameters
     ? recordsByPosition.get(
@@ -1150,6 +1163,7 @@
   if (initialRecord) locateRecord(initialRecord);
   if (initialQuery.trim()) restoreSearch(initialQuery);
 
+  if (document.readyState === 'complete') return;
   window.addEventListener("pageshow", () => {
     if (searchInput.value.trim()) {
       return;
@@ -1165,6 +1179,9 @@
       replaceUrl();
     }
   }, { once: true });
+  }
+  layout?.addEventListener('gallery-layout', loadGallery);
+  loadGallery();
   };
 
   if (document.readyState === "loading") {

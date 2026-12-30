@@ -76,7 +76,7 @@ b0.85 在后记的**追加场景**中加入了两个对应条目：
 
 `Roswell's Attempt` 从 Roswell 的剧情开始，在回到 Path A 后续剧情之前结束。
 
-回放时看过的 CG 和触发的跨存档进度都会保留。不过，即使看完了 `Dave's Demise`，也得集齐 Memories 的前 47 张图，才能在画廊打开 Trauma 的最后一格（第 7 行第 4 列）。
+回放时看过的 CG 和触发的跨存档进度都会保留。即使看完了 `Dave's Demise`，要打开 Trauma 最后一格，仍须集齐 Memories 开头到 D19 Tyson 亲吻为止的图片。总数 100 时要集齐前 47 张，[总数 101 时](../collectibles/gallery.md)则要集齐前 48 张，其中一张 Dean 的图目前还没找到常规解锁方法。
 
 ## D8 Oswin 自由文字问答
 

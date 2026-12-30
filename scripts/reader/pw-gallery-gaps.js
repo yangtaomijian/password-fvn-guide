@@ -1,6 +1,17 @@
 (() => {
   'use strict';
   const root = document.getElementById('pw-gallery-gaps');
+  if (!root) return;
+  root.addEventListener('gallery-layout', render);
+  render();
+  function render(){
+  const extended=root.dataset.total==='101';
+  const rows=extended ? 19 : 18;
+  const chosen=new Set([...root.querySelectorAll('.pg-cell[aria-pressed="true"]')].map(b=>b.dataset.scene));
+  const revealed=root.querySelector('.pg-toggle')?.checked || false;
+  const trauma=root.querySelector('[data-gap-tab="trauma"]')?.getAttribute('aria-pressed')==='true';
+  root.hidden=true;
+  root.replaceChildren();
   const tab = document.getElementById('gallery-locator-tab');
   const row = document.getElementById('gallery-locator-row');
   const col = document.getElementById('gallery-locator-column');
@@ -10,7 +21,7 @@
   if (!root || !root.hidden || !tab || !row || !col || !go || !detail) return;
   const en = document.documentElement.lang.startsWith('en');
   const t = (zh, english) => en ? english : zh;
-  const tabs = [['memories','Memories',18],['trauma','Trauma',7]];
+  const tabs = [['memories','Memories',rows],['trauma','Trauma',7]];
   const dates = new Map();
   // The locator has already matched these cells to the full trigger index.
   // Read the existing trigger table only once. Do not keep a parallel list of conditions.
@@ -26,7 +37,12 @@
     const m = /^gallery-((memories|trauma)-r([1-9]\d*)-c([1-4]))$/.exec(cell.id);
     const stage = cell.querySelector('small')?.textContent.trim();
     const day = /^D([1-9]\d?)(?:\s*([A-GP])(?:\/[A-G])?(?: Redux)?|\s*\/\s*(D\d+))?$/.exec(stage);
-    if (!m || !day || dates.has(m[1]) || Number(m[3]) > (m[2] === 'memories' ? 18 : 7)) return;
+    if (extended && cell.id === 'gallery-memories-r6-c3') {
+      dates.set(m[1], {label:'—', post:false, scene:cell.querySelector('.gallery-scene-label').textContent,
+        unlock:clues.get(cell.id), sort:999});
+      continue;
+    }
+    if (!m || !day || dates.has(m[1]) || Number(m[3]) > (m[2] === 'memories' ? rows : 7)) return;
     // The six post-ending slots restart at D1. Keep them after the regular days.
     const post = day[2] === 'P';
     const label = 'D'+day[1]+(day[3] ? '/'+day[3] : '')+(post ? '*' : '');
@@ -37,7 +53,7 @@
     const unlock=[route && 'Path '+route,clue.slice(stage.length).replace(/^ · /,'')].filter(Boolean).join(' · ');
     dates.set(m[1], {label, post, scene, unlock, sort:Number(day[1]) + (post ? 100 : 0)});
   }
-  if(dates.size !== 100) return;
+  if(dates.size !== (extended?101:100)) return;
   const el = (tag,cls,text) => {
     const e = document.createElement(tag);
     e.className = 'pg-'+cls;
@@ -115,7 +131,9 @@
   });
   const tip=el('div','tip',t('同一天的场景可能分属不同路线，行列链接中的对白含剧透。','Scenes on the same day may require different routes. The dialogue linked from each slot contains spoilers.'));
   const postNote=el('div','tip',t('* 这条路线在结局后重新从 D1 计日。','* On this route, the day count restarts at D1 after an ending.'));
-  const lastNote=el('div','tip',t('解锁 Trauma 最后一格还需集齐 Memories 前 47 张。','The last Trauma slot also requires the first 47 images in Memories.'));
+  const lastNote=el('div','tip',extended
+    ? t('Trauma 最后一格还需要 Memories 前 48 张，包括目前没有常规解锁方法的 Dean 额外画面。','The final Trauma slot requires the first 48 Memories images, including the extra Dean image with no known story unlock.')
+    : t('解锁 Trauma 最后一格还需集齐 Memories 前 47 张。','The last Trauma slot also requires the first 47 images in Memories.'));
   const position=item=>t('第 '+item.r+' 行第 '+item.c+' 列','Row '+item.r+', column '+item.c);
   for(const [key,name,rows] of tabs) {
     const board=el('div','board');
@@ -129,7 +147,7 @@
       findScene();
     });
     button.dataset.gapTab=key;
-    board.hidden=key!=='memories';
+    board.hidden=key!==(trauma?'trauma':'memories');
     press(button,!board.hidden);
     switches.append(button);
     groups.push({button,board,key,name});
@@ -142,6 +160,7 @@
       line.append(el('span','axis',String(r)));
       for(let c=1;c<=4;c++){
         const id=key+'-r'+r+'-c'+c;
+        if (key==='memories' && r===19 && c>1) continue;
         const item={id,key,name,r,c,day:dates.get(id),order:items.length};
         const button=btn('cell','',()=>{
           item.expanded=false;
@@ -149,6 +168,8 @@
           paint();
         });
         button.dataset.gap=id;
+        button.dataset.scene=document.getElementById('gallery-'+id).dataset.scene;
+        if (chosen.has(button.dataset.scene)) selected.set(id,item);
         button.setAttribute('aria-label',name+' · '+position(item));
         item.button=button;
         items.push(item);
@@ -206,7 +227,7 @@
       const info=el('div','info');
       const header=el('div','header');
       const link=el('a','link');
-      link.href='?tab='+item.key+'&row='+item.r+'&col='+item.c+'#gallery-locator-root';
+      link.href='?slots='+(extended?101:100)+'&tab='+item.key+'&row='+item.r+'&col='+item.c+'#gallery-locator-root';
       const label=item.name+' · '+position(item);
       link.setAttribute('aria-label',item.day.label+' · '+label+t('，查看详情（含剧透）',', view details (spoilers)'));
       link.textContent=item.name+' · '+t(item.r+' 行 '+item.c+' 列','R'+item.r+' C'+item.c);
@@ -238,8 +259,10 @@
       return line;
     }));
   }
-  toggle.checked=false;
+  toggle.checked=revealed;
+  finder.hidden=!revealed;
   query.value='';
   paint();
   root.hidden=false;
+  }
 })();
