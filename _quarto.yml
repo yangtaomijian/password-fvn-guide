@@ -219,8 +219,8 @@ format:
     variables:
       lang: zh-CN
     theme:
-      light: cosmo
-      dark: [cosmo, assets/pw-dark.scss]
+      light: [cosmo, assets/system-fonts.scss]
+      dark: [cosmo, assets/system-fonts.scss, assets/pw-dark.scss]
     respect-user-color-scheme: true
     css:
       - assets/pw-guide-theme.css

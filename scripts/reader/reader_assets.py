@@ -56,8 +56,8 @@ def homepage(root, file, page):
         (dest / filename).write_bytes(data)
         return filename
 
-    # Both languages have identical CSS and fonts. Keep original styles and full
-    # fonts on every non-home page. The OFL text stays beside the subset.
+    # Only the publication layer and fonts are shared across both home pages.
+    # Keep the full fonts on inner pages and the OFL text beside the subset.
     for common in ('assets/pw-publication-v2a.css', 'assets/fonts/newsreader-latin-standard-normal.woff2',
                    'site_libs/bootstrap/bootstrap-icons.css', 'site_libs/bootstrap/bootstrap-icons.woff'):
         assert (root/common).read_bytes() == (root/'en'/common).read_bytes()
@@ -67,14 +67,47 @@ def homepage(root, file, page):
     (dest / 'Newsreader-OFL.txt').write_bytes((assets / 'Newsreader-OFL.txt').read_bytes())
     pub = (root/'assets/pw-publication-v2a.css').read_text()
     assert pub.count('url(') == 1 and 'fonts/newsreader-latin-standard-normal.woff2' in pub
-    pub_css = resource('publication.css', pub.replace('fonts/newsreader-latin-standard-normal.woff2',news).encode())
-
-    assert (file.parent/'assets/home-scene/vault.webp').is_file()
+    pub = pub.replace('fonts/newsreader-latin-standard-normal.woff2', news)
+    resource('publication.css', pub.encode())  # Older open tabs still link to this file.
     base = ('../' if file.parent.name == 'en' else '') + 'assets/home-fast/'
-    for old, new in (('site_libs/bootstrap/bootstrap-icons.css', icon_css),
-                     ('assets/pw-publication-v2a.css', pub_css)):
-        assert page.count('href="'+old+'"') == 1
-        page = page.replace('href="'+old+'"','href="'+base+new+'"')
+    assert (file.parent/'assets/home-scene/vault.webp').is_file()
+    assert page.count('href="site_libs/bootstrap/bootstrap-icons.css"') == 1
+    page = page.replace('href="site_libs/bootstrap/bootstrap-icons.css"', f'href="{base}{icon_css}"')
+
+    # Keep the cascade in document order. Cursor and scene CSS stay beside their images.
+    styles = re.compile(r'<link rel="stylesheet" href="assets/(pw-(?!cursor\.)[\w-]+\.css)(?:\?v=[\da-f]+)?">')
+    links = list(styles.finditer(page.split('</head>', 1)[0]))
+    if not links or links[-1][1] != 'pw-reading.css' or links[0][1] != 'pw-guide-theme.css':
+        raise ValueError('Check the order of home styles')
+    start, end = links[0].start(), links[-1].end()
+    if styles.sub('', page[start:end]).strip():
+        raise ValueError('Unexpected markup between home styles')
+    has_tables = '<table' in page
+    sheets = []
+    for link in links:
+        name = link[1]
+        if name in ('pw-reference-v2b.css', 'pw-gallery-v2c.css') and not has_tables:
+            continue
+        if name == 'pw-publication-v2a.css':
+            sheets.append(pub)
+            continue
+        css = (file.parent / 'assets' / name).read_text()
+        if re.search(r'url\(|@import|@charset', css, re.I):
+            raise ValueError(f'Check relative paths before bundling {name}')
+        sheets.append(css)
+    home_css = resource('home.css', '\n'.join(sheets).encode())
+    page = page[:start] + f'<link rel="stylesheet" href="{base}{home_css}">' + page[end:]
+    if not has_tables:
+        page = page.replace('<script src="./assets/pw-reference-v2b.js" defer=""></script>', '')
+
+    # These helpers are consumed at DOMContentLoaded. Keep search and nav in their
+    # original order so their listeners still run before the page's own handlers.
+    for src in ('clipboard/clipboard.min.js', 'quarto-html/popper.min.js',
+                'quarto-html/tippy.umd.min.js', 'quarto-html/anchor.min.js',
+                'bootstrap/bootstrap.min.js'):
+        tag = f'<script src="site_libs/{src}"></script>'
+        page = page.replace(tag, f'<script defer src="site_libs/{src}"></script>')
+
     page, n = re.subn(r'(<link href="[^"]+" rel=")stylesheet(" [^>]*class="quarto-color-scheme quarto-color-alternate")',r'\1disabled-stylesheet\2',page)
     assert n == 2
     # Keep the light base. Bring in the alternate layer before paint only

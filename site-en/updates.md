@@ -35,6 +35,10 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 ## Layout and navigation {#layout-updates .update-group}
 
+### <time datetime="2026-12-31">31 December 2026</time> {#home-loading}
+
+- **Page loading** — Guide pages no longer wait for Google Fonts, and the home page needs fewer files to display its content on slow connections.
+
 ### <time datetime="2026-12-30">30 December 2026</time> {#collection-checks}
 
 - In the [Gallery](collectibles/gallery.md), select several gaps to see how to unlock each scene by story day. If you’re unsure which slot is missing, turn on **Show scene names and unlock requirements (spoilers)** and search for a scene next to it.

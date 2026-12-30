@@ -35,6 +35,10 @@ b0.7 和 b0.85 的差异见[版本档案](versions/b085-changes.md)。
 
 ## 界面与排版 {#layout-updates .update-group}
 
+### <time datetime="2026-12-31">2026 年 12 月 31 日</time> {#home-loading}
+
+- **页面加载**　全站去掉了对 Google Fonts 的依赖，首页也减少了加载时需要下载的文件，网速慢时能更早看到攻略内容。
+
 ### <time datetime="2026-12-30">2026 年 12 月 30 日</time> {#collection-checks}
 
 - 在[画廊](collectibles/gallery.md)里可以一次选中多个空格，按剧情日期查看获取条件。记不清空格的位置时，勾选「显示场景名和获取条件（含剧透）」，搜一下相邻场景的角色名或关键词，就能对照找到空格。
