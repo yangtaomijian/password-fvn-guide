@@ -142,6 +142,8 @@ These requirements apply to the **itch.io release**. [PrPr’s January 2025 rele
 
 The first time through Path A, keep reading after Roswell’s scene. Both replays unlock at the next day transition, after a short conversation. If you still don’t have the Compendium on the main menu, finish Path A.
 
+If you finished both scenes in b0.7 but the replays are locked in b0.85, check whether your [shared progress](../versions/legacy-mechanics.md#loading-an-old-save) came over with your saves.
+
 In the itch.io replay of `Dave's Demise`, the D24 conversation in the woods ends when Dave loses sight of his father. PrPr’s January 2025 release plays more of their conversation. To hear the version you got on your first run through Path A, load a save from just before the woods.
 
 ### Do I have to watch the Epilogues in order? {#epilogue-dependency-chain}

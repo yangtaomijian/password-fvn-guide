@@ -79,6 +79,7 @@ b0.7 和 b0.85 的差异见[版本档案](versions/b085-changes.md)。
 - 中文攻略以 PrPr 汉化组 2025 年 1 月 27 日发布的整合版为准，英文攻略以 itch.io 官方原版为准。[版本档案](versions/b085-changes.md#b085-editions)列出了两版画廊、后日谈和林中对话回放的差异。
 - [画廊查漏](collectibles/gallery.md)支持 100 格和 101 格两种排列，补充了 Dean 的接吻图对 Trauma 最后一格的影响。
 - 修正了部分[奖牌](collectibles/medals.md)记入后记的时间、[路线分支](guide/path-system.md)和[追加场景](collectibles/compendium.md)的解锁条件。
+- 补充了[从 b0.7 迁移旧档](versions/legacy-mechanics.md#读取旧存档)时要保留哪些记录，以及为什么读入 D11 的金库存档后，剧情可能从更早的地方继续。
 
 ### b0.85 · 攻略首版 {#first-edition}
 

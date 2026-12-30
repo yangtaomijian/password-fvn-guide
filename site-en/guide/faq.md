@@ -68,6 +68,12 @@ You can still lose medals if you clear all game data or transfer only your regul
 
 ## Gallery, Affection, and Compendium
 
+### Why are my replays locked on my new device even though my save loads? {#save-transfer}
+
+Copying just your regular saves can leave behind Gallery images, Medals and Compendium unlocks. If you still have the old device, back up the saves on both devices and check whether your shared progress came across.
+
+The two Path A replays also depend on that record when you [move from b0.7 to b0.85](../versions/legacy-mechanics.md#loading-an-old-save).
+
 ### How do I locate a missing Gallery CG?
 
 Match the total after the slash in `Gallery Completion` to the [CG Gallery Completion Index](../collectibles/gallery.md). Both releases have 28 Trauma images. The last slot requires its own image and every Memories image up to and including Tyson’s D19 kiss.

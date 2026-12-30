@@ -54,10 +54,16 @@ Starting a new game keeps that record. Clearing all cross-save data restores the
 
 ### Loading an old save
 
-Both builds use the same save directory name and check the same first-run record. If b0.85 picks up that record from b0.7, it skips the scenes on a normal playthrough. Keep your original saves when switching builds, as you may not be able to resume them in the new one. When you reload a save in the same build, what you see depends on where you saved.
+Before moving to a new device or updating from b0.7 to b0.85, back up the entire save folder. On desktop, keep the `persistent` file alongside your regular saves. It holds the unlocks you share across save slots. Both builds use the same folder name, so save in an empty slot after loading an old save.
 
-- If you saved **before** the check, the game will read your current progress when you get there and may skip both scenes.
-- If you saved **inside** the sequence, you can pick up where you left off.
+Both the itch.io release and PrPr’s Chinese release can read your shared progress from b0.7.
+
+- If you finished both Path A scenes in b0.7 and the record carries over, b0.85 skips them during the story. You can still watch `Dave's Demise` and `Roswell's Attempt` in the Compendium.
+- If you copied only your regular saves, the story may resume with both replays still locked. You may also be missing Gallery images and Medals.
+
+An old save might not load in a newer build. Even if it loads, you may find yourself earlier in the story. For example, b0.85 removed the [optional D11 Vault visit](legacy-passwords.md#d11-legacy-content-in-b0.85). A save from that scene may take you back to before the meeting with Oswin.
+
+Within the same build, a save made **during either Path A scene** lets you resume it. If you load a save from before the game checks your shared progress, it may skip both scenes when you reach that point.
 
 ## Additional Scenes in b0.85
 

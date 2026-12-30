@@ -62,7 +62,7 @@ In b0.85 you can replay two scenes from your first run through Path A.
 - `Dave's Demise`
 - `Roswell's Attempt`
 
-Both scenes were already in the story. If b0.85 picks up the record that you finished them in b0.7, the story skips both scenes and you can replay each one once you have access to the Compendium. Keep your original saves when switching builds, as you may not be able to resume them in the new one.
+If your [shared progress](legacy-mechanics.md#loading-an-old-save) shows you finished both scenes in b0.7, b0.85 skips them in the story and lets you replay them in the Compendium. Copying only your regular saves can leave that record behind.
 
 See [Legacy Mechanics Archive](legacy-mechanics.md) for where each replay starts and ends.
 
