@@ -186,6 +186,7 @@
       if (community) {
         const {participant, category, spoiler} = input.community;
         payload.community = {participant};
+        if (payload.community && input.badge) payload.community.badge = input.badge;
         if (!input.parentCommentId && category) payload.community.category = category;
         if (spoiler) payload.community.spoiler = spoiler;
       }

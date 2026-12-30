@@ -642,6 +642,7 @@
     if (published) {
       const meta = make('div', 'pw-discussion-meta');
       meta.append(make('strong', 'pw-discussion-author', author(comment)));
+      if (community) window.characterBadges?.append(meta,comment.badge);
       if (comment.authorKind === 'maintainer') meta.append(make('span', 'pw-discussion-tag', words.maintainer));
       if (isRoot && comment.authorKind === 'maintainer' && comment.pinnedAt)
         meta.append(make('span', 'pw-discussion-tag', words.pinned));
@@ -873,6 +874,7 @@
   form.append(composerTarget, identity, nameLabel, nameInput, nameError, nickname.row, bodyLabel, bodyInput, bodyError,
     subscriptionChoice, honeypot, verifySlot, formStatus, verifyRetry, confirmUnposted, actions);
   richText.mount(bodyInput);
+  const badges = community && writeEnabled ? window.characterBadges?.create(nameInput,saveDraft) : null;
   if (writeEnabled) composerHost.append(form);
   const composer = writeEnabled ? window.__pwComposer.create({
     make, context, state, bodyInput, bodyError, words, fieldError,
@@ -886,7 +888,7 @@
   const points = value => Array.from(value).length;
   function saveDraft() {
     if (state.activeTarget) state.drafts.set(state.draftKey,
-      { name: nickname.draft(), body: bodyInput.value, ranges:bodyInput.fx.spans(), sourceHash:state.sourceHash, subscriptionOptIn: subscriptionOptIn.checked, subscriptionEmail: subscriptionEmail.value });
+      { name: nickname.draft(), badgeChoice: badges?.draft(), body: bodyInput.value, ranges:bodyInput.fx.spans(), sourceHash:state.sourceHash, subscriptionOptIn: subscriptionOptIn.checked, subscriptionEmail: subscriptionEmail.value });
   }
   function fieldError(input, messageNode, messageText) {
     messageNode.textContent = messageText || '';
@@ -978,6 +980,7 @@
 
   function updateSubmit() {
     sourceClear.disabled = sourceSelect.disabled = state.posting;
+    badges?.lock(state.posting || state.uncertainTargets.has(state.activeTarget));
     composer?.lock(state.posting);
     tools?.lock(state.posting);
     if (community) section.querySelectorAll('.pw-owner, .pw-more-replies').forEach(button => {
@@ -1131,7 +1134,7 @@
     const draft = composer.restore(target, selected?.root);
     tools?.restore(selected);
     showSource(target, draft);
-    nickname.sync(draft?.name); bodyInput.value = draft?.body ?? ''; bodyInput.fx.restore(draft);
+    nickname.sync(draft?.name); badges?.restore(draft?.badgeChoice); bodyInput.value = draft?.body ?? ''; bodyInput.fx.restore(draft);
     subscriptionOptIn.checked = draft?.subscriptionOptIn === true; subscriptionEmail.value = draft?.subscriptionEmail ?? '';
     emailLabel.hidden = subscriptionEmail.hidden = !subscriptionOptIn.checked;
     honeypot.value = '';
@@ -1372,9 +1375,11 @@
     if (subscriptionSnapshot?.proof) payload.subscriptionProof = subscriptionSnapshot.proof;
     try {
       if (tools) payload.community = tools.input(selected);
+      if (badges?.value()) payload.badge = badges.value();
       const posted = await runtime.transport.postComment(payload);
       if (posted?.httpStatus !== 201) throw Error('DISCUSSION_POST_FAILED');
       nickname.commit(payload.displayName);
+      badges?.commit();
       window.route19?.('posted',posted.commentId,payload.parentCommentId,payload.guideVersion,selected?.root);
       tools?.remember(posted,payload);
       tools?.forget();

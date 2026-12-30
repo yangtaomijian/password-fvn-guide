@@ -248,6 +248,7 @@
       const share = window.__pwShare?.comment(d.matchId || d.rootCommentId, d, !!d.matchId && d.matchId !== d.rootCommentId, url.pathname);
       if (share) meta.append(share);
     }
+    if (community) window.characterBadges?.append(meta,d.badge);
     window.route19?.('card',meta,d,url.pathname);article.append(meta,title,node('p',summary,'summary'),time);return article;
   }
   let applied = {}, cursor = null, pending = false, pages = 0;
