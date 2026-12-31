@@ -37,6 +37,7 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 ### <time datetime="2026-12-31">31 December 2026</time> {#home-loading}
 
+- **Save search history** is off by default. When it’s on, this browser remembers your last eight searches. A term is saved only when you select a result or press Enter. The English and Chinese guides share one list. Turning off search history clears the list.
 - **Page loading** — Guide pages no longer wait for Google Fonts, and the home page needs fewer files to display its content on slow connections.
 
 ### <time datetime="2026-12-30">30 December 2026</time> {#collection-checks}
