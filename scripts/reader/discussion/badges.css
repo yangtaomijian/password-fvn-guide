@@ -43,3 +43,5 @@ body.quarto-dark .cb-face{--edge:rgb(255 231 196 / .32);filter:drop-shadow(1px 0
  #pw-public-discussion .cb-panel .cb-tone{width:100%}
 }
 @media(max-width:365px){#pw-public-discussion .cb-row{grid-template-columns:1fr}#pw-public-discussion .cb-panel .cb-option .cb-face{width:24px;height:24px}}
+
+.cb-face.cb-david{background-image:url('./david.388128236685.svg');background-size:100% 100%}

@@ -207,6 +207,16 @@
       "title": "旧版本线路档案 – Password b0.85 中文攻略与机制资料库",
       "description": "Password b0.7 与 b0.85 之间已移除的线路分支，以及与角色线和字母线有关的历史差异",
       "share_title": "旧版本线路档案 – Password b0.85"
+    },
+    "guide/profiles.html": {
+      "title": "人物志 – Password b0.85 中文攻略与机制资料库",
+      "description": "十四位人物的身世、爱好与交情，按路线对读他们对同一段往事的回忆。",
+      "share_title": "人物志 – Password b0.85"
+    },
+    "en/guide/profiles.html": {
+      "title": "Character Profiles – Password b0.85 Guide & Mechanics Reference",
+      "description": "Meet fourteen characters in Password and compare their memories, friendships and choices across routes.",
+      "share_title": "Character Profiles – Password b0.85"
     }
   }
 }

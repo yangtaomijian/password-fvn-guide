@@ -16,9 +16,10 @@
       const edition = document.createElement('span');
       edition.className = 'pw-masthead-edition';
       edition.setAttribute('aria-hidden', 'true');
-      edition.textContent = english
-        ? 'GUIDE & REFERENCE · b0.85'
-        : '攻略与参考 · b0.85';
+      const description = document.createElement('span');
+      description.className = 'pw-edition-label';
+      description.textContent = english ? 'GUIDE & REFERENCE · ' : '攻略与参考 · ';
+      edition.append(description, 'b0.85');
       navbarTitle.replaceChildren(name, edition);
     }
 

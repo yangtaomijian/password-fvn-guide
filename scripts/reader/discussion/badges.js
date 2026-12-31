@@ -1,8 +1,9 @@
 // The sprite follows the catalogue order. Only the stable id and colour travel with a post.
 (() => {
   'use strict';
-  const roster = {"tyson": ["Tyson", "iris"], "sal": ["Sal", "sea"], "dean": ["Dean", "pine"], "roswell": ["Roswell", "rose"], "hoss": ["Hoss", "amber"], "orlando": ["Orlando", "orange"], "dave": ["Dave", "iris"], "oswin": ["Oswin", "rose"], "benson": ["Benson", "amber"], "memphis": ["Memphis", "iris"], "thanatos": ["Thanatos", "sea"], "dominic": ["Dominic", "pine"], "jack": ["Jack", "rose"]};
+  const roster = {"tyson": ["Tyson", "iris"], "sal": ["Sal", "sea"], "dean": ["Dean", "pine"], "roswell": ["Roswell", "rose"], "hoss": ["Hoss", "amber"], "orlando": ["Orlando", "orange"], "dave": ["Dave", "iris"], "oswin": ["Oswin", "rose"], "benson": ["Benson", "amber"], "memphis": ["Memphis", "iris"], "thanatos": ["Thanatos", "sea"], "dominic": ["Dominic", "pine"], "jack": ["Jack", "rose"], "david": ["David", "rose"]};
   const ids = Object.keys(roster);
+  const sprite = ids.filter(id => id !== 'david');
   const english = location.pathname.startsWith('/en/');
   const t = (zh, en) => english ? en : zh;
   const tones = {amber:t('琥珀','Amber'),sea:t('海蓝','Blue'),pine:t('松绿','Green'),
@@ -20,7 +21,8 @@
   }
   function portrait(id) {
     const face = node('span','cb-face');
-    face.style.backgroundPosition = 100 * ids.indexOf(id) / (ids.length - 1) + '% 0';
+    if (id === 'david') face.classList.add('cb-david');
+    else face.style.backgroundPosition = 100 * sprite.indexOf(id) / (sprite.length - 1) + '% 0';
     face.setAttribute('aria-hidden','true');
     return face;
   }

@@ -115,6 +115,8 @@ website:
             text: 后记解锁索引
           - href: collectibles/gallery.md
             text: CG 画廊查漏索引
+          - href: extras/easter-eggs.md
+            text: 彩蛋与隐藏输入
 
       - text: 机制
         menu:
@@ -127,9 +129,6 @@ website:
           - text: "好感度与剧情差分"
             href: mechanics/affection-differences.md
 
-      - href: extras/easter-eggs.md
-        text: 彩蛋
-
       - text: 版本档案
         menu:
           - href: versions/b085-changes.md
@@ -140,6 +139,9 @@ website:
             text: 旧版本密码档案
           - href: versions/legacy-mechanics.md
             text: 旧版本机制档案
+
+      - href: guide/profiles.html
+        text: 人物志
 
       - href: updates.md
         text: 更新记录
@@ -171,6 +173,8 @@ website:
             text: 后记解锁索引
           - href: collectibles/gallery.md
             text: CG 画廊查漏索引
+          - href: extras/easter-eggs.md
+            text: 彩蛋与隐藏输入
 
       - section: "机制"
         contents:
@@ -183,9 +187,6 @@ website:
           - text: "好感度与剧情差分"
             href: mechanics/affection-differences.md
 
-      - href: extras/easter-eggs.md
-        text: 彩蛋
-
       - section: "版本档案"
         contents:
           - href: versions/b085-changes.md
@@ -196,6 +197,9 @@ website:
             text: 旧版本密码档案
           - href: versions/legacy-mechanics.md
             text: 旧版本机制档案
+
+      - href: guide/profiles.html
+        text: 人物志
 
       - href: updates.md
         text: 更新记录

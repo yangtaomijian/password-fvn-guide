@@ -46,6 +46,7 @@ Playing PrPr’s Chinese release? [The Gallery, Epilogues and one replay work di
 - [Twelve-Medal Collection Guide](collectibles/medals.md){#twelve-medal-collection-guide} — Collect every medal and reach Path P
 - [Compendium Unlock Index](collectibles/compendium.md) — Find entries you have not unlocked
 - [CG Gallery Completion Index](collectibles/gallery.md) — Find missing images in either the 100- or 101-slot Gallery
+- [Easter Eggs and Hidden Inputs](extras/easter-eggs.md){#extras} — Optional Vault inputs, D1 coffee-cup names and hidden drivers
 :::
 
 ::: {.pw-home-directory-group}
@@ -58,12 +59,6 @@ Playing PrPr’s Chinese release? [The Gallery, Epilogues and one replay work di
 :::
 
 ::: {.pw-home-directory-group}
-### Extras
-
-- [Easter Eggs and Hidden Inputs](extras/easter-eggs.md) — Optional Vault inputs, D1 coffee-cup names and hidden drivers
-:::
-
-::: {.pw-home-directory-group .pw-home-archives}
 ### Version Archives
 
 These archives compare **b0.7 and b0.85**. If you’re playing b0.85, follow the main guide for the current requirements.
@@ -72,6 +67,13 @@ These archives compare **b0.7 and b0.85**. If you’re playing b0.85, follow the
 - [Legacy Route Archive](versions/legacy-routes.md){#legacy-route-archive} — The removed D6 mansion-departure branch and earlier Routes/Paths
 - [Legacy Password Archive](versions/legacy-passwords.md){#legacy-password-archive} — The three b0.7 D7 inputs (two do not advance the story) and the retired D11 Vault
 - [Legacy Mechanics Archive](versions/legacy-mechanics.md){#legacy-mechanics-archive} — Path A first runs/replays, D8 Oswin questions and the removed D11 injection choice
+:::
+
+::: {.pw-home-directory-group .pw-home-archives}
+### Character Profiles
+
+- [Profiles](guide/profiles.html) — Backgrounds and relationships of the fourteen characters
+- [Side by Side](guide/profiles.html#circle-1) — Different accounts of the same events across routes
 :::
 
 ::::

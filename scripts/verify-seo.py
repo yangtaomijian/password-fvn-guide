@@ -29,6 +29,7 @@ ZH_HOME_TITLE = "Password b0.85 中文攻略与机制资料库"
 EN_HOME_TITLE = "Password b0.85 Guide & Mechanics Reference"
 EN_HOME_DESCRIPTION = "An unofficial guide and walkthrough reference for Password, Grizz’s furry visual novel (FVN), covering b0.85 routes, endings, password hints, medals, Gallery completion, mechanics, and version differences."
 PAIRED = {
+    "guide/profiles.html",
     "index.html",
     "discussions.html",
     "updates.html",
@@ -340,16 +341,16 @@ def main() -> None:
     verify_sitemaps()
     verify_images()
     verify_search_indexes()
-    print("HTML pages: 38/38")
-    print("Descriptions, canonicals, lang, OG, Twitter: 38/38")
-    print("Chinese hreflang pages: 19/19")
-    print("English hreflang pages: 19/19")
-    print("Reciprocal language pairs: 19/19")
+    print("HTML pages: 40/40")
+    print("Descriptions, canonicals, lang, OG, Twitter: 40/40")
+    print("Chinese hreflang pages: 20/20")
+    print("English hreflang pages: 20/20")
+    print("Reciprocal language pairs: 20/20")
     print("Bilingual Versions pairs: 4/4")
-    print("Chinese sitemap URLs: 19")
-    print("English sitemap URLs: 19")
+    print("Chinese sitemap URLs: 20")
+    print("English sitemap URLs: 20")
     print("Normalized sitemap home URLs: 2/2")
-    print("Search index page sets: 17/17 + 17/17")
+    print("Search index page sets: 18/18 + 18/18")
     print("Social images present and 1200x630: 4/4 source/output")
     print("Historical social image URLs preserved byte-for-byte: 4/4")
 

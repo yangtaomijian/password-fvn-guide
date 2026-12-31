@@ -258,6 +258,12 @@ def apply(root):
         (assets / name).write_bytes(data)
         if name in ('guide16.1e5718107b6d.css', 'guide16.bbbf40ad8937.js'):
             continue
+        if name.startswith('guide16.') and name.endswith('.js'):
+            # Keep shared bundles intact. The standalone cast reader lives at
+            # its existing URL but belongs with reference material in search.
+            source = once(data.decode(), r'^(?:mechanics|reference|background)\/',
+                          r'^(?:(?:mechanics|reference|background)\/|guide\/profiles\.html$)')
+            name = version(assets / 'guide16.js', source)
         urls[name.split('.')[0] + Path(name).suffix] = '/assets/reader/' + name
     tags = (f'<link rel="stylesheet" href="{urls["guide16.css"]}">'
             f'<script defer src="{urls["guide16.js"]}" data-guide="{SITE}"></script>')

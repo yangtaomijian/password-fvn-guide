@@ -46,6 +46,7 @@ css: assets/home-scene/scene.css
 - [十二枚奖牌收集指南](collectibles/medals.md){#十二枚奖牌收集指南} — 收齐奖牌与进入 Path P
 - [后记解锁索引](collectibles/compendium.md) — 查找尚未解锁的条目
 - [CG 画廊查漏索引](collectibles/gallery.md) — 按 100 格或 101 格查找缺少的图片
+- [彩蛋与隐藏输入](extras/easter-eggs.md){#彩蛋} — 可选金库输入、D1 咖啡杯姓名与隐藏司机
 :::
 
 ::: {.pw-home-directory-group}
@@ -58,12 +59,6 @@ css: assets/home-scene/scene.css
 :::
 
 ::: {.pw-home-directory-group}
-### 彩蛋
-
-- [彩蛋与隐藏输入](extras/easter-eggs.md) — 可选金库输入、D1 咖啡杯姓名与隐藏司机
-:::
-
-::: {.pw-home-directory-group .pw-home-archives}
 ### 版本档案
 
 这里比较 **b0.7 与 b0.85** 的差异，旧版档案仅供对照。游玩 b0.85 时，请以攻略正文为准。
@@ -72,6 +67,13 @@ css: assets/home-scene/scene.css
 - [旧版本线路档案](versions/legacy-routes.md){#旧版本线路档案} — 已删除的 D6 离开宅邸分支与历史线路
 - [旧版本密码档案](versions/legacy-passwords.md){#旧版本密码档案} — b0.7 的 D7 三种输入（两种不推进主线）与已移除的 D11 金库
 - [旧版本机制档案](versions/legacy-mechanics.md){#旧版本机制档案} — Path A 首次流程／回放、D8 Oswin 问答与已删除的 D11 注射选择
+:::
+
+::: {.pw-home-directory-group .pw-home-archives}
+### 人物志
+
+- [人物资料](guide/profiles.html) — 十四人的经历、性格和彼此的交情
+- [人物对读](guide/profiles.html#circle-1) — 不同路线中几个人对同一件事的看法
 :::
 
 ::::

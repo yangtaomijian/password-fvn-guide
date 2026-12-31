@@ -83,6 +83,8 @@ website:
             text: Compendium Unlock Index
           - href: collectibles/gallery.md
             text: CG Gallery Completion Index
+          - href: extras/easter-eggs.md
+            text: Easter Eggs and Hidden Inputs
       - text: Mechanics
         menu:
           - href: mechanics/password-checks.md
@@ -93,8 +95,6 @@ website:
             text: Affection and Character Choice Guide
           - href: mechanics/affection-differences.md
             text: Affection and Story Variations
-      - href: extras/easter-eggs.md
-        text: Easter Eggs
 
       - text: Version Archives
         menu:
@@ -106,6 +106,9 @@ website:
             text: Legacy Password Archive
           - href: versions/legacy-mechanics.md
             text: Legacy Mechanics Archive
+
+      - href: guide/profiles.html
+        text: Cast
 
       - href: updates.md
         text: Updates
@@ -137,6 +140,8 @@ website:
             text: Compendium Unlock Index
           - href: collectibles/gallery.md
             text: CG Gallery Completion Index
+          - href: extras/easter-eggs.md
+            text: Easter Eggs and Hidden Inputs
 
       - section: "Mechanics"
         contents:
@@ -149,9 +154,6 @@ website:
           - href: mechanics/affection-differences.md
             text: Affection and Story Variations
 
-      - href: extras/easter-eggs.md
-        text: Easter Eggs
-
       - section: "Version Archives"
         contents:
           - href: versions/b085-changes.md
@@ -162,6 +164,9 @@ website:
             text: Legacy Password Archive
           - href: versions/legacy-mechanics.md
             text: Legacy Mechanics Archive
+
+      - href: guide/profiles.html
+        text: Character Profiles
 
       - href: updates.md
         text: Updates

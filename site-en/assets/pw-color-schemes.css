@@ -601,3 +601,13 @@ body #pw-page-toc-panel {
   #quarto-header #navbarCollapse { flex: 1 0 auto; }
   #quarto-header .navbar-nav { column-gap: .25rem; }
 }
+
+/* Leave room for the reading tools beside the English navigation. */
+@media (min-width: 992px) and (max-width: 1179.98px) {
+  #quarto-header .navbar-nav { column-gap: 0; }
+  #quarto-header .pw-edition-label { display: none; }
+  #quarto-header .navbar-nav > .nav-item > .nav-link {
+    padding-inline: .34rem !important;
+    font-size: .88rem;
+  }
+}

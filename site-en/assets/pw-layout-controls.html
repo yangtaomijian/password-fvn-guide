@@ -363,7 +363,7 @@
       collectibles: "collectibles",
       mechanics: "mechanics",
       versions: "version archives",
-      extras: "easter eggs"
+      extras: "collectibles"
     };
     const links = Array.from(document.querySelectorAll(
       "#quarto-header .navbar-nav > .nav-item > .nav-link"
@@ -397,7 +397,7 @@
     rootElement.dataset.pwLayoutControlsInitialized = "true";
 
     // Direct destinations have the same hierarchy as the other categories.
-    document.querySelectorAll('#quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-container > a:is([href$="extras/easter-eggs.html"], [href$="updates.html"])')
+    document.querySelectorAll('#quarto-sidebar .sidebar-menu-container > ul > li > .sidebar-item-container > a:is([href$="guide/profiles.html"], [href$="updates.html"])')
       .forEach(link => link.closest('li').classList.add('pw-nav-direct-section'));
 
     // Keep native/adaptive table ownership; every remaining source table gets

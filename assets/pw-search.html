@@ -73,17 +73,22 @@
     return null;
   };
 
-  const search = (query, docs, english) => {
+  const search = (query, docs, english, headingsOnly = false) => {
     const terms = tokenize(query);
     if (!terms.length) return [];
     const oldIntent = /b?0\.7|旧|历史|\blegacy\b|\barchiv|\bold\b/i.test(query);
     const match = (hay, variants) => variants.map(v => /^d\d+$/.test(v)
       ? hay.search(new RegExp("\\b" + v + "(?!\\d)")) : hay.indexOf(v)).filter(i => i >= 0);
     const landing = preferredLanding(query);
+    const name = normalize(query).trim().replace(/\s+/g, " ")
+      .replace(/\s*(?:人物志|人物资料|资料|人物关系|性格|设定|\s+profile|\s+relationships?)$/, "");
     const ranked = docs.flatMap(r => {
       const preferred = !oldIntent && landing && r.href.split('#')[0] === landing[0] && landing[1].test(r.section || "");
       const positions = terms.map(t => match(r.haystack, alternatives(t)));
-      if (!preferred && positions.some(p => !p.length)) return [];
+      // Match complete names only. Dates, routes and mechanics keep their own rankings.
+      const profile = name && r.href.startsWith("guide/profiles.html#") &&
+        (r.names || [r.section]).some(label => normalize(label) === name);
+      if (!profile && !preferred && positions.some(p => !p.length)) return [];
       let score = terms.reduce((s,t) => s + (match(r.heading, alternatives(t)).length ? 12 : 2), 0);
       if (r.heading.includes(normalize(query).trim())) score += 15;
       if (terms.every(t => match(normalize(r.title), alternatives(t)).length)) score += 12;
@@ -94,16 +99,19 @@
       const starts = positions.map(p => p.length ? Math.min(...p) : 0);
       score += 8 / (1 + (Math.max(...starts) - Math.min(...starts)) / 100);
       if (r.href.split('#')[0] === "index.html") score -= 20;
-      return [{r, score, priority:preferred ? -1 : oldIntent ? !r.historical : r.historical}];
+      return [{r, score, priority:profile ? -2 : preferred ? -1 : oldIntent ? !r.historical : r.historical}];
     }).sort((a,b) => Number(a.priority)-Number(b.priority) || b.score-a.score || a.r.href.localeCompare(b.r.href));
+    if (headingsOnly) return ranked.map(({r}) => ({href:r.href, title:r.title, section:r.section}));
+    // A name lookup should not preview scenes from unrelated walkthrough hits.
+    const personLookup = ranked[0]?.priority === -2;
     const perPage = new Map();
     return ranked.filter(({r}) => {
       const page = r.href.split('#')[0], count = perPage.get(page) || 0;
       perPage.set(page, count + 1);
       return count < 2;
     }).slice(0, 24).map(({r}) => {
-      let excerpt = r.text;
-      if (!r.protectedHint && !r.protectedArchive) {
+      let excerpt = personLookup && !r.names ? "" : r.text;
+      if (excerpt && !r.protectedHint && !r.protectedArchive) {
         const length = english ? 220 : 125;
         const normalized = normalize(excerpt);
         const candidates = [0];
@@ -123,7 +131,7 @@
       const [path, hash] = r.href.split('#');
       return {title:r.title, section:r.section, crumbs:r.crumbs,
         href:`${path}?q=${encodeURIComponent(query)}${hash ? '#' + hash : ''}`,
-        text:escape(badge) + excerpt.split(new RegExp("(" + terms.flatMap(alternatives).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi")).map((part,i) => i % 2 ? "<mark>" + escape(part) + "</mark>" : escape(part)).join("")};
+        text:escape(excerpt ? badge : badge.replace(/ · $/, "")) + excerpt.split(new RegExp("(" + terms.flatMap(alternatives).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi")).map((part,i) => i % 2 ? "<mark>" + escape(part) + "</mark>" : escape(part)).join("")};
     });
   };
 

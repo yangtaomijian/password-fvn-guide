@@ -8,7 +8,8 @@
     pw: [
       ['Dave','戴夫'], ['Dean','迪恩'], ['Tyson','泰森'], ['Orlando','奥兰多'],
       ['Hoss','霍斯'], ['Sal','萨尔'], ['Roswell','罗斯威尔','罗斯韦尔'],
-      ['Oswin','奥斯温'], ['Benson','本森'], ['Thanatos','塔纳托斯']
+      ['Oswin','奥斯温'], ['Benson','本森'], ['Thanatos','塔纳托斯'],
+      ['David','大卫'], ['Memphis','孟菲斯'], ['Dominic','多米尼克'], ['Jack','杰克']
     ],
     kt: [['Killigan','基利根'], ['Macsen','麦克森'], ['Elise','伊莉丝']],
     dw: [
@@ -465,7 +466,15 @@
     button.onclick = () => { input.focus(); action(); };
     parent.append(' ',button);
   }
-  window.guide7 = {json, query, retry, resolveTerm, degraded, dictionaryError,
+  // Keep dated, route-specific and story-variation queries untouched.
+  function preferAffection(rows,term) {
+    const person = term.match(/^([a-z]+)\s+(?:好感度|affection)$/i)?.[1].toLowerCase();
+    if (!person) return rows;
+    const best = rows.find(row => row.href.split(/[?#]/)[0] === 'mechanics/affection.html' &&
+      row.section?.toLowerCase().endsWith(' · ' + person));
+    return best ? [best, ...rows.filter(row => row !== best && row.href !== best.href.split('#')[0])] : rows;
+  }
+  window.guide7 = {json, query, retry, resolveTerm, degraded, dictionaryError, preferAffection,
     words: () => forms[site].map(row => row.slice(0,2)),
     fold: value => convert ? convert(value) : value
   };
@@ -522,16 +531,7 @@
           data.records = null;
         }
         let rows = await data.run(term,data.index,options);
-        // For a character's affection query, lead with their own choice tab.
-        // Keep dated, route-specific and story-variation queries untouched.
-        if (site === 'pw') {
-          const person = term.match(/^([a-z]+)\s+(?:好感度|affection)$/i)?.[1].toLowerCase();
-          if (person) {
-            const best = rows.find(row => row.href.split('?')[0] === 'mechanics/affection.html' &&
-              row.section?.toLowerCase().endsWith(' · ' + person));
-            if (best) rows = [best, ...rows.filter(row => row !== best && row.href !== best.href.split('#')[0])];
-          }
-        }
+        if (site === 'pw') rows = window.guide7.preferAffection(rows,term);
         // A broad page match would otherwise be forced ahead of the precise
         // section by Quarto. Only remove the redundant parent if both exist.
         if (site === 'et' && /^(?:竞技场|arena)$/i.test(term)) {

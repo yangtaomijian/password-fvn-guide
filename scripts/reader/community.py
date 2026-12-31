@@ -28,6 +28,8 @@ SECTIONS = {'final-path-p-tier-2-hint': ['Path P · 第 2 级提示', 'Path P ·
 def bundles():
     sprite, = DATA.glob('characters.*.svg')
     yield sprite.name, sprite.read_bytes()
+    david, = DATA.glob('david.*.svg')
+    yield david.name, david.read_bytes()
     css = (DATA / 'badges.css').read_bytes()
     yield 'badges.' + hashlib.sha256(css).hexdigest()[:12] + '.css', css
     for ext in ('css', 'js'):
