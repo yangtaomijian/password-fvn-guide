@@ -287,7 +287,7 @@ $('#picker').onclick=()=>{
  const mode=$('.tabs a:not(.on)')
  $('#entries').innerHTML='<nav aria-label="'+t('切换人物','Choose a character')+'" >'+cast.map(k=>'<a href="#'+k+'"'+on(!dual&&k===focus)+'>'+face(k)+name(k)+'</a>').join('')+'</nav>'+
  '<div class="outline">'+($('.shortcuts')?.innerHTML||'')+'</div>'+
- '<a class="jump" href="'+mode.hash+'">'+t('切换到','')+mode.textContent+' →</a>'
+ '<a class="jump" href="'+mode.hash+'">'+mode.textContent+' →</a>'
  $('#directory').showModal()
 }
 $('#entries').onclick=e=>{
