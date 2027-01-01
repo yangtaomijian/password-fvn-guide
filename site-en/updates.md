@@ -11,6 +11,10 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 ## Characters {#people-updates .update-group .major-update}
 
+### <time datetime="2027-01-02">2 January 2027</time> {#profile-sharing}
+
+- In [Character Profiles](guide/profiles.html), you can share an entire entry or link directly to a section. A link to **Relationships** opens with the same character selected.
+
 ### <time datetime="2027-01-01">1 January 2027</time> {#profile-controls}
 
 - Each [profile](guide/profiles.html) now includes the character’s account of shared events and how their relationships change across routes. The full text is searchable, including route details and endings that were previously hidden.

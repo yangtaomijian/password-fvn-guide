@@ -11,6 +11,10 @@ b0.7 和 b0.85 的差异见[版本档案](versions/b085-changes.md)。
 
 ## 人物资料 {#people-updates .update-group .major-update}
 
+### <time datetime="2027-01-02">2027 年 1 月 2 日</time> {#profile-sharing}
+
+- [人物志](guide/profiles.html)可以分享整篇条目，也可以单独分享其中一节。分享「人际关系」时，打开链接就能看到你选中的那位角色。
+
 ### <time datetime="2027-01-01">2027 年 1 月 1 日</time> {#profile-controls}
 
 - [人物志](guide/profiles.html)将原先按话题分列的记述编入各人的生平和人际关系，保留了不同路线下的差异。分支和结局不再折叠，站内搜索可以查到人物志全文。
