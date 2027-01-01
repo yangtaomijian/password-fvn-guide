@@ -13,13 +13,12 @@ b0.7 和 b0.85 的差异见[版本档案](versions/b085-changes.md)。
 
 ### <time datetime="2027-01-01">2027 年 1 月 1 日</time> {#profile-controls}
 
-- 在[人物志](guide/profiles.html)里选中一段人物关系后，复制网址就能分享这段资料。例如打开 [Dave 与 Hoss](guide/profiles.html#dave-hoss) 的链接，看到的剧情仍取决于自己浏览器里的剧透设置。
-- [人物志](guide/profiles.html)页尾新增「人物索引」，点选姓名即可从简介转到对应的人物资料。
-- 在[密码分级提示](guide/password-hints.md)中为 Path P 的完整密码加上了标记，提醒搜索引擎在结果摘要中略去答案。
+- [人物志](guide/profiles.html)将原先按话题分列的记述编入各人的生平和人际关系，保留了不同路线下的差异。分支和结局不再折叠，站内搜索可以查到人物志全文。
+- 选中一段人物关系后可以复制网址分享，例如 [Dave 与 Hoss](guide/profiles.html#dave-hoss)。页首和页尾的「人物一览」都能切换角色。
 
 ### <time datetime="2026-12-31">2026 年 12 月 31 日</time> {#character-profiles}
 
-- [人物志](guide/profiles.html)收录了 Dave 和另外十三位角色的资料。打开「人物对读」可以对照几个人对同一件事的看法，涉及路线分歧和结局的内容默认收起。
+- [人物志](guide/profiles.html)收录了 Dave 等十四位角色的身世、性格和日常生活。
 
 ## 搜索与补收 {#collection-updates .update-group}
 
@@ -135,6 +134,7 @@ b0.7 和 b0.85 的差异见[版本档案](versions/b085-changes.md)。
 
 ### [Path P 密码提示]{#guide-extras} {#path-p-hints}
 
+- **2027 年 1 月 1 日**，在[密码分级提示](guide/password-hints.md)中为 Path P 的完整密码加上了标记，提醒搜索引擎在结果摘要中略去答案。
 - **2026 年 12 月 13 日**，[Path P 密码](guide/password-hints.md#path-p-密码)的第三级加上了「会显示完整密码」的提醒。
 - **2026 年 10 月 17 日**，Path P 的最终密码也分成了三级提示，想自己解谜可以先看前两级。
 

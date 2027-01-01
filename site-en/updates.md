@@ -13,13 +13,12 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 ### <time datetime="2027-01-01">1 January 2027</time> {#profile-controls}
 
-- You can now share a link to a specific relationship in [Cast](guide/profiles.html), such as [Dave and Hoss](guide/profiles.html#dave-hoss). The link respects the reader’s own spoiler settings.
-- The character index at the bottom of [Cast](guide/profiles.html) includes a short introduction and a link to each profile.
-- The full Path P password in [Tiered Password Hints](guide/password-hints.md) is now marked for exclusion from search result snippets.
+- Each [profile](guide/profiles.html) now includes the character’s account of shared events and how their relationships change across routes. The full text is searchable, including route details and endings that were previously hidden.
+- You can share a link to a relationship such as [Dave and Hoss](guide/profiles.html#dave-hoss) or switch profiles from **Characters** at the top or bottom of the page.
 
 ### <time datetime="2026-12-31">31 December 2026</time> {#character-profiles}
 
-- [Cast](guide/profiles.html) includes profiles of Dave and 13 other characters. **Side by Side** compares their perspectives on the same events. Route spoilers and endings stay hidden by default.
+- The [profiles](guide/profiles.html) cover the backgrounds, personalities and everyday lives of Dave and 13 other characters.
 
 ## Search and collectibles {#collection-updates .update-group}
 
@@ -135,6 +134,7 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 ### [Path P password hints]{#guide-extras} {#path-p-hints}
 
+- **1 January 2027:** The full Path P password in [Tiered Password Hints](guide/password-hints.md) is now marked for exclusion from search result snippets.
 - **13 December 2026:** The [Tier 3 hint for Path P](guide/password-hints.md#final-path-p-password) now warns you that opening it reveals the full password.
 - **17 October 2026:** The guide added three tiers of hints for the final Path P password. You can try the first two before revealing the answer.
 

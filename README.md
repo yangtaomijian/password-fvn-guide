@@ -1,4 +1,4 @@
-# Password — 中文攻略 / English Guide
+# Password 攻略与资料 / Guide & Reference
 
 [阅读中文攻略](https://password.carambi.com/) · [Read the English guide](https://password.carambi.com/en/)
 
@@ -22,6 +22,7 @@ This unofficial guide to Grizz’s furry visual novel *Password* covers routes, 
 
 | 中文 | English |
 | --- | --- |
+| [人物志](https://password.carambi.com/guide/profiles.html)收录十四位角色的生平及各路线中的人际关系 | [Character Profiles](https://password.carambi.com/en/guide/profiles.html) covers 14 characters and how their relationships vary by route |
 | 角色路线、字母线、结局与 Path P | Character Routes, lettered Paths, endings, and Path P |
 | 四次主要密码检定的逐级提示 | Progressive hints for the four main password checks |
 | 十二枚奖牌、两种 CG 画廊布局与后记解锁条件 | All twelve medals, both Gallery layouts, and Compendium unlocks |
@@ -59,9 +60,9 @@ Bookmark the branch you’re on and add a note about a choice you want to try la
 
 ## 讨论与反馈 / Discussion & feedback
 
-页顶搜索查攻略正文，[全站讨论](https://password.carambi.com/discussions.html)可以查玩家的评论和回复。发言无需账号，涉及后续剧情请标记剧透。发现攻略有误时，可以点对应段落的「反馈此处」，也可以用页脚的「私下反馈」。两种反馈都只发给维护者。
+页顶搜索涵盖攻略和人物志全文，搜索摘要可能涉及剧情和结局。[全站讨论](https://password.carambi.com/discussions.html)可以查玩家的评论和回复。发言无需账号，涉及后续剧情请标记剧透。发现攻略有误时，可以点对应段落的「反馈此处」，也可以用页脚的「私下反馈」。两种反馈都只发给维护者。
 
-Use the search at the top for guide content or [search discussions](https://password.carambi.com/en/discussions.html) for player comments and replies. You can post publicly without an account. Please mark spoilers. To report a mistake privately, tap the passage and choose **Give feedback here**, or use **Private feedback** in the footer. Only the maintainer receives these reports.
+Site search covers the guide and the full text of each profile. Profile excerpts may reveal plot details and endings. [Search discussions](https://password.carambi.com/en/discussions.html) for player comments and replies. You can post publicly without an account. Please mark spoilers. To report a mistake privately, tap the passage and choose **Give feedback here**, or use **Private feedback** in the footer. Only the maintainer receives these reports.
 
 如站内反馈无法正常使用，或问题涉及仓库本身，也可以使用 [GitHub Issues](https://github.com/yangtaomijian/password-fvn-guide/issues)。
 
