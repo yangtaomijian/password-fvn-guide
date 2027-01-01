@@ -1669,7 +1669,7 @@
   window.addEventListener('popstate', onNavigation);
   refresh.addEventListener('click', () => started ? manualRefresh() : startDiscussion());
   more.addEventListener('click', loadMore);
-  if (linkedDiscussion().direct || !('IntersectionObserver' in window)) {
+  if (document.currentScript?.dataset?.requested || linkedDiscussion().direct || !('IntersectionObserver' in window)) {
     startDiscussion();
   } else {
     observer = new IntersectionObserver(entries => {

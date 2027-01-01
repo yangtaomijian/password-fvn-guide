@@ -86,10 +86,11 @@ async function open(browser, locale, width, query = '') {
     Object.defineProperty(window, `__${prefix}DiscussionFixtureTransport`, { get: () => transport, set() {} });
   }, { prefix, ...config });
   await page.goto(`${base}/${locale === 'en' ? 'en/' : ''}${config.route}${query}`);
-  await page.locator(sel('refresh')).waitFor();
   if (!query && width === 390) {
     assert.equal(await page.evaluate(() => window.reads.length), 0, 'Long guide should not read at the top');
   }
+  if (!query) await page.locator('#pw-public-discussion').scrollIntoViewIfNeeded();
+  await page.locator(sel('refresh')).waitFor();
   await page.locator(sel('refresh')).scrollIntoViewIfNeeded();
   await settled(page);
   if (!query) assert.equal(await page.evaluate(() => window.reads.length), 1, 'First approach reads once');

@@ -84,7 +84,10 @@ async function check(page, meta, baseline) {
         await context.route('**/*', r => { const req = r.request(); if (!['GET', 'HEAD'].includes(req.method())) { writes.push(req.url()); return r.abort(); } return new URL(req.url()).origin === new URL(base).origin ? r.continue() : r.abort(); });
         const page = await context.newPage(); page.on('pageerror', e => errors.push(e.message));
         await page.goto(`${base}/${locale}${route}`); await page.locator('body.pw-custom-layout-ready').waitFor(); await page.evaluate(() => document.fonts.ready);
-        if (route !== 'index.html') await page.locator('.pw-discussion-comments[aria-busy="false"]').waitFor();
+        if (route !== 'index.html') {
+          await page.locator('#pw-public-discussion').scrollIntoViewIfNeeded();
+          await page.locator('.pw-discussion-comments[aria-busy="false"]').waitFor();
+        }
         const baseline = baselineDir ? fs.readFileSync(path.join(baselineDir, `baseline-${locale ? 'en' : 'zh'}.css`), 'utf8') : null;
         for (const width of quick ? [1440] : [1100, 1132, 1280, 1440, 1920]) {
           await page.setViewportSize({ width, height: 900 });

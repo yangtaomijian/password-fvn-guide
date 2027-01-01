@@ -68,7 +68,7 @@ async function open(browser,locale,width,options={}) {
     if(options.missingMethods){delete transport.readReactions;delete transport.setReaction;}
     Object.defineProperty(window,'__pwDiscussionFixtureTransport',{get:()=>transport,set(){}});
   },options);
-  await page.goto(`${base}/${locale==='en'?'en/':''}guide/route-overview.html`);await page.locator('.pw-discussion-refresh').waitFor();
+  await page.goto(`${base}/${locale==='en'?'en/':''}guide/route-overview.html`);await page.locator('#pw-public-discussion').scrollIntoViewIfNeeded();
   await page.locator('.pw-discussion-refresh').scrollIntoViewIfNeeded();await settled(page);return page;
 }
 async function centerClick(page, locator, width) {
