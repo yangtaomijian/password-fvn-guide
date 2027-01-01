@@ -73,7 +73,7 @@ css: assets/home-scene/scene.css
 ### 人物志
 
 - [人物资料](guide/profiles.html) — 十四人的经历、性格和彼此的交情
-- [人物对读](guide/profiles.html#circle-1) — 不同路线中几个人对同一件事的看法
+- [Dave 与朋友们](guide/profiles.html#dave/bond) — 六位朋友眼中的 Dave 和各条路线中彼此的关系
 :::
 
 ::::

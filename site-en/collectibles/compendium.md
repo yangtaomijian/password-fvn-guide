@@ -33,7 +33,7 @@ If you still see `?????`, quit and restart the game before checking the requirem
 
 ## Cast Files
 
-For the characters’ backgrounds and relationships, see [Character Profiles](../guide/profiles.html) and [Side by Side](../guide/profiles.html#circle-1).
+For the characters’ backgrounds and relationships, see [Character Profiles](../guide/profiles.html).
 
 ### Unlock index
 

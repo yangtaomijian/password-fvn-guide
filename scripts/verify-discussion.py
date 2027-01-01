@@ -44,7 +44,8 @@ assert (site / "404.html").read_bytes() == (Path(__file__).parent / "reader/not-
 for page in ('guide/profiles.html', 'en/guide/profiles.html'):
     actual.remove(page)
     profile = (site / page).read_text(encoding='utf-8')
-    assert 'id="privacy"' in profile and 'pw-discussion-api' not in profile
+    assert 'id="actions"' in profile and 'id="roster"' in profile and 'pw-discussion-api' not in profile
+    assert 'id="privacy"' not in profile and 'id="cast-index"' in profile
 assert actual == expected, f"bilingual page set differs: missing={sorted(expected-actual)}, extra={sorted(actual-expected)}"
 assert len(actual) == 38
 

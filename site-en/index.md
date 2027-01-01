@@ -73,7 +73,7 @@ These archives compare **b0.7 and b0.85**. If you’re playing b0.85, follow the
 ### Character Profiles
 
 - [Profiles](guide/profiles.html) — Backgrounds and relationships of the fourteen characters
-- [Side by Side](guide/profiles.html#circle-1) — Different accounts of the same events across routes
+- [Dave and his friends](guide/profiles.html#dave/bond) — How Dave and his six friends see each other across routes
 :::
 
 ::::

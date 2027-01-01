@@ -1,9 +1,10 @@
-"""Publish the standalone bilingual cast reader, with spoiler-safe search records."""
+"""Build the bilingual profile reader and its full-text site search records."""
 from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
 import sys
+from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parents[1] / '_site'
@@ -22,101 +23,106 @@ def asset(name, data):
     return '/assets/profiles/' + filename
 
 
-def validate(data):
+def portraits():
+    # Reuse the comment badges and their viewBoxes, preserving the pixel grid.
+    sprite, = (SITE / 'assets/reader').glob('characters.*.svg')
+    father, = (SITE / 'assets/reader').glob('david.*.svg')
+    result = {'david': '/assets/reader/' + father.name}
+    ET.register_namespace('', 'http://www.w3.org/2000/svg')
+    for svg in ET.parse(sprite).getroot():
+        key = svg.attrib.pop('id')
+        for a in ('x', 'y', 'width', 'height'):
+            svg.attrib.pop(a, None)
+        svg.set('shape-rendering', 'crispEdges')
+        result[key] = asset(key + '.svg', ET.tostring(svg, encoding='unicode'))
+    return result
+
+
+def validate(data, art, english):
     people = data['profiles']
-    edges = {(key, r['id']) for key, p in people.items() for r in p['links'] if r['id'] in people}
-    if len(people) != 14 or len(edges) != 172 or any((b,a) not in edges for a,b in edges):
+    if len(people) != 14 or set(art) != set(people):
+        raise ValueError('Incomplete cast or badges')
+    edges, layout = set(), {}
+    for key, person in people.items():
+        head = person['head']
+        if len(head) != 7 or not all(head[i] for i in (0,2,3,4,5)) or not data['names'][key]:
+            raise ValueError('Incomplete card in '+key)
+        layout[key] = []
+        for i, row in enumerate(person['rows']):
+            if row['id'] != i or not all(row[k] for k in ('title','body','src','sec')):
+                raise ValueError('Incomplete passage in '+key)
+            other = row.get('other')
+            if bool(other) != (row['sec'] == ('Relationships' if english else '人际关系')):
+                raise ValueError('Invalid relationship section in '+key)
+            if other:
+                if not data['names'].get(other):
+                    raise ValueError('Missing name for '+other)
+                if other in people:
+                    edges.add((key,other))
+            layout[key].append(other)
+    if len(edges) != 172 or any((b,a) not in edges for a,b in edges):
         raise ValueError('Incomplete character relationships')
-    for key, p in people.items():
-        if len(set(r['id'] for r in p['links'])) != len(p['links']):
-            raise ValueError('Duplicate relationship in '+key)
-        gates = p['extra'] + [g for r in p['links'] for g in r['more']]
-        if any(not all(g.get(k) for k in ('label','day','title','ref','body')) for g in gates):
-            raise ValueError('Incomplete spoiler in '+key)
-    for name, size, count in [('homeTopics',3,4), ('manorTopics',3,4), ('crewTopics',3,4),
-                              ('comparisons',2,8), ('duet',2,8), ('friends',2,8)]:
-        if len(data[name]) != count:
-            raise ValueError('Topic count changed in '+name)
-        for label, heading, *cards in data[name]:
-            if not label or not heading or len(cards) != size or len({bool(c.get('route')) for c in cards}) != 1:
-                raise ValueError('Invalid comparison or mixed spoiler levels in '+name)
-            if not all(c.get('text') and c.get('ref') and c.get('title') for c in cards):
-                raise ValueError('Incomplete comparison in '+name)
-
-    def shape(o):
-        if isinstance(o, dict):
-            return {k: v if k == 'id' else shape(v) for k,v in o.items() if k != 'height'}
-        if isinstance(o, list):
-            return [shape(v) for v in o]
-        if o is not None and (not isinstance(o,str) or '<' in o or '>' in o):
-            raise ValueError('Expected plain text')
-        return type(o).__name__
-    return shape(data)
+    if any(c in json.dumps(data,ensure_ascii=False) for c in '<>'):
+        raise ValueError('Expected plain text')
+    return layout
 
 
-def index(folder, people, english, url):
-    # Never pass profile text, sources or route names to the search engine.
+def index(folder, data, english, url):
     search = folder / 'search.json'
     rows = [r for r in json.loads(search.read_text()) if r['href'].split('#')[0] != PAGE]
     title = 'Character Profiles' if english else '人物志'
-    def add(fragment, section, text):
+    def add(fragment, section, *text):
         href = PAGE + fragment
-        rows.append(dict(objectID=href, href=href, title=title, section=section, text=text,
-                         crumbs=[title]))
+        rows.append(dict(objectID=href, href=href, title=title, section=section,
+                         text=' '.join(filter(None, text)), crumbs=[title]))
     add('', '', 'Cast and relationships' if english else '角色资料与人物关系')
-    add('#circle-1', 'Side by Side' if english else '人物对读',
-        'Compare perspectives' if english else '对照不同人物的看法')
-    for key,p in people.items():
-        add('#'+key, p['short'], '人物关系' if not english else 'Relationships')
-        rows[-1]['names'] = list(dict.fromkeys((p['short'], p['name'], p['name'].split()[0])))
+    for key, p in data['profiles'].items():
+        short = data['names'][key]
+        _, alias, lead, ref, facts, name, note = p['head']
+        add('#'+key, name, lead, alias, ' '.join(' '.join(pair) for pair in facts), note, ref)
+        rows[-1]['names'] = list(dict.fromkeys(filter(None, (short, name, alias, name.split()[0]))))
+        for row in p['rows']:
+            fragment = f"#{key}/r{row['id']}"
+            if row.get('other'):
+                fragment += '/' + row['other']
+            section = ' · '.join([short, row['sec'], row['title']])
+            add(fragment, section, row['opt'], row['body'], row['src'], name, alias)
     search.write_text(json.dumps(rows, ensure_ascii=False, separators=(',',':')))
     path = folder / 'sitemap.xml'
     xml = path.read_text()
     if f'<loc>{url}</loc>' not in xml:
         if xml.count('</urlset>') != 1:
             raise ValueError('Missing sitemap')
-        path.write_text(xml.replace('</urlset>',f'  <url><loc>{url}</loc></url>\n</urlset>'))
+        path.write_text(xml.replace('</urlset>',f'  <url><loc>{url}</loc></url>\\n</urlset>'))
+
+
+def js(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(',',':')).replace('<', r'\\u003c')
 
 
 def main():
     ASSETS.mkdir(exist_ok=True)
-    css = (HERE / 'profiles.css').read_text()
-    for marker,stem in [('SPRITE','characters'),('FATHER','david')]:
-        sprite, = (SITE / 'assets/reader').glob(stem+'.*.svg')
-        css = css.replace(marker, sprite.name)
-    style = asset('profiles.css', css)
-    # Reuse the same local search and alias rules, without the Quarto shell.
-    reader = HERE.parent / 'reader'
+    art = portraits()
+    style = asset('profiles.css', (HERE / 'style.css').read_text()+'\n'+(HERE / 'profiles.css').read_text())
     adapter = (SITE.parent / 'assets/pw-search.html').read_text()
     if adapter != (SITE.parent / 'site-en/assets/pw-search.html').read_text():
         raise ValueError('Check both search adapters before packaging profiles')
-    core = adapter[adapter.index('  const normalize ='):adapter.index('  // The same pure retrieval')]
-    lookup = asset('profile-lookup.js', (reader / 'search.js').read_text() + """
-;(() => {
-""" + core + """
-  const en = document.documentElement.lang === 'en';
-  const url = new URL('../search.json',location.href);
-  let pending;
-  window.castLookup = async raw => {
-    pending ??= window.guide7.json(url).then(rows => prepare(rows,en))
-      .catch(error => { pending = null; throw error; });
-    const [docs,term] = await Promise.all([pending,window.guide7.resolveTerm(raw)]);
-    return window.guide7.preferAffection(search(term,docs,en,true),term);
-  };
-})();
-""")
-    script = asset('profiles.js', (HERE / 'profiles.js').read_text() + '\n' +
-                   (reader / 'profile-search.js').read_text().replace('LOOKUP_URL',lookup))
+    core = adapter[adapter.index('  const normalize ='):adapter.index('  // Only these explicitly reviewed')]
+    bridge = (HERE / 'profiles.js').read_text().replace('/* SEARCH_GUARD */', core)
+    script = asset('profiles.js', bridge+'\n'+(HERE / 'reader.js').read_text())
     previews = json.loads((HERE.parent / 'share-previews.json').read_text())['pages']
     layout = None
     for lang, prefix in [('zh',''), ('en','en/')]:
         data = json.loads((HERE / (lang+'.json')).read_text())
-        structure = validate(data)
+        structure = validate(data, art, bool(prefix))
         if layout and structure != layout:
-            raise ValueError('Character or spoiler layout differs between languages')
+            raise ValueError('Character or relationship layout differs between languages')
         layout = structure
-        js = 'window.pwProfiles='+json.dumps(data, ensure_ascii=False, separators=(',',':'))+';\n'
-        source = asset('profiles-'+lang+'.js', js)
+        rows = {k:p['rows'] for k,p in data['profiles'].items()}
+        head = {k:p['head'] for k,p in data['profiles'].items()}
+        bundle = 'const [DATA,NAMES,HEAD]='+js([rows, data['names'], head])+';\n'
+        bundle += 'const [SITE,VERSION,ART]='+js(['Password', data['version'], art])+';\n'
+        source = asset('profiles-'+lang+'.js', bundle)
         rel = prefix+PAGE
         folder = SITE / prefix
         url = BASE+rel
@@ -124,7 +130,9 @@ def main():
         title, desc = escape(meta['title']), escape(meta['description'])
         brand = title.split(' – ')[-1]
         image = 'password-guide-en-def4d9f2d793.png' if prefix else 'password-guide-zh-13d38127a467.png'
-        body = (HERE / (lang+'.html')).read_text()
+        body = (HERE / 'layout.html').read_text().replace(
+            '<div id="app"></div>', f'<div id="app"><h1>{title.split(" – ")[0]}</h1></div>')
+        body += (HERE / (lang+'.html')).read_text()
         html = f"""<!doctype html>
 <html lang="{'en' if prefix else 'zh-CN'}">
 <head>
@@ -150,7 +158,7 @@ def main():
 {body}</body></html>
 """
         (SITE / rel).write_text(transform('pw', rel, html))
-        index(folder, data['profiles'], bool(prefix), url)
+        index(folder, data, bool(prefix), url)
 
 
 if __name__ == '__main__':

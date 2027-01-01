@@ -372,7 +372,7 @@
   const forms = {
     pw: [
       ['人物志','Character Profiles','人物资料','profiles','cast'],
-      ['人物对读','Side by Side','compare','character comparisons','compare characters'],
+      ['人际关系','Relationships','人物关系','character relationships'],
       ['奖牌','medals','medels','medlas','勋章'],['好感度','affection','好感渡','affection points','affecion'],['画廊','gallery','galery'],['密码','password','passwrod']
     ],
     kt: [['蓝叶森林','Blueleaf Grove','blue leaf grove','blueleaf forest','蓝叶树林'],['Codex','Codex','图鉴']],

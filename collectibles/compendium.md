@@ -33,7 +33,7 @@ toc: true
 
 ## 角色档案
 
-人物的身世与交情另见[人物志](../guide/profiles.html)和[人物对读](../guide/profiles.html#circle-1)。
+人物的身世与交情另见[人物志](../guide/profiles.html)。
 
 ### 解锁索引
 
