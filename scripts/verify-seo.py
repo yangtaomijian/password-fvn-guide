@@ -180,6 +180,12 @@ def verify_pages() -> None:
         expected_canonical = page_url(site_root, logical)
         expected_image = EN_IMAGE if is_en else ZH_IMAGE
         parser, values = parse_html(path)
+        if logical == 'guide/profiles.html':
+            locale = ROOT / 'site-en' if is_en else ROOT
+            analytics = (locale / 'assets/cloudflare-web-analytics.html').read_text().strip()
+            html = path.read_text()
+            if html.count(analytics) != 1 or html.count('static.cloudflareinsights.com/beacon.min.js') != 1:
+                raise AssertionError(f"{path}: missing or duplicate analytics")
 
         if not parser.title or len(parser.h1) != 1:
             raise AssertionError(f"{path}: title/H1 missing")

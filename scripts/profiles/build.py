@@ -125,6 +125,8 @@ def main():
         source = asset('profiles-'+lang+'.js', bundle)
         rel = prefix+PAGE
         folder = SITE / prefix
+        locale = SITE.parent / 'site-en' if prefix else SITE.parent
+        analytics = (locale / 'assets/cloudflare-web-analytics.html').read_text().strip()
         url = BASE+rel
         meta = previews[rel]
         title, desc = escape(meta['title']), escape(meta['description'])
@@ -155,7 +157,15 @@ def main():
 <script defer src="{script}"></script>
 </head>
 <body>
-{body}</body></html>
+{body}
+<template id="pw-analytics">{analytics}</template>
+<script>
+if (location.origin === '{BASE.rstrip("/")}' && !document.querySelector('script[data-cf-beacon]')) {{
+  const template = document.getElementById('pw-analytics');
+  document.head.append(document.importNode(template.content, true));
+}}
+</script>
+</body></html>
 """
         (SITE / rel).write_text(transform('pw', rel, html))
         index(folder, data, bool(prefix), url)
