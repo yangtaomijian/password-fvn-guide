@@ -11,6 +11,10 @@ b0.7 和 b0.85 的差异见[版本档案](versions/b085-changes.md)。
 
 ## 人物资料 {#people-updates .update-group .major-update}
 
+### <time datetime="2027-01-01">2027 年 1 月 1 日</time> {#profile-controls}
+
+- 在[人物志](guide/profiles.html)里选中一段人物关系后，复制网址就能分享这段资料。例如打开 [Dave 与 Hoss](guide/profiles.html#dave-hoss) 的链接，看到的剧情仍取决于自己浏览器里的剧透设置。
+
 ### <time datetime="2026-12-31">2026 年 12 月 31 日</time> {#character-profiles}
 
 - [人物志](guide/profiles.html)收录了 Dave 和另外十三位角色的资料。打开「人物对读」可以对照几个人对同一件事的看法，涉及路线分歧和结局的内容默认收起。

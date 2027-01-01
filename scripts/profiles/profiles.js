@@ -35,6 +35,7 @@ let direct=null
 const groupFor=k=>Object.keys(groups).find(g=>groups[g].cast.includes(k))
 const palette={david:'#ef9eb7',memphis:"#c7353d",jack:"#0b0b0c",dominic:"#fff",benson:'#a870c6',dave:'#4185df',orlando:'#fff',roswell:'#db4242',tyson:'#ee913e',hoss:'#171717',dean:'#70b67d',sal:'#faafba'}
 let focus='dave',dual=false,all=false,seen=new Set(),links={david:'dave',memphis:'orlando',dominic:'jack',jack:'dominic',oswin:'benson',benson:'oswin',thanatos:'oswin',dave:circleKeys[0],orlando:'roswell',roswell:'orlando',dean:'sal',sal:'dean',tyson:'hoss',hoss:'tyson'},reverse=false
+const defaults={...links}
 let group='circle',positions={home:0,crew:0,manor:0,circle:0,duet:0,friends:0,pair:0}
 const route=g=>'#'+g+'-'+(positions[g]+1)
 const qid=(g,i,j)=>g+'-'+i+'-'+j
@@ -52,13 +53,16 @@ function relatedRoute(){
  if(cast.includes(k)&&groupFor(k)!==groupFor(focus))return '#versus-'+focus+'-'+k
  return route(groupFor(focus))
 }
-const tabRoute=relatedRoute
+// Mode tabs return to the same reading context. Inline links follow the selected pair.
+let lastTopic='', lastProfile=''
+const personHash=(who,peer)=>'#'+who+(peer?'-'+peer:'')
+const tabRoute=()=>lastTopic||relatedRoute()
 const duoLink=()=>'<a class="inline" href="'+relatedRoute()+'">'+icon('pair')+t('人物对读','Side by Side')+icon('right')+'</a>'
 const getLink=(who,key)=>profiles[who].links.find(l=>l.id===key)
 function detail(){
  const key=links[focus],r=getLink(focus,key),back=profiles[key]&&getLink(key,focus)
  return '<div class="row"><h3>'+name(key)+'<small>'+r.title+'</small></h3></div>'+para(r)+cite(r)+
- (back?'<button class="view" aria-expanded="'+reverse+'">'+icon(reverse?'minus':'swap')+t('从 '+name(key)+' 这边看',name(key)+'’s perspective')+'</button>'+(reverse?'<div class="reverse '+key+'Tone">'+para(back)+cite(back)+back.more.map((o,i)=>gate(key+'-'+focus+'-'+i,o)).join('')+'<a class="inline" data-back="'+key+'" href="#'+key+'">'+t('阅读 '+name(key)+' 的人物资料',name(key)+'’s profile')+icon('right')+'</a></div>':''):'')+
+ (back?'<button class="view" aria-expanded="'+reverse+'">'+icon(reverse?'minus':'swap')+t('从 '+name(key)+' 这边看',name(key)+'’s perspective')+'</button>'+(reverse?'<div class="reverse '+key+'Tone">'+para(back)+cite(back)+back.more.map((o,i)=>gate(key+'-'+focus+'-'+i,o)).join('')+'<a class="inline" href="'+personHash(key,focus)+'">'+t('阅读 '+name(key)+' 的人物资料',name(key)+'’s profile')+icon('right')+'</a></div>':''):'')+
  r.more.map((o,i)=>gate(focus+'-'+key+'-'+i,o)).join('')
 }
 function profile(){
@@ -66,7 +70,7 @@ function profile(){
  return '<nav class="cast" aria-label="'+t('人物','Characters')+'">'+cast.map(k=>'<a href="#'+k+'"'+on(focus===k)+'>'+face(k)+name(k)+'</a>').join('')+'<small>'+edition+'</small></nav>'+
  '<div class="layout"><aside><div class="portrait"><div class="art">'+art+face(focus)+'</div><dl>'+o.facts.map((v,i)=>'<div><dt>'+(o.labels||t(['种族','年龄','身高','喜欢的颜色'],['Species','Age','Height','Favorite color']))[i]+'</dt><dd>'+(i===3&&palette[focus]?'<i class="dot" style="--color:'+palette[focus]+'"></i>':'')+v+'</dd></div>').join('')+'</dl></div>'+(o.height?'<small>英文原版身高为 '+o.height+'。</small>':'')+'<nav class="shortcuts" aria-label="'+t('本页目录','On this page')+'"><button data-to="links">'+t('人物关系','Relationships')+'</button><button data-to="notes">'+t(notesTitle,'Daily life')+'</button><button data-to="extra">'+t('个人经历','Past')+'</button></nav></aside>'+
  '<article><div class="tag">Password<span>'+edition+'</span></div><h1>'+o.name+'</h1>'+para(o.intro)+cite(o.intro)+
- '<section id="links"><div class="row"><h2>'+t('人物关系','Relationships')+'</h2>'+duoLink()+'</div><div class="chips">'+o.links.slice().sort((a,b)=>Number(!profiles[a.id])-Number(!profiles[b.id])).map(r=>'<button class="chip" data-link="'+r.id+'" aria-pressed="'+(r.id===links[focus])+'">'+face(r.id)+name(r.id)+'</button>').join('')+'</div><div class="box" aria-live="polite">'+detail()+'</div>'+(homeCast.includes(focus)?'<a class="family-topic" href="#home-1">'+icon('pair')+t('三人对读 · David、Dave 与 Tyson','David, Dave & Tyson')+icon('right')+'</a>':'')+'</section>'+
+ '<section id="links"><div class="row"><h2>'+t('人物关系','Relationships')+'</h2>'+duoLink()+'</div><div class="chips">'+o.links.slice().sort((a,b)=>Number(!profiles[a.id])-Number(!profiles[b.id])).map(r=>'<button class="chip" data-link="'+r.id+'" aria-pressed="'+(r.id===links[focus])+'">'+face(r.id)+name(r.id)+'</button>').join('')+'</div><div class="box" aria-live="polite">'+detail()+'</div>'+(homeCast.includes(focus)?'<a class="family-topic" href="'+route('home')+'">'+icon('pair')+t('三人对读 · David、Dave 与 Tyson','David, Dave & Tyson')+icon('right')+'</a>':'')+'</section>'+
  '<section id="notes"><h2>'+notesTitle+'</h2>'+o.notes.map(n=>'<div class="note"><h3>'+n.title+'</h3>'+para(n)+cite(n)+'</div>').join('')+'</section>'+
  '<section id="extra"><h2>'+t('个人经历','Background')+'</h2>'+o.extra.map((v,i)=>gate(focus+'-'+i,v)).join('')+'</section></article></div>'
 }
@@ -77,7 +81,7 @@ function renderPair(ids,menu,style){
  }).join('')+'</div></div>'
 }
 function card(k,body){
- return '<article class="'+k+'Tone"><div class="row"><a class="author" href="#'+k+'">'+face(k)+name(k)+'</a><a class="inline" href="#'+k+'">'+t('人物资料','Profile')+icon('right')+'</a></div>'+body+'</article>'
+ return '<article class="'+k+'Tone"><div class="row"><a class="author" href="'+profileRoute(k)+'">'+face(k)+name(k)+'</a><a class="inline" href="'+profileRoute(k)+'">'+t('人物资料','Profile')+icon('right')+'</a></div>'+body+'</article>'
 }
 function trioMenu(idx){
  const {items,pairs,cast,others,title}=groups[group],n=idx-items.length
@@ -92,7 +96,13 @@ function trioMenu(idx){
  return '<option value="'+pairHash(group,pos)+'"'+(n===pos?' selected':'')+'>'+name(k)+and+name(g)+'</option>'
  }).join('')+'</optgroup>').join('')+'</select></nav>'
 }
-main.addEventListener('change',e=>{if(e.target.id==='visitors'&&e.target.value)location.hash=e.target.value})
+let revealComparison=false
+main.addEventListener('change',e=>{
+ if(e.target.id==='visitors'&&e.target.value){
+  revealComparison=true
+  location.hash=e.target.value
+ }
+})
 function compare(){
  const idx=positions[group],entry=groups[group],list=entry.items
  const bar='<nav class="cast duolist" aria-label="'+t('对读组合','Groups')+'">'+order.map(id=>[id,groups[id]]).map(([id,x])=>'<a href="'+route(id)+'"'+on(!direct&&id===group)+'>'+'<span class="portraits">'+x.cast.map(face).join('')+'</span><span>'+(id==='home'?t('David 与孩子们','David & the Boys'):x.title)+'</span>'+'</a>').join('')+'<small>'+edition+'</small></nav>'
@@ -108,7 +118,7 @@ function compare(){
  return bar+menu+'<div class="compare '+(entry.cast.length===3?'triple':'')+'"><h1>'+(entry.cast.length===3?entry.cast.slice(0,2).map(name).join(t('、',', '))+and+name(entry.cast[2]):entry.title)+'</h1><div class="chips">'+list.map(([label,,a],i)=>'<button class="chip" data-topic="'+i+'" aria-pressed="'+(idx===i)+'">'+(a.route?icon(entry.cast.every((_,j)=>unlocked(qid(group,i,j)))?'unlock':'lock'):'')+label+'</button>').join('')+'</div>'+
  '<div aria-live="polite"><h2>'+title+'</h2>'+'<div class="duo">'+cards.map((c,i)=>{
  const k=entry.cast[i],key=qid(group,idx,i)
- return '<article class="'+k+'Tone"><div class="row"><a class="author" href="#'+k+'">'+face(k)+name(k)+'</a><a class="inline" href="#'+k+'">'+t('人物资料','Profile')+icon('right')+'</a></div>'+
+ return '<article class="'+k+'Tone"><div class="row"><a class="author" href="'+profileRoute(k)+'">'+face(k)+name(k)+'</a><a class="inline" href="'+profileRoute(k)+'">'+t('人物资料','Profile')+icon('right')+'</a></div>'+
  (c.route?gate(key,{label:unlocked(key)?t('收起本段','Hide passage'):t('展开本段','Read passage'),day:c.route,title:c.title,ref:c.ref,body:[c.text]}):'<h3>'+c.title+'</h3><p>'+c.text+'</p>'+cite(c))+'</article>'
  }).join('')+'</div></div></div>'
 }
@@ -125,8 +135,7 @@ function progress(){
 }
 function updateLanguageLink(){
  const language=new URL($('#language').href)
- language.search=dual?'':'?with='+links[focus]
- language.hash=dual ? (direct ? location.hash : route(group)) : '#'+focus
+ language.hash=dual ? (direct ? location.hash : route(group)) : location.hash
  $('#language').href=language.href
 }
 function paint(){
@@ -137,59 +146,131 @@ function paint(){
  const caption=direct?direct.map(name).join(t(' 与 ',' & ')):groups[group].title
  $('#picker').innerHTML=(dual?t('人物对读','Side by Side'):face(focus)+name(focus))+icon('down')
  document.title=(dual?caption:profiles[focus].name)+t(' · Password 人物志',' · Password Character Profiles')
- $('.tabs').innerHTML='<a href="#'+focus+'"'+on(!dual)+'>'+icon('book')+t('人物资料','Profiles')+'</a><a href="'+(dual?(direct?location.hash:route(group)):tabRoute())+'"'+on(dual)+'>'+icon('pair')+t('人物对读','Side by Side')+'</a>'
+ $('.tabs').innerHTML='<a href="'+(dual?lastProfile:personHash(focus,links[focus]))+'"'+on(!dual)+'>'+icon('book')+t('人物资料','Profiles')+'</a><a href="'+(dual?(direct?location.hash:route(group)):tabRoute())+'"'+on(dual)+'>'+icon('pair')+t('人物对读','Side by Side')+'</a>'
  $('#privacy').setAttribute('aria-checked',String(all))
  main.innerHTML=dual?compare():profile()
  if(!dual)$('#links .inline').hidden=!profiles[links[focus]]
  progress()
 }
+function profileRoute(who){
+ const participants=activePair()
+ const peer=participants.includes(links[who])?links[who]:participants.find(k=>k!==who)
+ return personHash(who,getLink(who,peer)?peer:links[who])
+}
 function activePair(){
+ if(group==='circle'&&!direct)return ['dave',circleKeys[positions.circle]]
  if(direct)return direct
  const {pairs,cast,items}=groups[group];return pairs?.[positions[group]-items.length]||cast
 }
+// Accept older language links, then use fragment-only routes for in-page navigation.
 const firstURL=new URL(location.href)
-const firstRelation=firstURL.searchParams.get('with')
-if(firstRelation){
- const person=firstURL.hash.slice(1)
- if(cast.includes(person)&&getLink(person,firstRelation))links[person]=firstRelation
+if(firstURL.searchParams.has('with')){
+ const person=firstURL.hash.slice(1),peer=firstURL.searchParams.get('with')
+ if(cast.includes(person)&&getLink(person,peer))firstURL.hash=personHash(person,peer)
  firstURL.searchParams.delete('with')
  history.replaceState(null,'',firstURL)
 }
 function go(){
- const s=location.hash.slice(1)
+ const s=location.hash.slice(1),wasDual=dual
  const [,a,b]=/^versus-([a-z]+)-([a-z]+)$/.exec(s)||[]
  direct=cast.includes(a)&&cast.includes(b)&&a!==b&&getLink(a,b)?[a,b]:null
- if(direct){
-  dual=true;focus=a;links[a]=b;group=groupFor(a);reverse=false;paint();scrollTo(0,0);return
- }
  const match=/^(pair|friends|duet|circle|manor|crew|home)-([1-9][0-9]?)$/.exec(s)
- dual=!!match&&Number(match[2])<=(match[1]==='circle'?circleKeys.length:groups[match[1]].items.length+(groups[match[1]].pairs?.length||0))
- if(dual){group=match[1];positions[group]=Number(match[2])-1;if(group==='circle'){links.dave=circleKeys[positions.circle];if(focus!==links.dave)focus='dave'}else {
-  const partners=activePair()
-  if(!partners.includes(focus))focus=partners[0]
-  if(partners.length===2)links[focus]=partners.find(k=>k!==focus)
- }}
- else {focus=cast.includes(s)?s:'dave';group=groupFor(focus)}
+ dual=!!direct||!!match&&Number(match[2])<=(match[1]==='circle'?circleKeys.length:groups[match[1]].items.length+(groups[match[1]].pairs?.length||0))
+ if(dual){
+  if(direct)group=groupFor(a)
+  else {group=match[1];positions[group]=Number(match[2])-1}
+  const participants=activePair()
+  if(!participants.includes(focus))focus=participants[0]
+  if(wasDual||!lastProfile.startsWith('#'+focus+'-'))lastProfile=profileRoute(focus)
+  lastTopic=location.hash
+ }else{
+  const [,who,peer]=/^([a-z]+)(?:-([a-z]+))?$/.exec(s)||[]
+  focus=cast.includes(who)?who:'dave'
+  group=groupFor(focus)
+  if(who===focus&&peer&&getLink(focus,peer))links[focus]=peer
+  if(!wasDual&&lastProfile!==personHash(focus,links[focus]))lastTopic=''
+  if(who===focus&&!peer&&links[focus]!==defaults[focus])history.replaceState(null,'',personHash(focus,links[focus]))
+  lastProfile=personHash(focus,links[focus])
+ }
  reverse=false
- paint();scrollTo(0,0)
+ paint()
+ if(!dual&&'#'+s===lastProfile)$('#links').scrollIntoView()
+ else scrollTo(0,0)
+ if(dual&&revealComparison)showResult($('.compare'))
+ revealComparison=false
+}
+function showResult(el){
+ if(!narrow.matches||!el)return
+ const r=el.getBoundingClientRect(),top=$('header').getBoundingClientRect().bottom+12
+ if(r.top<top||r.top>innerHeight-160)scrollBy(0,r.top-top)
+}
+function keepPosition(render,button){
+ const top=$('header').offsetHeight
+ const anchor=button||[...main.querySelectorAll('h1,h2,h3,p,[data-key]')].find(el=>el.getBoundingClientRect().bottom>top)
+ const path=el=>{
+  if(el.dataset.key)return '[data-key="'+el.dataset.key+'"]'
+  if(el.classList.contains('view'))return '.view'
+  const parts=[]
+  while(el!==main){
+   parts.unshift(el.tagName+':nth-of-type('+([...el.parentElement.children].filter(c=>c.tagName===el.tagName).indexOf(el)+1)+')')
+   el=el.parentElement
+  }
+  return 'main > '+parts.join(' > ')
+ }
+ const open=[...main.querySelectorAll('details[open]')].map(path)
+ const gateButton=anchor?.closest('.gate')?.querySelector('[data-key]')
+ const selector=anchor&&path(anchor), y=anchor?.getBoundingClientRect().top
+ render()
+ for(const sel of open){const source=$(sel);if(source)source.open=true}
+ const next=selector&&$(selector)
+ if(next){
+  if(button)next.focus({preventScroll:true})
+  scrollBy(0,next.getBoundingClientRect().top-y)
+ }else if(gateButton){
+  const gate=$(path(gateButton))
+  if(gate)scrollBy(0,gate.getBoundingClientRect().top-top-12)
+ }
+ progress()
 }
 main.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return
  const {link,key,topic,to}=b.dataset
  if(to){const el=$('#'+to);el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'start'});return}
- if(link){links[focus]=link;updateLanguageLink();reverse=false;$('#links .inline').href=relatedRoute();$('#links .inline').hidden=!profiles[link];$('.tabs a:last-child').href=tabRoute();main.querySelectorAll('[data-link]').forEach(a=>a.setAttribute('aria-pressed',a===b));$('.box').innerHTML=detail()}
- else if(b.matches('.view')){reverse=!reverse;$('.box').innerHTML=detail();$('.view').focus({preventScroll:true})}
- else if(key){
-
- seen.has(key)?seen.delete(key):seen.add(key)
- const y=b.getBoundingClientRect().top,open=new Set([...main.querySelectorAll('details[open]')].map(d=>d.textContent))
- paint();main.querySelectorAll('details').forEach(d=>{if(open.has(d.textContent))d.open=true})
- const next=$('[data-key="'+key+'"]');next.focus({preventScroll:true});scrollBy(0,next.getBoundingClientRect().top-y)
+ if(link){
+  links[focus]=link;lastProfile=personHash(focus,link);lastTopic=''
+  history.replaceState(null,'',lastProfile)
+  updateLanguageLink();reverse=false
+  $('#links .inline').href=relatedRoute()
+  $('#links .inline').hidden=!profiles[link]
+  $('.tabs a:first-child').href=lastProfile
+  $('.tabs a:last-child').href=tabRoute()
+  main.querySelectorAll('[data-link]').forEach(a=>a.setAttribute('aria-pressed',a===b))
+  $('.box').innerHTML=detail()
+  showResult($('.box'))
+ }else if(b.matches('.view')){
+  reverse=!reverse
+  keepPosition(()=>{$('.box').innerHTML=detail()},b)
+ }else if(key){
+  seen.has(key)?seen.delete(key):seen.add(key)
+  keepPosition(paint,b)
+ }else if(topic!==undefined){
+  positions[group]=Number(topic)
+  if(group==='circle'&&!activePair().includes(focus))focus='dave'
+  if(group==='circle')lastProfile=profileRoute(focus)
+  lastTopic=route(group)
+  history.replaceState(null,'',lastTopic)
+  paint()
+  $('[data-topic="'+topic+'"]').focus({preventScroll:true})
+  showResult($('.compare [aria-live]'))
  }
- else if(topic!==undefined){const idx=positions[group]=Number(topic);if(group==="circle"){links.dave=circleKeys[idx];if(focus!==links.dave)focus="dave"}history.replaceState(null,'',route(group));paint();$('[data-topic="'+idx+'"]').focus({preventScroll:true})}
  progress()
 })
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.dataset.back)links[a.dataset.back]=focus;if(a&&a.closest('.duo')){const k=a.hash.slice(1);if(!direct&&group==="circle")links[k]=k==="dave"?circleKeys[positions.circle]:"dave";else if(activePair().length===2)links[k]=activePair().find(n=>n!==k);else if(!activePair().includes(links[k]))links[k]=activePair().find(n=>n!==k)}if(a&&a.pathname===location.pathname&&a.hash&&a.hash===location.hash){e.preventDefault();go()}})
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a')
+ if(!a||a.pathname!==location.pathname||!a.hash||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ revealComparison=!!a.closest('.choices,.duolist')
+ if(a.hash===location.hash){e.preventDefault();go()}
+})
 window.addEventListener('hashchange',go);window.addEventListener('scroll',progress,{passive:true});window.addEventListener('resize',progress)
 new ResizeObserver(progress).observe(document.body)
 
@@ -299,14 +380,14 @@ $('#entries').onclick=e=>{
 function clear(){
  all=false;seen.clear();reverse=false
  if(read(spoilerKey)==='on')store(spoilerKey,'off')
- paint()
+ keepPosition(paint)
 }
 function enableSpoilers(){
  all=true;seen.clear()
  store(spoilerKey,'on')
- paint()
+ keepPosition(paint)
 }
-$('#reset').onclick=clear
+$('#reset').onclick=()=>{clear();scrollTo(0,0);$('#privacy').focus({preventScroll:true})}
 $('#privacy').onclick=()=>{
  if(all)clear()
  else if(read(spoilerKey)==='off')enableSpoilers()
@@ -320,7 +401,7 @@ $('#notice').onclose=()=>{
 }
 $('#privacy').disabled=false
 window.addEventListener('storage',e=>{
- if(e.key===spoilerKey||e.key===null){all=read(spoilerKey)==='on';seen.clear();paint()}
+ if(e.key===spoilerKey||e.key===null){all=read(spoilerKey)==='on';seen.clear();keepPosition(paint)}
  if(e.key===displayKey||e.key===themeKey||e.key===null)appearance()
 })
 window.addEventListener('pageshow',e=>{

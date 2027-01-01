@@ -11,6 +11,10 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 ## Characters {#people-updates .update-group .major-update}
 
+### <time datetime="2027-01-01">1 January 2027</time> {#profile-controls}
+
+- You can now share a link to a specific relationship in [Cast](guide/profiles.html), such as [Dave and Hoss](guide/profiles.html#dave-hoss). The link respects the reader’s own spoiler settings.
+
 ### <time datetime="2026-12-31">31 December 2026</time> {#character-profiles}
 
 - [Cast](guide/profiles.html) includes profiles of Dave and 13 other characters. **Side by Side** compares their perspectives on the same events. Route spoilers and endings stay hidden by default.

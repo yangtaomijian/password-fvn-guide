@@ -420,6 +420,15 @@ body.david,.davidTone{--tint:#f0b3ba}
   .pair:lang(en) #picker { max-width: 82px; white-space: normal; line-height: 1.15; }
 }
 
+@media (max-width: 760px) {
+  .tools #settings, .tools #language, .tools #privacy { min-width: 40px; }
+}
+@media (max-width: 350px) {
+  .guide-home .brand::before, .down .guide-home::after { margin-left: 4px; }
+  .down .guide-home::after { margin-right: 4px; }
+  .guide-home .brand { font-size: 15px; gap: 4px; }
+  .guide-nav #picker { font-size: 13px; }
+}
 /* Standalone guide search */
 #cast-search { width: 42px; min-height: 44px; flex: none; justify-content: center; }
 #cast-search:disabled { opacity: .45; cursor: wait; }
@@ -453,7 +462,7 @@ body.david,.davidTone{--tint:#f0b3ba}
 #find-links a:is(:hover,:focus-visible) { background: color-mix(in srgb,var(--find-accent) 9%,transparent); }
 html:has(#cast-find[open]) { overflow: hidden; }
 @media (max-width:480px) {
-  #cast-search { width: 36px; }
+  #cast-search { width: 40px; }
   #cast-find { margin-top: max(12px, env(safe-area-inset-top)); }
 }
 
@@ -463,7 +472,7 @@ html:has(#cast-find[open]) { overflow: hidden; }
 }
 @media (max-width: 480px) {
   .tools { gap: 0; }
-  .tools #settings { width: 34px; padding-left: 4px; }
+  .tools #settings { padding-left: 2px; }
 }
 @media (max-width: 390px) {
   .back-home svg { display: none; }
