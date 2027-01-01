@@ -1,6 +1,7 @@
 (() => {
 'use strict'
 const en = document.documentElement.lang === 'en'
+const pageTitle = document.title
 const t = (zh, eng) => en ? eng : zh
 const {profiles, crewTopics, manorTopics, comparisons, duet, friends, homeTopics} = window.pwProfiles
 const crewCast=['memphis','dominic','jack'], manorCast=['oswin','benson','thanatos'], homeCast=['david','dave','tyson']
@@ -133,19 +134,21 @@ function progress(){
  }
  $('#progress').style.transform='scaleX('+(f>4?Math.max(0,Math.min(scrollY/f,1)):0)+')'
 }
-function updateLanguageLink(){
+function updatePageMetadata(){
+ const caption=direct?direct.map(name).join(t(' 与 ',' & ')):groups[group].title
+ document.title=location.hash
+  ? (dual?caption:profiles[focus].name)+t(' · Password 人物志',' · Password Character Profiles')
+  : pageTitle
  const language=new URL($('#language').href)
  language.hash=dual ? (direct ? location.hash : route(group)) : location.hash
  $('#language').href=language.href
 }
 function paint(){
  syncPrivacy()
- updateLanguageLink()
+ updatePageMetadata()
 
  document.body.className=dual?'pair':focus
- const caption=direct?direct.map(name).join(t(' 与 ',' & ')):groups[group].title
  $('#picker').innerHTML=(dual?t('人物对读','Side by Side'):face(focus)+name(focus))+icon('down')
- document.title=(dual?caption:profiles[focus].name)+t(' · Password 人物志',' · Password Character Profiles')
  $('.tabs').innerHTML='<a href="'+(dual?lastProfile:personHash(focus,links[focus]))+'"'+on(!dual)+'>'+icon('book')+t('人物资料','Profiles')+'</a><a href="'+(dual?(direct?location.hash:route(group)):tabRoute())+'"'+on(dual)+'>'+icon('pair')+t('人物对读','Side by Side')+'</a>'
  $('#privacy').setAttribute('aria-checked',String(all))
  main.innerHTML=dual?compare():profile()
@@ -239,7 +242,7 @@ main.addEventListener('click',e=>{
  if(link){
   links[focus]=link;lastProfile=personHash(focus,link);lastTopic=''
   history.replaceState(null,'',lastProfile)
-  updateLanguageLink();reverse=false
+  updatePageMetadata();reverse=false
   $('#links .inline').href=relatedRoute()
   $('#links .inline').hidden=!profiles[link]
   $('.tabs a:first-child').href=lastProfile
@@ -409,5 +412,13 @@ window.addEventListener('pageshow',e=>{
 })
 restorePrivacy()
 placeTabs();appearance();go()
+// Leave the index readable if startup fails. Once routing works, native fragment
+// targets would reopen the index and pull readers away from the active profile.
+const index=$('#cast-index')
+if(index){
+ for(const item of index.querySelectorAll('li[id]'))item.removeAttribute('id')
+ index.open=false
+ progress()
+}
 
 })()

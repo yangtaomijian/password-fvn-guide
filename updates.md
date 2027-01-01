@@ -14,6 +14,8 @@ b0.7 和 b0.85 的差异见[版本档案](versions/b085-changes.md)。
 ### <time datetime="2027-01-01">2027 年 1 月 1 日</time> {#profile-controls}
 
 - 在[人物志](guide/profiles.html)里选中一段人物关系后，复制网址就能分享这段资料。例如打开 [Dave 与 Hoss](guide/profiles.html#dave-hoss) 的链接，看到的剧情仍取决于自己浏览器里的剧透设置。
+- [人物志](guide/profiles.html)页尾新增「人物索引」，点选姓名即可从简介转到对应的人物资料。
+- 在[密码分级提示](guide/password-hints.md)中为 Path P 的完整密码加上了标记，提醒搜索引擎在结果摘要中略去答案。
 
 ### <time datetime="2026-12-31">2026 年 12 月 31 日</time> {#character-profiles}
 

@@ -196,7 +196,7 @@ Path P 结尾的密码独立于平时按日期开放的金库检定，线索就�
 <details id="final-path-p-tier-3-hint">
 <summary><strong>三级提示（会显示完整密码）</strong></summary>
 
-完整密码：`APOTHEOSIS`。
+完整密码：<span data-nosnippet>`APOTHEOSIS`</span>。
 </details>
 
 ## 可选输入与旧版内容

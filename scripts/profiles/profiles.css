@@ -485,3 +485,21 @@ html:has(#cast-find[open]) { overflow: hidden; }
 #notice form button{flex:1 1 0;min-width:0;min-height:44px;padding:6px 2px;justify-content:center;color:var(--gold);font-size:15px;text-align:center}
 #notice #yes{background:var(--gold);color:var(--ink)}
 @media(max-width:390px){#notice{padding:14px}}
+
+/* This index also serves readers without the interactive profiles. */
+.tabs:empty, body:has(.tabs:empty) button { display: none; }
+.tabs:empty + .tools { grid-column: -2; }
+#cast-index { margin-top: 24px; border-top: 1px solid var(--edge); }
+#cast-index + footer { margin-top: 0; }
+#cast-index summary { min-height: 48px; justify-content: space-between; font-weight: 600; }
+#cast-index summary::after { content: "+"; }
+#cast-index[open] summary::after { content: "−"; }
+#cast-index ul {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 12px 32px; margin: 0 0 24px; padding: 0; list-style: none;
+}
+#cast-index li { scroll-margin-top: 130px; }
+#cast-index li:target { background: var(--panel); }
+#cast-index a { width: fit-content; min-height: 44px; color: var(--gold); font-weight: 600; }
+#cast-index a:hover { text-decoration: underline; }
+#cast-index p { font-size: var(--read-size, 17px); line-height: var(--leading, 1.85); }

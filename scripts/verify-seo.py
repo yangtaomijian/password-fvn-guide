@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import struct
 import sys
 import xml.etree.ElementTree as ET
@@ -322,6 +323,24 @@ def verify_images() -> None:
                 raise AssertionError(f"{path}: historical social image missing or changed")
 
 
+def verify_spoiler_boundaries() -> None:
+    for folder, lang in ((SITE, "zh"), (SITE / "en", "en")):
+        hints = (folder / "guide/password-hints.html").read_text(encoding="utf-8")
+        tier = hints.partition('<details id="final-path-p-tier-3-hint">')[2].partition('</details>')[0]
+        answers = re.findall(r'<span data-nosnippet(?:="")?><code>([A-Z]+)</code></span>', tier)
+        if len(answers) != 1 or hints.count(answers[0]) != 1 or hints.count("data-nosnippet") != 1:
+            raise AssertionError(f"{lang}: Path P answer must be protected in the closed final hint")
+        if answers[0].lower() in (folder / "search.json").read_text(encoding="utf-8").lower():
+            raise AssertionError(f"{lang}: Path P answer leaked into search")
+
+        profiles = (folder / "guide/profiles.html").read_text(encoding="utf-8")
+        directory = profiles.partition('<details id="cast-index" open>')[2].partition('</details>')[0]
+        data = json.loads((ROOT / f"scripts/profiles/{lang}.json").read_text(encoding="utf-8"))
+        entries = re.findall(r'<li id="([a-z]+)"><a href="#([a-z]+)">([^<]+)</a><p>[^<]+</p></li>', directory)
+        if entries != [(key, key, person["name"]) for key, person in data["profiles"].items()]:
+            raise AssertionError(f"{lang}: incomplete character index or mismatched profile links")
+
+
 def verify_search_indexes() -> None:
     import json
 
@@ -341,6 +360,8 @@ def main() -> None:
     verify_sitemaps()
     verify_images()
     verify_search_indexes()
+    verify_spoiler_boundaries()
+    print("Path P snippet protection and static character indexes: 2/2")
     print("HTML pages: 40/40")
     print("Descriptions, canonicals, lang, OG, Twitter: 40/40")
     print("Chinese hreflang pages: 20/20")

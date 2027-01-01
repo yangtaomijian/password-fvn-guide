@@ -14,6 +14,8 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 ### <time datetime="2027-01-01">1 January 2027</time> {#profile-controls}
 
 - You can now share a link to a specific relationship in [Cast](guide/profiles.html), such as [Dave and Hoss](guide/profiles.html#dave-hoss). The link respects the reader’s own spoiler settings.
+- The character index at the bottom of [Cast](guide/profiles.html) includes a short introduction and a link to each profile.
+- The full Path P password in [Tiered Password Hints](guide/password-hints.md) is now marked for exclusion from search result snippets.
 
 ### <time datetime="2026-12-31">31 December 2026</time> {#character-profiles}
 

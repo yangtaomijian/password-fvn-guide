@@ -194,7 +194,7 @@ You do not need information from another Path or bad ending.
 <details id="final-path-p-tier-3-hint">
 <summary><strong>Tier 3 hint (reveals the full password)</strong></summary>
 
-Full password: `APOTHEOSIS`.
+Full password: <span data-nosnippet>`APOTHEOSIS`</span>.
 </details>
 
 ## Optional and legacy inputs
