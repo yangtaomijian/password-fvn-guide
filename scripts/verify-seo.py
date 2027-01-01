@@ -24,11 +24,11 @@ ZH_IMAGE = f"{BASE}/assets/social/password-guide-zh-13d38127a467.png"
 EN_IMAGE = f"{BASE}/en/assets/social/password-guide-en-def4d9f2d793.png"
 # Immutable historical share image URLs and original content hashes.
 HISTORICAL_SOCIAL_IMAGES = {'assets/social/password-fvn-guide-zh.png': '9a4eef5d13ec346b89b1dad38437d57b990dcbbcbe294a1d05fd2a32bdca4c79', 'assets/social/password-b085-guide-zh.png': '9a4eef5d13ec346b89b1dad38437d57b990dcbbcbe294a1d05fd2a32bdca4c79', 'en/assets/social/password-fvn-guide-en.png': '0798cc03250e0b70e1a489d0bdc49a6e8c0b090e6359d8f31553bf271b857cfd', 'en/assets/social/password-b085-guide-en.png': '0798cc03250e0b70e1a489d0bdc49a6e8c0b090e6359d8f31553bf271b857cfd'}
-ZH_SITE_NAME = "Password b0.85 中文攻略与机制资料库"
-EN_SITE_NAME = "Password b0.85 Guide & Mechanics Reference"
-ZH_HOME_TITLE = "Password b0.85 中文攻略与机制资料库"
-EN_HOME_TITLE = "Password b0.85 Guide & Mechanics Reference"
-EN_HOME_DESCRIPTION = "An unofficial guide and walkthrough reference for Password, Grizz’s furry visual novel (FVN), covering b0.85 routes, endings, password hints, medals, Gallery completion, mechanics, and version differences."
+ZH_SITE_NAME = "Password"
+EN_SITE_NAME = "Password"
+ZH_HOME_TITLE = "Password · PrPr 汉化版 b0.85 攻略与资料"
+EN_HOME_TITLE = "Password b0.85 · Guide & Reference"
+EN_HOME_DESCRIPTION = "Character profiles, routes, endings, password hints, collectibles and version differences for the official b0.85 release of Password."
 PAIRED = {
     "guide/profiles.html",
     "index.html",

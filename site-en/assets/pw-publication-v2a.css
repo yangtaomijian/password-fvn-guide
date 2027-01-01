@@ -121,7 +121,6 @@ body main.content section:not(.pw-entry-grid section) > h3 {
 }
 
 @media (max-width: 767.98px) {
-  .pw-masthead-edition { display: none; }
   main.content #title-block-header h1.title { font-size: 2rem; }
   html[lang^='zh'] main.content #title-block-header h1.title { font-size: 1.84rem; }
 }
@@ -532,7 +531,7 @@ body footer.footer .pw-carambi-link:is(:hover, :focus-visible) {
     font-size: clamp(1.08rem, 3.3vw, 1.22rem);
     line-height: 1.15;
   }
-  #quarto-header .pw-masthead-edition { display: none; }
+  #quarto-header .pw-masthead-edition { font-size: .625rem; letter-spacing: .025em; }
   #quarto-header .quarto-navbar-tools { gap: 4px !important; margin: 0 !important; }
   #quarto-header .quarto-navbar-tools :is(.quarto-color-scheme-toggle, .pw-theme-auto, .pw-search-launcher) {
     box-sizing: border-box;

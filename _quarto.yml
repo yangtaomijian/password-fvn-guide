@@ -44,8 +44,8 @@ filters:
 
 seo-language: zh-CN
 seo-site-url: "https://password.carambi.com/"
-seo-site-title: "Password b0.85 中文攻略与机制资料库"
-seo-site-name: "Password b0.85 中文攻略与机制资料库"
+seo-site-title: "Password"
+seo-site-name: "Password"
 seo-image-url: "https://password.carambi.com/assets/social/password-guide-zh-13d38127a467.png"
 seo-zh-site-url: "https://password.carambi.com/"
 seo-en-site-url: "https://password.carambi.com/en/"
@@ -77,8 +77,8 @@ language:
 
 website:
   favicon: assets/favicon.svg
-  title: "Password b0.85 中文攻略与机制资料库"
-  description: "《Password》b0.85 中文路线、密码提示、收集与机制攻略"
+  title: "Password"
+  description: "《Password》PrPr 汉化版 b0.85 的人物志、路线与结局、分级密码提示、收集条件和版本差异。"
   site-url: "https://password.carambi.com/"
   open-graph: false
   twitter-card: false
@@ -207,7 +207,7 @@ website:
   page-footer:
     left: |
       <div class="pw-publication-footer">
-        <p>非官方玩家攻略，适用于 Password b0.85；后续版本可能不同。</p>
+        <p>非官方站点</p>
         <div class="pw-publication-footer-links"><span class="pw-publication-attribution">由 <a class="pw-carambi-link" href="https://carambi.com/zh/">Carambi</a> 维护</span><button class="pw-feedback-slot" type="button" disabled>私下反馈</button><button id="cursor-style" type="button" role="switch" aria-checked="true" hidden>作品风格指针<span aria-hidden="true"></span></button></div>
       </div>
 

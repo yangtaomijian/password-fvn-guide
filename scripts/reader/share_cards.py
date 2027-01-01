@@ -14,10 +14,8 @@ SUMMARIES = {('pw', 'extras/easter-eggs.html'): ('按场景查找《Password》b
                                        'reveal hints one step at a time. Stop '
                                        'as soon as you have enough to solve '
                                        'it.'),
- ('pw', 'index.html'): ('《Password》b0.85 非官方中文攻略。查找角色路线、密码提示、奖牌、画廊和版本差异。',
-                        'An unofficial guide to Password b0.85 with character '
-                        'routes, tiered password hints, medals, gallery '
-                        'entries and version differences.'),
+ ('pw', 'index.html'): ('《Password》PrPr 汉化版 b0.85 的人物志、路线与结局、分级密码提示、收集条件和版本差异。',
+                        'Character profiles, routes, endings, password hints, collectibles and version differences for the official b0.85 release of Password.'),
  ('pw', 'mechanics/affection-differences.html'): ('按角色查看好感度相关的前置选择、剧情差分和关系走向。',
                                                   'Compare choices, story '
                                                   'variations and relationship '
@@ -47,7 +45,7 @@ def copy_for(k, page, en, title, desc):
     if page == 'index.html':
         return title, desc
     if k == 'pw':
-        topic = title.split(' – Password ')[0]
+        topic = title.removesuffix(' – Password')
         title = topic + ' – Password b0.85'
     return title, desc
 

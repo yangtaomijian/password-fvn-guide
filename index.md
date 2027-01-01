@@ -1,6 +1,6 @@
 ---
-title: "Password b0.85 中文攻略与机制资料库"
-description: "Grizz 的 FVN《Password》b0.85 中文攻略：角色路线与结局、密码提示、奖牌、CG/画廊、后记、好感度与解锁机制。"
+title: "Password · PrPr 汉化版 b0.85 攻略与资料"
+description: "《Password》PrPr 汉化版 b0.85 的人物志、路线与结局、分级密码提示、收集条件和版本差异。"
 comments: false
 toc: false
 body-classes: pw-home
@@ -8,7 +8,7 @@ css: assets/home-scene/scene.css
 ---
 
 ```{=html}
-<div id="pw-home-scene"><a class="home-skip" href="#notebook">直接打开线索册</a><section class="scroll-journey" id="journey" aria-label="金库与线索册"><div class="travel-stage"><div class="space-backdrop" aria-hidden="true"></div><div class="space-light" aria-hidden="true"></div><div class="near-post near-left" aria-hidden="true"></div><div class="near-post near-right" aria-hidden="true"></div><div class="travel-toolbar"><span>PASSWORD · b0.85</span><div><button id="page-sound" type="button" aria-pressed="false" title="记住此浏览器的选择；仅主动切换书签时播放">翻页声：关</button><button id="skip-journey" type="button">直接打开线索册 ↓</button><button id="normal-view" type="button" aria-pressed="false">正常浏览</button></div></div><div class="journey-intro"><p>路线、密码提示与收集指南</p><h2>Password 攻略</h2><a class="home-directory-link no-external" href="#home-directory-heading">浏览全部 16 篇攻略 ↓</a><div class="scroll-prompt"><span aria-hidden="true">↓</span>向下滚动，打开线索册</div></div><div class="book-carrier"><section class="scene" id="notebook" tabindex="-1" aria-label="线索整理册"><div class="tabs" role="tablist" aria-label="线索册书签"><button role="tab" id="tab-routes" aria-controls="panel-routes" aria-selected="true" data-key="routes">路线<span>01</span></button><button role="tab" id="tab-passwords" aria-controls="panel-passwords" aria-selected="false" tabindex="-1" data-key="passwords">密码<span>02</span></button><button role="tab" id="tab-collections" aria-controls="panel-collections" aria-selected="false" tabindex="-1" data-key="collections">收集<span>03</span></button></div><div class="right-page"><div class="page-heading"><span id="section-label">01 / ROUTES</span><span aria-hidden="true">✦</span></div>
+<div id="pw-home-scene"><a class="home-skip" href="#notebook">直接打开线索册</a><section class="scroll-journey" id="journey" aria-label="金库与线索册"><div class="travel-stage"><div class="space-backdrop" aria-hidden="true"></div><div class="space-light" aria-hidden="true"></div><div class="near-post near-left" aria-hidden="true"></div><div class="near-post near-right" aria-hidden="true"></div><div class="travel-toolbar"><span>PrPr 汉化版 · b0.85</span><div><button id="page-sound" type="button" aria-pressed="false" title="记住此浏览器的选择；仅主动切换书签时播放">翻页声：关</button><button id="skip-journey" type="button">直接打开线索册 ↓</button><button id="normal-view" type="button" aria-pressed="false">正常浏览</button></div></div><div class="journey-intro"><p>攻略与资料</p><h2>Password</h2><a class="home-directory-link no-external" href="#home-directory-heading">浏览全部 16 篇攻略 ↓</a><div class="scroll-prompt"><span aria-hidden="true">↓</span>向下滚动，打开线索册</div></div><div class="book-carrier"><section class="scene" id="notebook" tabindex="-1" aria-label="线索整理册"><div class="tabs" role="tablist" aria-label="线索册书签"><button role="tab" id="tab-routes" aria-controls="panel-routes" aria-selected="true" data-key="routes">路线<span>01</span></button><button role="tab" id="tab-passwords" aria-controls="panel-passwords" aria-selected="false" tabindex="-1" data-key="passwords">密码<span>02</span></button><button role="tab" id="tab-collections" aria-controls="panel-collections" aria-selected="false" tabindex="-1" data-key="collections">收集<span>03</span></button></div><div class="right-page"><div class="page-heading"><span id="section-label">01 / ROUTES</span><span aria-hidden="true">✦</span></div>
 <div id="panel-routes" class="panel" role="tabpanel" aria-labelledby="tab-routes"><h2>路线与分支</h2><p class="subline">角色线、字母线与常见卡关问题</p><a class="no-external entry" href="guide/route-overview.html"><span class="entry-num">01</span><span><strong>剧情线路总览</strong><small>梳理角色路线与故事分支</small></span><b>→</b></a><a class="no-external entry" href="guide/path-system.html"><span class="entry-num">02</span><span><strong>字母线系统</strong><small>分清角色 Route 与故事 Path</small></span><b>→</b></a><a class="no-external entry" href="guide/faq.html"><span class="entry-num">03</span><span><strong>常见问题</strong><small>排查路线、密码和解锁问题</small></span><b>→</b></a></div>
 <div id="panel-passwords" class="panel" role="tabpanel" aria-labelledby="tab-passwords" hidden><h2>密码提示</h2><p class="subline">按剧情日期查找对应的分级提示</p><div class="hint-note"><span>金库 · 四组关键密码</span><div class="vault-dates" aria-label="主要密码检定日期"><a class="no-external" href="guide/password-hints.html#一号关键密码组">D4 / D6</a><a class="no-external" href="guide/password-hints.html#二号关键密码">D7</a><a class="no-external" href="guide/password-hints.html#三号关键密码">D10</a><a class="no-external" href="guide/password-hints.html#四号关键密码">D17</a></div><p>按当前剧情日期找到对应章节，<br>再逐层查看提示。</p></div><a class="no-external action-link" href="guide/password-hints.html">查看密码分级提示 <span>→</span></a></div>
 <div id="panel-collections" class="panel" role="tabpanel" aria-labelledby="tab-collections" hidden><h2>收集与解锁</h2><p class="subline">奖牌、后记与 CG 画廊</p><button class="reveal" id="reveal" aria-expanded="false" aria-controls="collection-links"><span aria-hidden="true">◇</span><strong>查看收集目录</strong><small>攻略页包含剧情与解锁条件。</small></button><div id="collection-links" hidden><a class="no-external entry" href="collectibles/medals.html"><span class="entry-num">01</span><span><strong>十二枚奖牌</strong><small>收集条件与推荐流程</small></span><b>→</b></a><a class="no-external entry" href="collectibles/compendium.html"><span class="entry-num">02</span><span><strong>后记解锁索引</strong><small>查找尚未解锁的条目</small></span><b>→</b></a><a class="no-external entry" href="collectibles/gallery.html"><span class="entry-num">03</span><span><strong>CG 画廊查漏</strong><small>按索引核对遗漏的画面</small></span><b>→</b></a></div></div>
@@ -21,7 +21,7 @@ css: assets/home-scene/scene.css
 
 ## 关于本站
 
-《Password》是 Grizz 创作的兽人视觉小说。这份非官方中文攻略以 **PrPr 汉化组 2025 年 1 月 27 日发布的 b0.85 整合版**为准，涵盖角色线、字母线、结局、密码和收集，不收录 Patreon 专属或未公开的内容。
+《Password》是 Grizz 创作的兽人视觉小说。本站以 **PrPr 汉化组 2025 年 1 月 27 日发布的 b0.85 整合版**为准，收录人物志、角色线、字母线、结局、密码提示和收集攻略，不收录 Patreon 专属或未公开的内容。
 
 玩的是 itch.io 官方原版？[画廊格数、后日谈和回放有几处不同](versions/b085-changes.md#b085-editions)。
 
@@ -72,7 +72,7 @@ css: assets/home-scene/scene.css
 ::: {.pw-home-directory-group .pw-home-archives}
 ### 人物志
 
-- [人物资料](guide/profiles.html) — 十四人的经历、性格和彼此的交情
+- [人物志](guide/profiles.html) — 十四人的经历、性格和彼此的交情
 - [Dave 与朋友们](guide/profiles.html#dave/bond) — 六位朋友眼中的 Dave 和各条路线中彼此的关系
 :::
 

@@ -39,16 +39,16 @@ filters:
 
 seo-language: en
 seo-site-url: "https://password.carambi.com/en/"
-seo-site-title: "Password b0.85 Guide & Mechanics Reference"
-seo-site-name: "Password b0.85 Guide & Mechanics Reference"
+seo-site-title: "Password"
+seo-site-name: "Password"
 seo-image-url: "https://password.carambi.com/en/assets/social/password-guide-en-def4d9f2d793.png"
 seo-zh-site-url: "https://password.carambi.com/"
 seo-en-site-url: "https://password.carambi.com/en/"
 
 website:
   favicon: assets/favicon.svg
-  title: "Password b0.85 Guide & Mechanics Reference"
-  description: "An unofficial, version-specific reference guide for Password b0.85."
+  title: "Password"
+  description: "Character profiles, routes, endings, password hints, collectibles and version differences for the official b0.85 release of Password."
   site-url: "https://password.carambi.com/en/"
   open-graph: false
   twitter-card: false
@@ -174,7 +174,7 @@ website:
   page-footer:
     left: |
       <div class="pw-publication-footer">
-        <p>Unofficial fan-made guide for Password b0.85; later releases may differ.</p>
+        <p>Unofficial site</p>
         <div class="pw-publication-footer-links"><span class="pw-publication-attribution">Maintained by <a class="pw-carambi-link" href="https://carambi.com/">Carambi</a></span><button class="pw-feedback-slot" type="button" disabled>Private feedback</button><button id="cursor-style" type="button" role="switch" aria-checked="true" hidden>Themed cursor<span aria-hidden="true"></span></button></div>
       </div>
 

@@ -26,15 +26,14 @@ async function run(name,type,options){const b=await type.launch({headless:true,.
    const key=`${name}/${locale||'zh'}/${width}`;
    if(!capture){const previous=baseline.find(x=>x.key===key);assert(previous,`${key}: baseline exists`);assert.equal(s.text,previous.text,`${key}: title text unchanged`);assert.equal(s.documentTitle,previous.documentTitle);assert.deepEqual(s.meta,previous.meta,'title metadata unchanged');assert(s.pageOverflow<=1,`${key}: no overflow`);
     assert.deepEqual(semantic,previous.semantic,key+': semantic heading unchanged');
-    assert.equal(semantic.text,locale?'Password Guide & Mechanics Reference':'Password 中文攻略与机制资料库');
-    // The block-level Chinese continuation separates two accessible name tokens below 768px.
-    const accessibleName=!locale&&width<768?'Password 中文 攻略与机制资料库':semantic.text;
+    assert.equal(semantic.text,'Password');
+    const accessibleName=semantic.text;
     assert.equal(await p.getByRole('heading',{level:1,name:accessibleName,exact:true}).count(),1,key+': sole named H1');
     assert.equal(await p.getByRole('heading',{level:1}).count(),1);
     assert.equal(semantic.width,1);assert.equal(semantic.clip,'inset(50%)');
-    assert.equal(s.text,locale?'The Password guide':'Password 攻略');
+    assert.equal(s.text,'Password');
     assert(s.headingWidth>1 && s.rows.every(r=>r.left>=-1 && r.right<=s.headingWidth+1),key+': visible lines fit');
-    if(!locale&&width<768) assert.deepEqual(s.rows.map(r=>r.text),['Password 攻略'],key+': introduction on one line');
+    if(!locale&&width<768) assert.deepEqual(s.rows.map(r=>r.text),['Password'],key+': introduction on one line');
     assert.deepEqual(s.styles,previous.styles,key+': typography unchanged');
     assert.equal(s.rows.length,previous.rows.length,key+': line count unchanged');
     assert.equal(s.glyphs.length,previous.glyphs.length);

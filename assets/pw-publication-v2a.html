@@ -16,9 +16,7 @@
       const edition = document.createElement('span');
       edition.className = 'pw-masthead-edition';
       edition.setAttribute('aria-hidden', 'true');
-      edition.textContent = english
-        ? 'GUIDE & REFERENCE · b0.85'
-        : '攻略与参考 · b0.85';
+      edition.textContent = english ? 'b0.85' : 'PrPr 汉化版 b0.85';
       navbarTitle.replaceChildren(name, edition);
     }
 
@@ -44,18 +42,9 @@
 
     const eyebrow = document.createElement('p');
     eyebrow.className = 'pw-publication-eyebrow';
-    eyebrow.textContent = english
-      ? 'UNOFFICIAL GUIDE & REFERENCE · b0.85'
-      : '非官方攻略与参考 · b0.85';
+    eyebrow.textContent = english ? 'Guide & Reference' : '攻略与资料';
     heading.before(eyebrow);
-    if (english) {
-      heading.textContent = 'Password Guide & Mechanics Reference';
-    } else {
-      const continuation = document.createElement('span');
-      continuation.className = 'pw-home-title-continuation';
-      continuation.textContent = '攻略与机制资料库';
-      heading.replaceChildren(document.createTextNode('Password 中文'), continuation);
-    }
+    heading.textContent = 'Password';
   };
 
   if (document.readyState === 'loading') {

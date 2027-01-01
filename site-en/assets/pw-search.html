@@ -302,7 +302,7 @@
       const open = document.body.classList.contains("aa-Detached");
       const input = document.querySelector('.aa-DetachedContainer .aa-Input');
       if (input) {
-        const label = english ? "Search the guide" : "搜索攻略";
+        const label = english ? "Search" : "站内搜索";
         const placeholder = english ? "Try Hoss D8, medals, D7…" : "试试 Hoss D8、奖牌、D7…";
         if (input.getAttribute("aria-label") !== label) input.setAttribute("aria-label", label);
         if (input.hasAttribute("aria-labelledby")) input.removeAttribute("aria-labelledby");
