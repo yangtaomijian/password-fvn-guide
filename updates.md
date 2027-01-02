@@ -92,6 +92,10 @@ b0.7 和 b0.85 的差异见[版本档案](versions/b085-changes.md)。
 
 ## 讨论区 {#discussion-updates .update-group}
 
+### <time datetime="2027-01-02">2027 年 1 月 2 日</time> {#private-feedback-location}
+
+- 在人物志的目录里选择「私下反馈」时，表单会附上当前章节的链接。发送前可以移除位置。
+
 ### <time datetime="2026-12-31">2026 年 12 月 31 日</time> {#character-badges}
 
 - 发表留言或回复时可以选用 David 的角色徽章。

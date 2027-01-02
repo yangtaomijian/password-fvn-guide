@@ -1,4 +1,4 @@
-/* Staging Feedback and Report share one native modal dialog. */
+/* Private feedback and Report share one native modal dialog. */
 html.pw-feedback-open,
 body.pw-feedback-open { overflow: hidden; }
 .pw-feedback-slot:not(:disabled) { opacity: 1; cursor: pointer; color: var(--pw-primary); }
@@ -27,17 +27,11 @@ body.pw-feedback-open { overflow: hidden; }
 .pw-feedback-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .pw-feedback-header h2 { margin: 0; color: var(--pw-heading); font-size: 1.5rem; }
 .pw-feedback-close {
-  flex: none;
-  min-height: 2.75rem;
-  padding: .45rem .7rem;
-  border: 1px solid var(--pw-border-strong);
-  border-radius: var(--pw-radius-sm);
-  background: var(--pw-surface);
-  color: var(--pw-primary);
-  font: inherit;
-  cursor: pointer;
+  flex: none; width: 44px; height: 44px; padding: 0; border: 0;
+  border-radius: 50%; background: transparent; cursor: pointer;
+  color: var(--pw-text-soft); font: 26px/1 system-ui, sans-serif;
 }
-.pw-feedback-intro { margin: .75rem 0 1rem; color: var(--pw-text-soft); line-height: 1.6; }
+.pw-feedback-intro { margin: .15rem 0 1rem; color: var(--pw-text-soft); line-height: 1.6; }
 .pw-feedback-status:not(:empty) { margin: 0 0 .75rem; line-height: 1.5; }
 .pw-feedback-status:empty { display: none; }
 .pw-feedback-form { display: grid; gap: .85rem; min-width: 0; }
@@ -61,7 +55,7 @@ body.pw-feedback-open { overflow: hidden; }
 .pw-feedback-field-error { margin: 0; color: var(--pw-primary); font-size: .84rem; }
 .pw-feedback-field-error:empty { display: none; }
 .pw-feedback-turnstile { min-width: 0; min-height: 65px; overflow: hidden; }
-.pw-feedback-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.pw-feedback-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .55rem; }
 .pw-feedback-action {
   min-height: 2.75rem;
   padding: .55rem .85rem;
@@ -104,4 +98,50 @@ body.pw-feedback-open { overflow: hidden; }
     max-height: calc(100dvh - 1rem);
     padding: 1rem;
   }
+}
+
+dialog.pw-feedback-dialog {
+  font: max(16px, 1rem)/1.5 system-ui, sans-serif;
+  overscroll-behavior: contain;
+  bottom: auto;
+  margin-block: 0;
+  top: calc(var(--visible-top, 0px) + var(--visible-height, 100dvh) / 2);
+  transform: translateY(-50%);
+  max-height: calc(var(--visible-height, 100dvh) - 1rem);
+  border-radius: 16px;
+}
+.pw-feedback-dialog .pw-feedback-header h2 {
+  border: 0; padding: 0; margin: 0; font: 680 1.42em/1.35 system-ui, sans-serif;
+}
+.pw-feedback-dialog .pw-feedback-intro { margin: .15rem 0 1rem; font-size: .93em; }
+.pw-feedback-caption { display: flex; align-items: baseline; justify-content: space-between; gap: .5em; }
+.pw-feedback-count { color: var(--pw-text-soft); font-size: .84em; font-variant-numeric: tabular-nums; }
+.pw-feedback-count.over { font-weight: 700; color: var(--pw-primary); }
+.pw-feedback-form { grid-template-columns: minmax(0, 1fr); }
+.pw-feedback-form .pw-feedback-input {
+  min-height: 44px; padding: .55em .7em; font-size: 1em; line-height: 1.5; border-radius: 8px;
+}
+.pw-feedback-form textarea.pw-feedback-input { min-height: 6em; }
+.pw-feedback-form .pw-feedback-actions { justify-content: flex-end; display: flex; gap: .6em; }
+.pw-feedback-form .pw-feedback-action { min-height: 44px; border-radius: 9px; padding: .55em 1.2em; }
+.pw-feedback-form .pw-feedback-submit {
+  color: var(--pw-bg); background: var(--pw-primary); border-color: transparent; font-weight: 650;
+}
+.pw-feedback-form .pw-feedback-submit:enabled:hover { filter: brightness(1.1); }
+.pw-feedback-form select.pw-feedback-input {
+  -webkit-appearance: none; appearance: none; height: 2.8em; padding-right: 2.2em;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 1.14em center, right .8em center;
+  background-size: .35em .35em; background-repeat: no-repeat;
+}
+.pw-feedback-form textarea::placeholder { color: inherit; opacity: .68; }
+.pw-feedback-turnstile:empty { min-height: 0; }
+@media (max-width: 540px), (max-height: 700px) {
+  dialog.pw-feedback-dialog { padding: .8rem 1rem 1rem; }
+  .pw-feedback-dialog .pw-feedback-intro { margin-bottom: .7em; }
+  .pw-feedback-dialog .pw-feedback-form { gap: .65em; }
+  .pw-feedback-actions button { flex: 1 1 auto; }
+  .pw-feedback-form .pw-feedback-action { padding-inline: .55em; }
+  .pw-feedback-form textarea.pw-feedback-input { height: 6.5em; }
 }

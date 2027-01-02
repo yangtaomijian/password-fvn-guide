@@ -92,6 +92,10 @@ For differences between b0.7 and b0.85, see the [Version Archives](versions/b085
 
 ## Discussions {#discussion-updates .update-group}
 
+### <time datetime="2027-01-02">2 January 2027</time> {#private-feedback-location}
+
+- Open “Private feedback” from the contents of character profiles to include a link to the current section. You can remove the link before sending.
+
 ### <time datetime="2026-12-31">31 December 2026</time> {#character-badges}
 
 - David is now available as a character badge for comments and replies.

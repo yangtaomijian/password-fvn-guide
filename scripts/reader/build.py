@@ -96,7 +96,7 @@ for page in ROOT.rglob('*.html'):
         pos = text.index('if (window.__' + SITE + 'FeedbackDialog)')
         start = text.rindex('<script', 0, pos)
         end = text.index('</script>', pos)
-        text = text[:start] + feedback + reader_assets.paragraph_form(text[start:end]) + text[end:]
+        text = text[:start] + feedback + text[start:end] + text[end:]
     if home:
         text = reader_assets.homepage(ROOT, page, text)
     text = reader_assets.protect_return(text, home)

@@ -173,3 +173,5 @@ if (location.origin === '{BASE.rstrip("/")}' && !document.querySelector('script[
 
 if __name__ == '__main__':
     main()
+    import folio_feedback
+    folio_feedback.install(SITE)
