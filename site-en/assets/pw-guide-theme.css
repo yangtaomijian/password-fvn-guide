@@ -4999,3 +4999,69 @@ main.content .pw-mobile-table-scroll:focus-visible {
     padding-inline: .31rem;
   }
 }
+
+/* Reserve the fixed header until Quarto measures it and sets inline padding. */
+@media (scripting: enabled) {
+  html body.nav-fixed { padding-top: 68px; }
+}
+@media (scripting: enabled) and (max-width: 991.98px) {
+  html body.nav-fixed { padding-top: 118px; }
+}
+@media (scripting: enabled) and (max-width: 767.98px) {
+  html body.nav-fixed { padding-top: 116px; }
+}
+
+/* Reserve the page actions as separate flex items so either one can wrap. */
+@media (scripting: enabled) {
+  body.nav-fixed:not(.pw-home) #title-block-header .quarto-title:has(> h1.title):not(:has(> .gr-bookmark)) {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: .75rem;
+    align-items: flex-start;
+  }
+  body.nav-fixed:not(.pw-home) #title-block-header .quarto-title:has(> h1.title):not(:has(> .pw-share-page))::before {
+    content: "";
+    order: 1;
+    flex: 0 0 var(--pw-share-space, 5.9rem);
+    margin-inline-start: auto;
+  }
+  html[lang^="en"] #title-block-header { --pw-share-space: 8.75rem; }
+  body.nav-fixed:not(.pw-home) #title-block-header .quarto-title:has(> h1.title):not(:has(> .gr-bookmark))::after {
+    content: "";
+    order: 2;
+    flex: 0 0 var(--pw-bookmark-space, 2.25rem);
+    height: 2.25rem;
+    margin-bottom: .72rem;
+  }
+}
+@media (scripting: enabled) and (max-width: 767.98px), (scripting: enabled) and (pointer: coarse) {
+  body.nav-fixed:not(.pw-home) #title-block-header .quarto-title:has(> h1.title):not(:has(> .gr-bookmark)) {
+    --pw-share-space: 44px;
+    flex-wrap: nowrap;
+    min-height: calc(44px + .72rem);
+  }
+}
+@media (max-width: 600px) {
+  #title-block-header { --pw-bookmark-space: 44px; }
+}
+
+/* Keep the TOC in its final track until its toolbar mounts. */
+@media screen and (scripting: enabled) and (min-width: 768px) {
+  body:not(.pw-custom-layout-ready) #pw-page-toc-panel::before {
+    display: block;
+    content: "";
+    height: 57.5px;
+    flex-shrink: 0;
+  }
+  body:not(.pw-custom-layout-ready) #pw-page-toc-panel #TOC {
+    position: static !important;
+    margin: 0;
+    padding: .55rem 0 1rem;
+  }
+  body:not(.pw-custom-layout-ready) #pw-page-toc-panel #TOC > h2 { display: none; }
+  body:not(.pw-custom-layout-ready) #pw-page-toc-panel #TOC > ul.collapse { display: block; }
+}
+@media screen and (scripting: enabled) and (min-width: 768px) and (max-width: 1099.98px) {
+  body:not(.pw-custom-layout-ready) #pw-page-toc-panel::before { height: 48px; }
+  body:not(.pw-custom-layout-ready) #pw-page-toc-panel { margin-top: .3rem !important; }
+}
